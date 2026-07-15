@@ -124,7 +124,7 @@ export const PORTFOLIO: Portfolio = {
   ],
   now: [
     {
-      what: "Building the perception pipeline and simulation suite for next year's autonomous program.",
+      what: "Building the perception pipeline and simulation suite for the autonomous program.",
       where: "Longhorn Racing",
     },
     {

@@ -161,7 +161,7 @@ export function EditorialSite() {
                 >
                   Trophy Sim Solutions
                 </a>
-                , and the telemetry and autonomy engineer at{" "}
+                , and the autonomous systems lead and former telemetry engineer at{" "}
                 <a
                   href="https://www.longhornracing.org"
                   target="_blank"
@@ -448,7 +448,7 @@ export function EditorialSite() {
             roman="IV."
             kicker="Engagements"
             title="Where I spend my weeks"
-            sub="Four roles, all active."
+            sub={`${P.experience.length} roles, ${P.experience.filter((e) => e.period.includes("Present")).length} active.`}
           />
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {P.experience.map((e, i) => (
@@ -473,9 +473,10 @@ export function EditorialSite() {
                   <div className="flex-1 min-w-0">
                     <div
                       className="o3-kicker mb-1.5"
-                      style={{ color: c.accent }}
+                      style={{ color: e.period.includes("Present") ? c.accent : c.sub }}
                     >
-                      ● Currently · {e.tenure}
+                      {e.period.includes("Present") ? "●" : "○"}{" "}
+                      {e.period.includes("Present") ? "Currently" : "Former"} · {e.tenure}
                     </div>
                     <div
                       className="font-serif font-normal text-[22px] md:text-[24px] lg:text-[26px] leading-[1.15]"
