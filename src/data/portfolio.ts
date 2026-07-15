@@ -487,6 +487,30 @@ export const PORTFOLIO: Portfolio = {
   ],
   experience: [
     {
+      title: "Autonomous Systems Lead",
+      org: "Longhorn Racing (FSAE EV)",
+      period: "Jul 2026 — Present",
+      tenure: "1 mo",
+      location: "Austin, TX",
+      logo: "/assets/lhr.png",
+      bullets: [
+        "Founded and leading Longhorn Racing Electric's first autonomous program including pioneering the driverless effort from the ground up and setting its technical vision, architecture, and roadmap.",
+        "Driving a two-phase roadmap: retrofitting the current Formula SAE car into a driverless proof-of-concept this year, then integrating autonomous capability into the next design cycle toward a competition-ready entry.",
+        "Built a 9-package ROS 2 driverless stack from scratch including procedural track generation, FOV-limited sensor simulation, centerline extraction, pure-pursuit control with a curvature-driven speed law, the FSAE mission state machine, and a live metrics harness.",
+        "Engineered a simulation-first development pipeline with interchangeable backends including a lightweight kinematic model for fast iteration and a full Gazebo physics world sharing an identical ROS 2 topic surface so the autonomy stack can be validated long before hardware.",
+        "Defining the end-to-end autonomy architecture and the integration path from simulation to the physical car, bridging the new autonomous subsystem with the team's existing telemetry and vehicle-modeling work.",
+      ],
+      skills: [
+        "ROS 2",
+        "Python",
+        "Robotics",
+        "Autonomous Vehicles",
+        "Control Systems",
+        "Gazebo",
+        "Technical Leadership",
+      ],
+    },
+    {
       title: "Co-Founder & CTO",
       org: "Trophy Sim Solutions",
       period: "Apr 2026 — Present",
@@ -561,7 +585,7 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "Telemetry Software Engineer",
       org: "Longhorn Racing (FSAE EV)",
-      period: "Aug 2024 — Present",
+      period: "Aug 2024 — Jul 2026",
       tenure: "2 yrs",
       location: "Austin, TX",
       logo: "/assets/lhr.png",
