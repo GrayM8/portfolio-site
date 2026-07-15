@@ -111,7 +111,7 @@ export const PORTFOLIO: Portfolio = {
   role: "Software Engineer",
   tagline: "Real-time & autonomous systems. Race-car telemetry. Production web platforms.",
   location: "Austin, TX",
-  status: "Open to Summer 2026 SWE internships",
+  status: "Open to Summer 2027 SWE internships",
   email: "matthew.gray.marshall@gmail.com",
   github: "github.com/GrayM8",
   linkedin: "linkedin.com/in/graymarshall",
