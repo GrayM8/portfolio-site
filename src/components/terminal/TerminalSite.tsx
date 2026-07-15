@@ -136,6 +136,9 @@ export function TerminalSite() {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<HTMLSpanElement | null>(null);
+  const caretMeasureRef = useRef<HTMLSpanElement | null>(null);
+  const [caretPos, setCaretPos] = useState(0);
+  const [caretX, setCaretX] = useState(0);
 
   // Measure the rendered width of whatever the user has typed, so the cursor
   // block can sit flush against it instead of relying on the browser's `size`
@@ -145,6 +148,14 @@ export function TerminalSite() {
       setInputWidth(measureRef.current.getBoundingClientRect().width);
     }
   }, [input]);
+
+  // Position the blinking cursor at the caret, not just the end of the input,
+  // by measuring the rendered width of the text before the caret.
+  useEffect(() => {
+    if (caretMeasureRef.current) {
+      setCaretX(caretMeasureRef.current.getBoundingClientRect().width);
+    }
+  }, [input, caretPos]);
 
   // Boot sequence: every line below is sourced from PORTFOLIO so the terminal
   // stays identical to the editorial home content.
@@ -1312,19 +1323,26 @@ export function TerminalSite() {
       if (cmdHistory.length) {
         const next = Math.min(histIdx + 1, cmdHistory.length - 1);
         setHistIdx(next);
-        setInput(cmdHistory[next] ?? "");
+        const val = cmdHistory[next] ?? "";
+        setInput(val);
+        setCaretPos(val.length);
       }
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
       const next = Math.max(histIdx - 1, -1);
       setHistIdx(next);
-      setInput(next === -1 ? "" : cmdHistory[next] ?? "");
+      const val = next === -1 ? "" : cmdHistory[next] ?? "";
+      setInput(val);
+      setCaretPos(val.length);
     } else if (e.key === "Tab") {
       e.preventDefault();
       const v = input.trim().toLowerCase();
       if (!v) return;
       const matches = COMMAND_NAMES.filter((n) => n.startsWith(v));
-      if (matches.length === 1) setInput(matches[0]);
+      if (matches.length === 1) {
+        setInput(matches[0]);
+        setCaretPos(matches[0].length);
+      }
       else if (matches.length > 1) {
         setHistory((h) => [
           ...h,
@@ -1514,7 +1532,11 @@ export function TerminalSite() {
               <input
                 ref={inputRef}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  setCaretPos(e.target.selectionStart ?? e.target.value.length);
+                }}
+                onSelect={(e) => setCaretPos(e.currentTarget.selectionStart ?? 0)}
                 onKeyDown={onKey}
                 autoFocus
                 spellCheck={false}
@@ -1552,8 +1574,32 @@ export function TerminalSite() {
               </span>
               <span
                 aria-hidden
+                ref={caretMeasureRef}
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  visibility: "hidden",
+                  whiteSpace: "pre",
+                  fontFamily: mono,
+                  fontSize: 13,
+                  lineHeight: 1.55,
+                  pointerEvents: "none",
+                }}
+              >
+                {input.slice(0, caretPos)}
+              </span>
+              <span
+                aria-hidden
                 className="o2-cursor"
-                style={{ background: c.accent, marginLeft: 0 }}
+                style={{
+                  background: c.accent,
+                  position: "absolute",
+                  left: `${caretX}px`,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  marginLeft: 0,
+                }}
               />
             </span>
           </form>
