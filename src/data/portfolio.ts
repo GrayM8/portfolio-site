@@ -61,7 +61,6 @@ export type Experience = {
   title: string;
   org: string;
   period: string;
-  tenure: string;
   location: string;
   logo?: string;
   bullets: string[];
@@ -490,7 +489,6 @@ export const PORTFOLIO: Portfolio = {
       title: "Autonomous Systems Lead",
       org: "Longhorn Racing (FSAE EV)",
       period: "Jul 2026 — Present",
-      tenure: "1 mo",
       location: "Austin, TX",
       logo: "/assets/lhr.png",
       bullets: [
@@ -514,7 +512,6 @@ export const PORTFOLIO: Portfolio = {
       title: "Co-Founder & CTO",
       org: "Trophy Sim Solutions",
       period: "Apr 2026 — Present",
-      tenure: "1 mo",
       location: "Austin, TX",
       logo: "/assets/trophysim.png",
       bullets: [
@@ -537,7 +534,6 @@ export const PORTFOLIO: Portfolio = {
       title: "Founder",
       org: "PitLane Systems",
       period: "Mar 2026 — Present",
-      tenure: "5 mos",
       location: "Austin, TX",
       logo: "/assets/pitlane.png",
       bullets: [
@@ -562,7 +558,6 @@ export const PORTFOLIO: Portfolio = {
       title: "Co-Founder & CTO",
       org: "Longhorn Sim Racing",
       period: "Mar 2025 — Present",
-      tenure: "1 yr 5 mos",
       location: "Austin, TX",
       logo: "/assets/lsr.png",
       bullets: [
@@ -586,7 +581,6 @@ export const PORTFOLIO: Portfolio = {
       title: "Telemetry Software Engineer",
       org: "Longhorn Racing (FSAE EV)",
       period: "Aug 2024 — Jul 2026",
-      tenure: "2 yrs",
       location: "Austin, TX",
       logo: "/assets/lhr.png",
       bullets: [

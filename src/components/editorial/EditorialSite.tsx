@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { PORTFOLIO, type FeaturedProject, type Note } from "@/data/portfolio";
 import { useGithubActivity } from "@/lib/github";
+import { formatTenure } from "@/lib/tenure";
 import { useModeTheme } from "../ModeThemeProvider";
 import { EditorialFooter } from "./EditorialFooter";
 import { EditorialHeader, NAV_ITEMS, type NavId } from "./EditorialHeader";
@@ -476,7 +477,8 @@ export function EditorialSite() {
                       style={{ color: e.period.includes("Present") ? c.accent : c.sub }}
                     >
                       {e.period.includes("Present") ? "●" : "○"}{" "}
-                      {e.period.includes("Present") ? "Currently" : "Former"} · {e.tenure}
+                      {e.period.includes("Present") ? "Currently" : "Former"} ·{" "}
+                      <span suppressHydrationWarning>{formatTenure(e.period)}</span>
                     </div>
                     <div
                       className="font-serif font-normal text-[22px] md:text-[24px] lg:text-[26px] leading-[1.15]"

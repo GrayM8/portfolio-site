@@ -14,6 +14,7 @@ import { PORTFOLIO } from "@/data/portfolio";
 import { ModeControls } from "../ModeControls";
 import { useModeTheme } from "../ModeThemeProvider";
 import { useAustinTemp } from "@/lib/weather";
+import { formatTenure } from "@/lib/tenure";
 
 type Palette = {
   bg: string;
@@ -253,7 +254,7 @@ export function TerminalSite() {
       ],
       "experience.md": P.experience.flatMap((e) => [
         `${e.title} — ${e.org}`,
-        `  ${e.period} · ${e.location} · ${e.tenure}`,
+        `  ${e.period} · ${e.location} · ${formatTenure(e.period)}`,
         ...e.bullets.map((b) => `  - ${b}`),
         "",
       ]),
@@ -478,7 +479,7 @@ export function TerminalSite() {
         ...printRule("experience"),
         ...P.experience.flatMap((e) => [
           { t: "out" as const, content: `▸ ${e.title} — ${e.org}`, color: "accent" as const },
-          { t: "out" as const, content: `  ${e.period} · ${e.location} · ${e.tenure}`, muted: true },
+          { t: "out" as const, content: `  ${e.period} · ${e.location} · ${formatTenure(e.period)}`, muted: true },
           ...e.bullets.map((b) => ({ t: "out" as const, content: `  · ${b}` })),
           { t: "out" as const, content: `  [${e.skills.join(" · ")}]`, muted: true },
           { t: "out" as const, content: "" },
