@@ -110,7 +110,7 @@ export type Portfolio = {
 export const PORTFOLIO: Portfolio = {
   name: "Gray Marshall",
   role: "Software Engineer",
-  tagline: "Real-time systems. Race-car telemetry. Production web platforms.",
+  tagline: "Real-time & autonomous systems. Race-car telemetry. Production web platforms.",
   location: "Austin, TX",
   status: "Open to Summer 2026 SWE internships",
   email: "matthew.gray.marshall@gmail.com",
