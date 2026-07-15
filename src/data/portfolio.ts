@@ -117,10 +117,10 @@ export const PORTFOLIO: Portfolio = {
   github: "github.com/GrayM8",
   linkedin: "linkedin.com/in/graymarshall",
   about: [
-    "I'm a third-year CS major translating raw race-car bytes into winning insights for UT Austin's Formula SAE EV Team — and building the real-time systems that keep competition software reliable under pressure.",
-    "At Longhorn Racing, I work on a distributed telemetry stack spanning on-car data ingest, real-time streaming, persistent storage, and live visualization.",
-    "I co-founded and lead the technical direction of Longhorn Sim Racing, where I've designed and shipped a production-grade web platform built with Next.js, React, and TypeScript.",
-    "Across both domains, I optimize for tight feedback loops, clear abstractions, and durable software that ships fast and performs under pressure.",
+    "I'm a third-year CS major at UT Austin, and I lead the Longhorn Racing Electric Formula SAE team's first autonomous program — building the driverless stack (simulation, planning, and control) that will eventually let the car race without a driver.",
+    "I got here by building the team's telemetry system first: a distributed, real-time stack that turns raw race-car bytes into winning insight, from on-car ingest through streaming, storage, and live visualization. That data foundation is what the autonomy work now builds on.",
+    "That systems-first mindset carries beyond the car. I co-founded and lead the technical direction of Longhorn Sim Racing's platform, and founded PitLane Systems to build broadcast software for sim racing leagues — both production-grade, built with Next.js, React, and TypeScript.",
+    "Across all of it, I optimize for tight feedback loops, clear abstractions, and durable software that ships fast and performs under pressure.",
   ],
   now: [
     {
