@@ -116,10 +116,11 @@ export const PORTFOLIO: Portfolio = {
   github: "github.com/GrayM8",
   linkedin: "linkedin.com/in/graymarshall",
   about: [
-    "I'm a third-year CS major at UT Austin, and I lead the Longhorn Racing Electric Formula SAE team's first autonomous program — building the driverless stack (simulation, planning, and control) that will eventually let the car race without a driver.",
-    "I got here by building the team's telemetry system first: a distributed, real-time stack that turns raw race-car bytes into winning insight, from on-car ingest through streaming, storage, and live visualization. That data foundation is what the autonomy work now builds on.",
-    "That systems-first mindset carries beyond the car. I co-founded and lead the technical direction of Longhorn Sim Racing's platform, and founded PitLane Systems to build broadcast software for sim racing leagues — both production-grade, built with Next.js, React, and TypeScript.",
-    "Across all of it, I optimize for tight feedback loops, clear abstractions, and durable software that ships fast and performs under pressure.",
+    "I'm a third-year CS major leading the first autonomous driving program for UT Austin's Formula SAE EV team and building the real-time systems that keep competition software reliable under pressure.",
+    "At Longhorn Racing, I own the driverless stack spanning track generation, sensor simulation, path planning, and pure-pursuit control, plus a simulation-first pipeline for validation before hardware, with the distributed telemetry system I helped build closing the loop on-car.",
+    "That same systems-first mindset carries beyond the car. I co-founded and lead the technical direction of Longhorn Sim Racing, where I designed and shipped a production-grade web platform (Next.js, React, TypeScript, etc) supporting member accounts, event registration, admin tooling, stats dashboards, payments, and notifications for real organizational use at scale.",
+    "Most recently, I founded PitLane Systems, building broadcast software for sim racing leagues: a desktop director app with live timing, AI-assisted camera control, and broadcast-grade overlays, backed by a full licensing and distribution stack — and was selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin.",
+    "Across all of it, I lead from the front — setting technical direction, building the teams and systems to deliver it, and shipping software that performs under pressure. Build • Lead • Ship.",
   ],
   now: [
     {
