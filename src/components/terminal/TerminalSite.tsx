@@ -1087,9 +1087,9 @@ export function TerminalSite() {
             "    resume — fetch the resume PDF.",
             "",
             "DESCRIPTION",
-            "    HEAD-probes /resume.pdf. If the file is live, downloads it as",
-            "    gray-marshall-resume.pdf. If it's missing (common — the PDF isn't",
-            "    always posted), prints a 404 line and points you at `open email`.",
+            "    HEAD-probes /resume.pdf and downloads it as",
+            "    gray-marshall-resume.pdf. If the file is ever missing, prints a",
+            "    404 line and points you at `open email` instead.",
           ],
           open: [
             "OPEN(1)                  Portfolio Manual",
