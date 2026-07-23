@@ -184,7 +184,7 @@ export const PORTFOLIO: Portfolio = {
       slug: "fsae",
       tagline: "Distributed Real-Time Vehicle Telemetry & Analytics Platform",
       year: "2024 — Present",
-      status: "In Development",
+      status: "Live",
       tech: [
         "Next.js",
         "TypeScript",
@@ -237,7 +237,7 @@ export const PORTFOLIO: Portfolio = {
       slug: "dash",
       tagline: "Multi-Screen Real-Time Driver Display for the LHRE FSAE Car",
       year: "2025 — Present",
-      status: "In Development",
+      status: "Live",
       tech: ["React", "TypeScript", "Rust", "WebSockets", "MQTT", "CAN Bus", "Protobuf", "Real-Time"],
       bullets: [
         "Four-screen in-vehicle UI (Driving / Pit Diagnostic / Shutdown / Settings) cycled with an on-wheel button input — 800×480 target.",
