@@ -183,7 +183,7 @@ export const PORTFOLIO: Portfolio = {
       title: "Formula SAE EV Telemetry System",
       slug: "fsae",
       tagline: "Distributed Real-Time Vehicle Telemetry & Analytics Platform",
-      year: "2024 — Present",
+      year: "2024 — 2026",
       status: "Live",
       tech: [
         "Next.js",
@@ -236,7 +236,7 @@ export const PORTFOLIO: Portfolio = {
       title: "In-Vehicle Driver Dash System",
       slug: "dash",
       tagline: "Multi-Screen Real-Time Driver Display for the LHRE FSAE Car",
-      year: "2025 — Present",
+      year: "2025 — 2026",
       status: "Live",
       tech: ["React", "TypeScript", "Rust", "WebSockets", "MQTT", "CAN Bus", "Protobuf", "Real-Time"],
       bullets: [
