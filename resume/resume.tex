@@ -1,0 +1,194 @@
+%-------------------------
+% Gray Marshall - Resume
+% Format: Jake's Resume template (MIT) - https://github.com/jakegut/resume
+% Build:  bash resume/build.sh   (Tectonic; also compiles on Overleaf/pdflatex)
+%
+% Two variants from one source:
+%   full   - includes resume/private.tex (git-ignored) if it exists, e.g. \newcommand{\phone}{512-555-0100}
+%   public - built via resume-public.tex, which defines \PUBLIC so private.tex is never read
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+% pdfTeX-only: make the PDF text layer ATS-parsable. Skipped under XeTeX (Tectonic), which is Unicode-native.
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% Optional private contact details (never committed, never in the public build)
+\ifdefined\PUBLIC\else\InputIfFileExists{private.tex}{}{}\fi
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Gray (Matthew) Marshall} \\ \vspace{1pt}
+    \small Austin, TX $|$
+    \ifdefined\phone \phone{} $|$ \fi
+    \href{mailto:matthew.gray.marshall@gmail.com}{\underline{matthew.gray.marshall@gmail.com}} $|$
+    \href{https://linkedin.com/in/graymarshall}{\underline{linkedin.com/in/graymarshall}} $|$
+    \href{https://github.com/GrayM8}{\underline{github.com/GrayM8}} $|$
+    \href{https://graymarshall.dev}{\underline{graymarshall.dev}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {The University of Texas at Austin}{Austin, TX}
+      {B.S. Computer Science}{Expected May 2028}
+      \resumeItemListStart
+        \resumeItem{\textbf{Relevant Coursework}: Data Structures, Algorithms \& Complexity, Operating Systems, Computer Architecture, Cloud Computing, Machine Learning, Modern Web Applications, iOS Mobile Computing}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Autonomous Systems Lead}{Jul 2026 -- Present}
+      {Longhorn Racing (Formula SAE EV)}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Founded and lead the team's first autonomous driving program, owning the full perception $\rightarrow$ planning $\rightarrow$ control stack end to end.}
+        \resumeItem{Built the driverless stack in ROS 2 + Gazebo: LiDAR-based perception, Delaunay-triangulation path planning, and pure-pursuit control, forming a complete real-time sensing $\rightarrow$ decision $\rightarrow$ actuation pipeline.}
+        \resumeItem{Engineered a simulation-first environment (procedural track generation, sensor simulation, mission state machine, metrics/replay harness) with interchangeable kinematic and Gazebo physics backends to validate the stack before hardware.}
+      \resumeItemListEnd
+
+    \resumeSubSubheading
+      {Telemetry Software Engineer}{Aug 2024 -- Jul 2026}
+      \resumeItemListStart
+        \resumeItem{Pioneered the team's first working telemetry system, a real-time pipeline (CAN $\rightarrow$ protobuf $\rightarrow$ MQTT $\rightarrow$ Kafka $\rightarrow$ PostgreSQL) ingesting 60--120 Hz sensor streams into Grafana and a TypeScript/React viewer used by 20+ engineers trackside.}
+        \resumeItem{Built a faster-than-real-time replay/test harness for validation; the system is now critical to driver training, tuning, and validating the team's in-house simulation software.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Founder}{Mar 2026 -- Present}
+      {PitLane Systems}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Founded a company building broadcast software for sim racing leagues; selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin.}
+        \resumeItem{Architected PitLane Director AC (Electron/React/TypeScript) with an AI director for automated camera control; built the full commercial stack: Better Auth + Stripe subscriptions, RSA-2048 JWT licensing, and Cloudflare R2 delivery.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Co-Founder \& CTO}{Mar 2025 -- Present}
+      {Longhorn Sim Racing}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Co-founded and lead technical direction of a full-stack TypeScript platform (Next.js, Prisma/PostgreSQL, Supabase) serving 170+ members and 60+ active drivers across 50+ competitive events.}
+        \resumeItem{Built race-condition-safe event registration (Postgres row-locking + FIFO waitlist), an automated competition results pipeline, and CI/CD via pnpm + Turborepo and Vercel.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Co-Founder \& CTO}{Apr 2026 -- Present}
+      {Trophy Sim Solutions}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Co-founded an LLC building professional sim racing systems for motorsport teams and training facilities; lead technical direction and shipped the marketing / lead-gen platform (Next.js, TypeScript, Tailwind).}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Selected Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Invest Check} (freelance) $|$ \emph{Next.js, Drizzle ORM, Neon Postgres, Better Auth, Stripe}}{}
+          \resumeItemListStart
+            \resumeItem{Verified-trading marketplace with Stripe subscriptions, live analytics, and a daily-digest cron.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{AgentWorkspaces} $|$ \emph{Cloudflare Workers, Durable Objects, WebSockets, Llama 3.3 70B}}{}
+          \resumeItemListStart
+            \resumeItem{Real-time multi-user AI collaboration platform with a structured LLM tool-calling engine.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, Python, C, C++, Java, Rust, SQL, Lua, Go} \\
+     \textbf{Frameworks}{: React, Next.js, Node.js, ROS 2, Electron, Prisma, Drizzle, Tailwind CSS} \\
+     \textbf{Systems}{: Distributed \& real-time systems, ROS 2, Gazebo, LiDAR, Kafka, MQTT, Protobuf, WebSockets, CAN bus} \\
+     \textbf{Infra}{: PostgreSQL, Supabase, Neon, Cloudflare, AWS, GCP, Docker, Vercel, Grafana, Stripe, CI/CD}
+    }}
+ \end{itemize}
+
+\end{document}
