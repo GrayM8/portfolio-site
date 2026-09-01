@@ -1,14 +1,17 @@
 %-------------------------
 % Gray Marshall - Resume
 % Format: Jake's Resume template (MIT) - https://github.com/jakegut/resume
-% Build:  bash resume/build.sh   (Tectonic; also compiles on Overleaf/pdflatex)
+% Build:  npm run resume:build   (Tectonic; also compiles on Overleaf/pdflatex)
 %
 % Two variants from one source:
 %   full   - includes resume/private.tex (git-ignored) if it exists, e.g. \newcommand{\phone}{512-555-0100}
 %   public - built via resume-public.tex, which defines \PUBLIC so private.tex is never read
+%
+% Every number in the bullets is sourced from the per-repo audits of 2026-09-01 (Desktop/resume_reports).
+% House style: verb first, no arrows or plus signs in prose, each bullet fills exactly two lines (<= ~245 chars).
 %-------------------------
 
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -33,12 +36,12 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+% Margins: 0.45in sides, 0.4in top and bottom (Jake's default is 0.5in all round)
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.2in}
 
 \urlstyle{same}
 
@@ -53,9 +56,11 @@
 
 %-------------------------
 % Custom commands
+% \par before \vspace so the glue is applied in vertical mode; Jake's original puts it inside the paragraph,
+% which leaves a phantom blank line whenever a bullet ends exactly at the right margin.
 \newcommand{\resumeItem}[1]{
   \item\small{
-    {#1 \vspace{-2pt}}
+    {#1}\par\vspace{-3pt}
   }
 }
 
@@ -100,9 +105,8 @@
 
 %----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape Gray (Matthew) Marshall} \\ \vspace{1pt}
-    \small Austin, TX $|$
-    \ifdefined\phone \phone{} $|$ \fi
+    \textbf{\Huge \scshape Gray (Matthew) Marshall} \\
+    \small \ifdefined\phone \phone{} $|$ \fi
     \href{mailto:matthew.gray.marshall@gmail.com}{\underline{matthew.gray.marshall@gmail.com}} $|$
     \href{https://linkedin.com/in/graymarshall}{\underline{linkedin.com/in/graymarshall}} $|$
     \href{https://github.com/GrayM8}{\underline{github.com/GrayM8}} $|$
@@ -116,7 +120,7 @@
       {The University of Texas at Austin}{Austin, TX}
       {B.S. Computer Science}{Expected May 2028}
       \resumeItemListStart
-        \resumeItem{\textbf{Relevant Coursework}: Data Structures, Algorithms \& Complexity, Operating Systems, Computer Architecture, Cloud Computing, Machine Learning, Modern Web Applications, iOS Mobile Computing}
+        \resumeItem{\textbf{Relevant Coursework}: Data Structures, Algorithms, Operating Systems, Computer Architecture, Machine Learning}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
 
@@ -126,41 +130,52 @@
 
     \resumeSubheading
       {Autonomous Systems Lead}{Jul 2026 -- Present}
-      {Longhorn Racing (Formula SAE EV)}{Austin, TX}
+      {Longhorn Racing Electric (Formula SAE)}{Austin, TX}
       \resumeItemListStart
-        \resumeItem{Founded and lead the team's first autonomous driving program, owning the full perception $\rightarrow$ planning $\rightarrow$ control stack end to end.}
-        \resumeItem{Built the driverless stack in ROS 2 + Gazebo: LiDAR-based perception, Delaunay-triangulation path planning, and pure-pursuit control, forming a complete real-time sensing $\rightarrow$ decision $\rightarrow$ actuation pipeline.}
-        \resumeItem{Engineered a simulation-first environment (procedural track generation, sensor simulation, mission state machine, metrics/replay harness) with interchangeable kinematic and Gazebo physics backends to validate the stack before hardware.}
+        \resumeItem{Founded and lead the team's first autonomous driving program, authoring the approved 2026--27 retrofit roadmap and owning architecture, delivery, colcon CI on GitHub Actions, a Docker dev container, and the docs.lhre.org onboarding site.}
+        \resumeItem{Built a 10-package ROS 2 Jazzy driverless stack solo (3.7K lines of Python, 25 topics, 65 parameters): Euclidean-clustering LiDAR cone detection, Delaunay centerline planning, and 20 Hz pure-pursuit control with curvature-adaptive lookahead.}
+        \resumeItem{Engineered a simulation-first pipeline with Catmull-Rom procedural tracks, FOV-limited sensor simulation, a five-state FSAE mission state machine, and swappable kinematic and Gazebo Harmonic physics backends behind one ROS 2 topic surface.}
       \resumeItemListEnd
 
-    \resumeSubSubheading
+    \resumeSubheading
       {Telemetry Software Engineer}{Aug 2024 -- Jul 2026}
+      {Longhorn Racing Electric (Formula SAE)}{Austin, TX}
       \resumeItemListStart
-        \resumeItem{Pioneered the team's first working telemetry system, a real-time pipeline (CAN $\rightarrow$ protobuf $\rightarrow$ MQTT $\rightarrow$ Kafka $\rightarrow$ PostgreSQL) ingesting 60--120 Hz sensor streams into Grafana and a TypeScript/React viewer used by 20+ engineers trackside.}
-        \resumeItem{Built a faster-than-real-time replay/test harness for validation; the system is now critical to driver training, tuning, and validating the team's in-house simulation software.}
+        \resumeItem{Co-built the team's telemetry system: Rust daemons on a Pi CM5 sample 71 CAN packets (195 signals, up to 333 Hz) into 100 Hz protobuf snapshots, uplinked over cellular MQTT into Kafka, gRPC, PostgreSQL, and 39 Grafana dashboards.}
+        \resumeItem{Owned the Next.js and React web tool as its top contributor, shipping the Kafka-backed live viewer that streams about 190 channels over Server-Sent Events at 20 Hz, replay, auth, and full mobile support used by strategists and the driver.}
+        \resumeItem{Created the in-car driver dashboard: React screens fed by a Rust daemon over Unix-socket IPC and a 30 Hz WebSocket, deployed as an 800x480 Chromium kiosk on the Pi (systemd, Plymouth, 6.5 s boot) and carried through first light on the car.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Lead Engineer, Recruiting Platform}{Feb 2026 -- Present}
+      {Longhorn Racing}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Lead engineer of lhrrecruiting.org, the Next.js 16, TypeScript, and Firebase platform running recruiting for UT's three Formula SAE teams: 2,340 applications from 983 applicants across 26 subsystems, reviewed by 172 staff; 44\% of the codebase.}
+        \resumeItem{Built its correctness and operations layer: Firestore transactions with optimistic-concurrency 409s, idempotent step sweeps, a lock-serialized AWS SES runner (2,096 decision emails in one wave), a 14-action audit log, and 12 regression suites.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Founder}{Mar 2026 -- Present}
       {PitLane Systems}{Austin, TX}
       \resumeItemListStart
-        \resumeItem{Founded a company building broadcast software for sim racing leagues; selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin.}
-        \resumeItem{Architected PitLane Director AC (Electron/React/TypeScript) with an AI director for automated camera control; built the full commercial stack: Better Auth + Stripe subscriptions, RSA-2048 JWT licensing, and Cloudflare R2 delivery.}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Co-Founder \& CTO}{Mar 2025 -- Present}
-      {Longhorn Sim Racing}{Austin, TX}
-      \resumeItemListStart
-        \resumeItem{Co-founded and lead technical direction of a full-stack TypeScript platform (Next.js, Prisma/PostgreSQL, Supabase) serving 170+ members and 60+ active drivers across 50+ competitive events.}
-        \resumeItem{Built race-condition-safe event registration (Postgres row-locking + FIFO waitlist), an automated competition results pipeline, and CI/CD via pnpm + Turborepo and Vercel.}
+        \resumeItem{Founded PitLane Systems to build broadcast software for sim racing leagues; selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin and named Official Broadcasting Partner and Gold Tier Sponsor of the Lonestar Cup.}
+        \resumeItem{Architected PitLane Director AC (Electron, TypeScript) for one-operator race broadcasts: a CSP Lua sidecar streams telemetry at 10 Hz over WebSocket, fused with Win32 shared memory via koffi FFI, driving OBS through 30 obs-websocket calls.}
+        \resumeItem{Built the AI director that scores race action every 100 ms across battles, incidents, and pit stops to cut cameras, plus 17 overlays, RFC 8628 device activation, Stripe subscriptions, RSA-2048 JWT licensing, and auto-updates over Cloudflare R2.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Co-Founder \& CTO}{Apr 2026 -- Present}
       {Trophy Sim Solutions}{Austin, TX}
       \resumeItemListStart
-        \resumeItem{Co-founded an LLC building professional sim racing systems for motorsport teams and training facilities; lead technical direction and shipped the marketing / lead-gen platform (Next.js, TypeScript, Tailwind).}
+        \resumeItem{Co-founded an LLC building sim racing systems for motorsport teams and training facilities; sole engineer on its live Next.js 16, TypeScript, and Neon Postgres platform (30K lines, 195 commits, 462 indexed URLs, 21 JSON-LD entity types).}
+        \resumeItem{Built a parts configurator over a 429-product, 90-brand catalog (\$295K MSRP) with a 13-rule compatibility engine across 17 categories and 74 typed spec fields, base62 build permalinks, and a nightly cron logging 12,083 price snapshots.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Co-Founder \& CTO}{Mar 2025 -- Present}
+      {Longhorn Sim Racing}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Co-founded Longhorn Sim Racing and built its Next.js 16 and Postgres platform (346 commits, 47 Prisma models) for 170+ members: race-condition-safe registration with SELECT FOR UPDATE locks, Stripe webhooks, and a Shopify GraphQL store.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -169,14 +184,14 @@
 \section{Selected Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{Invest Check} (freelance) $|$ \emph{Next.js, Drizzle ORM, Neon Postgres, Better Auth, Stripe}}{}
+          {\textbf{Invest Check} (contract via PitLane Systems) $|$ \emph{Next.js 16, Drizzle, Neon Postgres, Better Auth, Stripe}}{Apr -- Jul 2026}
           \resumeItemListStart
-            \resumeItem{Verified-trading marketplace with Stripe subscriptions, live analytics, and a daily-digest cron.}
+            \resumeItem{Sole engineer on a live verified-trading marketplace (45K lines, 61 trader profiles, 1,900+ trades): three Stripe checkout modes, a SnapTrade brokerage integration with an idempotent average-cost lot-pairing engine, and DocuSign onboarding.}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{AgentWorkspaces} $|$ \emph{Cloudflare Workers, Durable Objects, WebSockets, Llama 3.3 70B}}{}
+          {\textbf{AgentWorkspaces} $|$ \emph{Cloudflare Workers, Durable Objects, Workers AI, React 19}}{Feb 2026}
           \resumeItemListStart
-            \resumeItem{Real-time multi-user AI collaboration platform with a structured LLM tool-calling engine.}
+            \resumeItem{Live real-time collaboration app on Cloudflare Workers and Durable Objects: WebSocket Hibernation with alarm-driven stale-socket culling, a 22-message-type sync protocol, and a two-pass Workers AI (Llama 3.3 70B) loop with nine typed tools.}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
@@ -184,10 +199,11 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: TypeScript, Python, C, C++, Java, Rust, SQL, Lua, Go} \\
-     \textbf{Frameworks}{: React, Next.js, Node.js, ROS 2, Electron, Prisma, Drizzle, Tailwind CSS} \\
-     \textbf{Systems}{: Distributed \& real-time systems, ROS 2, Gazebo, LiDAR, Kafka, MQTT, Protobuf, WebSockets, CAN bus} \\
-     \textbf{Infra}{: PostgreSQL, Supabase, Neon, Cloudflare, AWS, GCP, Docker, Vercel, Grafana, Stripe, CI/CD}
+     \textbf{Languages}{: TypeScript, Python, Rust, C, C++, Java, Swift, Go, SQL, Lua} \\
+     \textbf{Frameworks}{: React 19, Next.js 16, Node.js, Express, Electron, ROS 2, Prisma, Drizzle, Tailwind CSS} \\
+     \textbf{Systems}{: Distributed \& real-time systems, Kafka, MQTT, gRPC, Protocol Buffers, WebSockets, CAN bus, Gazebo, LiDAR} \\
+     \textbf{Infra}{: PostgreSQL, Supabase, Neon, Firebase, Cloudflare, AWS, GCP, Docker, Bazel, GitHub Actions, Vercel, Grafana, Stripe} \\
+     \textbf{Developer Tools}{: Git, Linux/systemd, colcon, RViz2, PlotJuggler, Turborepo, PostHog, Sentry, Claude Code, Cursor, Codex}
     }}
  \end{itemize}
 
