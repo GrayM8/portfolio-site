@@ -110,7 +110,13 @@
     \href{mailto:matthew.gray.marshall@gmail.com}{\underline{matthew.gray.marshall@gmail.com}} $|$
     \href{https://linkedin.com/in/graymarshall}{\underline{linkedin.com/in/graymarshall}} $|$
     \href{https://github.com/GrayM8}{\underline{github.com/GrayM8}} $|$
-    \href{https://graymarshall.dev}{\underline{graymarshall.dev}}
+    % Visible text stays graymarshall.dev; the link targets the canonical www host and carries UTM tags so
+    % PostHog on the site can attribute visits to the resume, and to which copy of it (site download vs. sent).
+    \ifdefined\PUBLIC
+      \href{https://www.graymarshall.dev/?utm_source=resume&utm_medium=pdf&utm_campaign=internship-2027&utm_content=site}{\underline{graymarshall.dev}}
+    \else
+      \href{https://www.graymarshall.dev/?utm_source=resume&utm_medium=pdf&utm_campaign=internship-2027&utm_content=application}{\underline{graymarshall.dev}}
+    \fi
 \end{center}
 
 %-----------EDUCATION-----------
