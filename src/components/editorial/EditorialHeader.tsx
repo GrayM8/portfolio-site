@@ -13,12 +13,12 @@ import { PORTFOLIO } from "@/data/portfolio";
 async function requestResume(e: React.MouseEvent<HTMLAnchorElement>) {
   e.preventDefault();
   try {
-    const res = await fetch("/resume.pdf", { method: "HEAD", cache: "no-store" });
+    const res = await fetch("/Gray_Marshall_Resume.pdf", { method: "HEAD", cache: "no-store" });
     const type = res.headers.get("content-type") ?? "";
     if (res.ok && type.includes("pdf")) {
       const a = document.createElement("a");
-      a.href = "/resume.pdf";
-      a.download = "gray-marshall-resume.pdf";
+      a.href = "/Gray_Marshall_Resume.pdf";
+      a.download = "Gray_Marshall_Resume.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -171,7 +171,7 @@ export function EditorialHeader({ active, homeRoute = false }: Props) {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="/resume.pdf"
+              href="/Gray_Marshall_Resume.pdf"
               download
               onClick={requestResume}
               className="o3-link hidden lg:inline-block whitespace-nowrap text-[color:var(--sub)]"
@@ -209,7 +209,7 @@ export function EditorialHeader({ active, homeRoute = false }: Props) {
                 );
               })}
               <a
-                href="/resume.pdf"
+                href="/Gray_Marshall_Resume.pdf"
                 download
                 onClick={(e) => {
                   setMenuOpen(false);

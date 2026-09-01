@@ -300,7 +300,7 @@ export function TerminalSite() {
         { t: "out", content: "  contact      — how to reach me", color: "accent" },
         { t: "out", content: "  about        — longer introduction", color: "accent" },
         { t: "out", content: "  whoami       — one-liner", color: "accent" },
-        { t: "out", content: "  resume       — fetch resume.pdf (emails me if unavailable)", color: "accent" },
+        { t: "out", content: "  resume       — fetch Gray_Marshall_Resume.pdf (emails me if unavailable)", color: "accent" },
         { t: "out", content: "" },
         { t: "out", content: "shell:", muted: true },
         { t: "out", content: "  ls [-l]      — list virtual files", muted: true },
@@ -598,21 +598,21 @@ export function TerminalSite() {
         if (typeof window !== "undefined") {
           void (async () => {
             try {
-              const res = await fetch("/resume.pdf", {
+              const res = await fetch("/Gray_Marshall_Resume.pdf", {
                 method: "HEAD",
                 cache: "no-store",
               });
               const type = res.headers.get("content-type") ?? "";
               if (res.ok && type.includes("pdf")) {
                 const a = document.createElement("a");
-                a.href = "/resume.pdf";
-                a.download = "gray-marshall-resume.pdf";
+                a.href = "/Gray_Marshall_Resume.pdf";
+                a.download = "Gray_Marshall_Resume.pdf";
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
                 setHistory((h) => [
                   ...h,
-                  { t: "out", content: "→ /resume.pdf", color: "blue" },
+                  { t: "out", content: "→ /Gray_Marshall_Resume.pdf", color: "blue" },
                   {
                     t: "out",
                     content: "check your browser downloads.",
@@ -628,12 +628,12 @@ export function TerminalSite() {
               ...h,
               {
                 t: "out",
-                content: "curl: (22) /resume.pdf returned 404",
+                content: "curl: (22) /Gray_Marshall_Resume.pdf returned 404",
                 color: "red",
               },
               {
                 t: "out",
-                content: `resume.pdf isn't posted yet — email ${PORTFOLIO.email} for a copy.`,
+                content: `Gray_Marshall_Resume.pdf isn't posted yet — email ${PORTFOLIO.email} for a copy.`,
                 muted: true,
               },
               {
@@ -645,7 +645,7 @@ export function TerminalSite() {
           })();
         }
         return [
-          { t: "out", content: "fetching resume.pdf ...", color: "accent" },
+          { t: "out", content: "fetching Gray_Marshall_Resume.pdf ...", color: "accent" },
         ];
       },
       ls: (arg) => {
@@ -942,8 +942,8 @@ export function TerminalSite() {
           editorial: "/",
           tui: "/tui",
           terminal: "/tui",
-          resume: "/resume.pdf",
-          cv: "/resume.pdf",
+          resume: "/Gray_Marshall_Resume.pdf",
+          cv: "/Gray_Marshall_Resume.pdf",
         };
         const url = map[target];
         if (!url) {
@@ -1087,8 +1087,8 @@ export function TerminalSite() {
             "    resume — fetch the resume PDF.",
             "",
             "DESCRIPTION",
-            "    HEAD-probes /resume.pdf and downloads it as",
-            "    gray-marshall-resume.pdf. If the file is ever missing, prints a",
+            "    HEAD-probes /Gray_Marshall_Resume.pdf and downloads it as",
+            "    Gray_Marshall_Resume.pdf. If the file is ever missing, prints a",
             "    404 line and points you at `open email` instead.",
           ],
           open: [
