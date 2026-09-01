@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import {
   createContext,
   useCallback,
@@ -84,11 +85,17 @@ export function ModeThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleMode = useCallback(() => {
-    setMode(mode === "editorial" ? "terminal" : "editorial");
+    const next = mode === "editorial" ? "terminal" : "editorial";
+    posthog.capture("mode_switched", { from_mode: mode, to_mode: next });
+    setMode(next);
   }, [mode, setMode]);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((t) => (t === "dark" ? "light" : "dark"));
+    setThemeState((t) => {
+      const next = t === "dark" ? "light" : "dark";
+      posthog.capture("theme_toggled", { from_theme: t, to_theme: next });
+      return next;
+    });
   }, []);
 
   useEffect(() => {

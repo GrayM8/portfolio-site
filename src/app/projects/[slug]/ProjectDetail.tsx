@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
+import posthog from "posthog-js";
 import {
   PORTFOLIO,
   type AnyProject,
@@ -36,6 +38,16 @@ function toRoman(n: number): string {
 
 export function ProjectDetail({ project }: { project: AnyProject }) {
   const { theme } = useModeTheme();
+
+  useEffect(() => {
+    posthog.capture("project_viewed", {
+      project_slug: project.slug,
+      project_title: project.title,
+      project_status: project.status,
+      project_year: project.year,
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project.slug]);
   const c = paletteFor(theme);
   const cssVars = paletteToVars(c);
 
@@ -155,6 +167,14 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                       target="_blank"
                       rel="noreferrer"
                       className="pd-btn pd-btn-primary inline-flex items-center gap-2 px-4 py-2.5 border"
+                      onClick={() =>
+                        posthog.capture("project_link_clicked", {
+                          project_slug: project.slug,
+                          project_title: project.title,
+                          link_type: "live",
+                          link_url: project.link,
+                        })
+                      }
                     >
                       <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
                       <span>Visit live</span>
@@ -166,6 +186,14 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                       target="_blank"
                       rel="noreferrer"
                       className="pd-btn pd-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 border"
+                      onClick={() =>
+                        posthog.capture("project_link_clicked", {
+                          project_slug: project.slug,
+                          project_title: project.title,
+                          link_type: "repo",
+                          link_label: repoList[0]?.label ?? "Source",
+                        })
+                      }
                     >
                       <Github size={13} strokeWidth={1.75} aria-hidden />
                       <span>

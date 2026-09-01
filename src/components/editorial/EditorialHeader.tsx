@@ -8,6 +8,7 @@ import { ModeControls } from "../ModeControls";
 import { useModeTheme } from "../ModeThemeProvider";
 import { paletteFor } from "./palette";
 import { useAustinTemp } from "@/lib/weather";
+import posthog from "posthog-js";
 import { PORTFOLIO } from "@/data/portfolio";
 
 async function requestResume(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -22,6 +23,7 @@ async function requestResume(e: React.MouseEvent<HTMLAnchorElement>) {
       document.body.appendChild(a);
       a.click();
       a.remove();
+      posthog.capture("resume_downloaded", { surface: "editorial" });
       return;
     }
   } catch {

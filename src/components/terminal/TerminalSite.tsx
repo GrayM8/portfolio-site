@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useRouter } from "next/navigation";
+import posthog from "posthog-js";
 import { PORTFOLIO } from "@/data/portfolio";
 import { ModeControls } from "../ModeControls";
 import { useModeTheme } from "../ModeThemeProvider";
@@ -610,6 +611,7 @@ export function TerminalSite() {
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
+                posthog.capture("resume_downloaded", { surface: "terminal" });
                 setHistory((h) => [
                   ...h,
                   { t: "out", content: "→ /Gray_Marshall_Resume.pdf", color: "blue" },
@@ -958,7 +960,13 @@ export function TerminalSite() {
         if (typeof window !== "undefined") {
           if (url.startsWith("/")) router.push(url);
           else if (url.startsWith("mailto:")) window.location.href = url;
-          else window.open(url, "_blank", "noreferrer");
+          else {
+            posthog.capture("terminal_external_link_opened", {
+              target,
+              url,
+            });
+            window.open(url, "_blank", "noreferrer");
+          }
         }
         return [{ t: "out", content: `→ ${url}`, color: "blue" }];
       },
@@ -1303,6 +1311,13 @@ export function TerminalSite() {
       ]);
       return;
     }
+
+    // Track every command run in the terminal
+    posthog.capture("terminal_command_run", {
+      command: head,
+      has_arg: Boolean(arg),
+    });
+
     const result = fn(arg);
     if (result === "CLEAR") {
       setHistory([]);

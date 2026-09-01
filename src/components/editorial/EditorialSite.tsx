@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useState, type ElementType } from "react";
+import posthog from "posthog-js";
 import Link from "next/link";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import {
@@ -750,6 +751,11 @@ export function EditorialSite() {
                       target={href.startsWith("mailto:") ? undefined : "_blank"}
                       rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
                       className="group inline-flex items-center gap-2 text-[14px] sm:text-[15px] md:text-[16px] break-words text-[color:var(--ink)] transition-colors hover:text-[color:var(--accent)]"
+                      onClick={() =>
+                        posthog.capture("contact_link_clicked", {
+                          platform: k,
+                        })
+                      }
                     >
                       {Icon && (
                         <Icon
@@ -859,6 +865,15 @@ function EditorialFeature({
       href={`/projects/${p.slug}`}
       className="o3-feat grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 no-underline items-center"
       style={{ color: "inherit" }}
+      onClick={() =>
+        posthog.capture("project_card_clicked", {
+          project_slug: p.slug,
+          project_title: p.title,
+          project_status: p.status,
+          card_type: "featured",
+          position: idx,
+        })
+      }
     >
       <div
         className={`w-full ${flip ? "lg:order-2" : "lg:order-1"}`}
@@ -989,10 +1004,22 @@ function ProjectTile({
   const outerProps = isLinked
     ? { href: `/projects/${p.slug}` }
     : ({} as Record<string, never>);
+  const tileClickProps = isLinked
+    ? {
+        onClick: () =>
+          posthog.capture("project_card_clicked", {
+            project_slug: p.slug,
+            project_title: p.title,
+            project_status: p.status,
+            card_type: compact ? "archive" : "index",
+          }),
+      }
+    : {};
 
   return (
     <Outer
       {...outerProps}
+      {...tileClickProps}
       className="o3-tile relative overflow-hidden border font-mono block no-underline"
       style={{
         borderColor: c.rule,
@@ -1106,6 +1133,15 @@ function FeatureNote({
       rel={isExternal ? "noreferrer" : undefined}
       className="o3-feat block no-underline"
       style={{ color: "inherit" }}
+      onClick={() =>
+        posthog.capture("note_clicked", {
+          note_title: n.title,
+          note_tag: n.tag,
+          note_date: n.date,
+          is_lead: Boolean(lead),
+          is_external: isExternal,
+        })
+      }
     >
       <div
         className="o3-kicker mb-2.5"
