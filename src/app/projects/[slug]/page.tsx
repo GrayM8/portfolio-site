@@ -6,6 +6,9 @@ import { ProjectDetail } from "./ProjectDetail";
 
 type Params = Promise<{ slug: string }>;
 
+// Only the slugs returned below exist; anything else is a 404 rather than a page rendered on request.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
 }

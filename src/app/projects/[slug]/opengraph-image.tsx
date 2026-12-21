@@ -1,9 +1,17 @@
-import { getProjectBySlug } from "@/data/portfolio";
+import { getAllProjectSlugs, getProjectBySlug } from "@/data/portfolio";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og";
 
 export const alt = "Project — Gray Marshall";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
+
+// Only the known project slugs get an image, all rendered at build time.
+// Any other slug is a 404, so no visitor-supplied text is ever rendered into an image.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllProjectSlugs().map((slug) => ({ slug }));
+}
 
 type Params = Promise<{ slug: string }>;
 
@@ -31,7 +39,7 @@ export default async function Image({ params }: { params: Params }) {
       kicker: "Case · not found",
       title: ["Project", "not found"],
       italicSecondLine: true,
-      footerLeft: `graymarshall.dev/projects/${slug}`,
+      footerLeft: "graymarshall.dev/projects",
     });
   }
 
