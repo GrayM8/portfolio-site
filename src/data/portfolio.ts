@@ -192,17 +192,17 @@ export const PORTFOLIO: Portfolio = {
       ],
       bullets: [
         "Multi-car distributed telemetry: on-car protobuf → MQTT → Kafka → Postgres, fed into live Grafana dashboards and a custom Next.js viewer tool.",
-        "Owned the web viewer as its top contributor — NextAuth, Prisma, live Kafka + historical Postgres, Leaflet track maps, D3 / Chart.js / three.js plots.",
+        "Owned the web viewer as its top contributor: NextAuth, Prisma, live Kafka + historical Postgres, Leaflet track maps, D3 / Chart.js / three.js plots.",
         "Co-built with the telemetry team: Rust daemons on the car sample 71 CAN packets (195 signals, up to 333 Hz) into 100 Hz protobuf snapshots, uplinked over cellular MQTT.",
       ],
       overview:
-        "A distributed, multi-car telemetry platform for Longhorn Racing Electric's FSAE fleet — on-car protobuf emission over MQTT, Kafka streaming, multi-schema Postgres persistence, and live visualization via both Grafana and a custom Next.js viewer tool. Built alongside the rest of the telemetry team over two years; I owned the web tool and created the in-car driver dashboard, then handed both off in July 2026 to found the team's autonomous program.",
+        "A distributed, multi-car telemetry platform for Longhorn Racing Electric's FSAE fleet: on-car protobuf emission over MQTT, Kafka streaming, multi-schema Postgres persistence, and live visualization via both Grafana and a custom Next.js viewer tool. Built alongside the rest of the telemetry team over two years; I owned the web tool and created the in-car driver dashboard before moving in July 2026 to found the team's autonomous program.",
       detailBullets: [
-        "Co-built a multi-car telemetry platform spanning on-car protobuf emission, MQTT + Kafka streaming, multi-schema Postgres persistence, and live visualization via Grafana alongside a custom Next.js viewer — built as a team, with other engineers owning the processor services and parts of the ingest layer.",
+        "Co-built a multi-car telemetry platform spanning on-car protobuf emission, MQTT + Kafka streaming, multi-schema Postgres persistence, and live visualization via Grafana alongside a custom Next.js viewer, built as a team with other engineers owning the processor services and parts of the ingest layer.",
         "Owned the Next.js 15 viewer tool as its top contributor: NextAuth + Prisma, a kafkajs live consumer for realtime plots, historical Postgres queries, Leaflet track maps, D3 / Chart.js / three.js visualizations, and a drag-and-drop dashboard layout.",
         "Live viewer: streams about 190 channels from Kafka to the browser over Server-Sent Events at 20 Hz, with session replay, auth, and full mobile support for strategists and the driver.",
-        "Live + retrospective dashboarding: realtime Grafana panels fed by a custom Kafka datasource plus retrospective Postgres-sourced dashboards for post-session analysis, 39 dashboards in all at handoff.",
-        "Built for real track conditions — spotty trackside connectivity, high-frequency CAN data loads, and a team-built platform where other engineers own the processor services (lap timing, GPS classification, track mapping, GG-plot) and the build and deployment tooling that plug into the same Kafka + database layer.",
+        "Live + retrospective dashboarding: realtime Grafana panels fed by a custom Kafka datasource plus retrospective Postgres-sourced dashboards for post-session analysis, 39 Grafana dashboards in all.",
+        "Built for real track conditions: spotty trackside connectivity, high-frequency CAN data loads, and a team-built platform where other engineers own the processor services (lap timing, GPS classification, track mapping, GG-plot) and the build and deployment tooling that plug into the same Kafka + database layer.",
       ],
       image: "/assets/proj-telemetry.png",
       repos: [
@@ -342,7 +342,7 @@ export const PORTFOLIO: Portfolio = {
         "Architected a phased data layer where the broadcaster is the only required install — AC SharedMemory plus a CSP Lua sidecar on WebSocket :9101 delivers full session-wide data with zero driver coordination.",
         "Shipped a director dashboard with live leaderboard, battle detection, minimap, program monitor, and one-click camera cuts — the goal being to run an entire race broadcast without ever alt-tabbing into AC.",
         "Built an AI director that scores live race action (battles, incidents, leader, pit activity) and switches cameras automatically with broadcaster override and cooldown.",
-        "Ships a local overlay server on :9100 plus 17 overlays — a five-piece Pro broadcast set (Timing Tower, Lower Third, Battle Graphic, Telemetry HUD, Track Map), five Simple templates, and a seven-piece Lonestar Cup set — each with a manifest-driven control panel and hot-reload dev workflow.",
+        "Ships a local overlay server on :9100 plus 17 overlays: a five-piece Pro broadcast set (Timing Tower, Lower Third, Battle Graphic, Telemetry HUD, Track Map), five Simple templates, and a seven-piece Lonestar Cup set, each with a manifest-driven control panel and hot-reload dev workflow.",
         "Direct OBS integration via obs-websocket for scene/source control, recording, and replay buffer from within the director dashboard.",
         "Windows-only desktop app with Electron Builder, auto-updater proxy, and activation via RSA-2048 JWT tokens issued by the distribution site.",
       ],
