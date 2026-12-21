@@ -172,7 +172,7 @@ export const PORTFOLIO: Portfolio = {
       metrics: [
         { k: "members", v: "170+" },
         { k: "events", v: "50+" },
-        { k: "commits", v: "490+" },
+        { k: "cup seasons", v: "3" },
       ],
     },
     {
@@ -532,7 +532,7 @@ export const PORTFOLIO: Portfolio = {
       location: "Austin, TX",
       logo: "/assets/lsr.png",
       bullets: [
-        "Co-founded Longhorn Sim Racing and built its Next.js 16 and Postgres platform (490+ commits, 91 Prisma models) for 170+ members: race-condition-safe registration with SELECT FOR UPDATE locks, Stripe webhooks, and a Shopify GraphQL store.",
+        "Co-founded Longhorn Sim Racing and built its Next.js 16 and Postgres platform (346 commits, 47 Prisma models) for 170+ members: race-condition-safe registration with SELECT FOR UPDATE locks, Stripe webhooks, and a Shopify GraphQL store.",
         "Built the system that runs the club's competitions: live scoring, race results, driver tracking, and season standings for the streamed Lonestar Cup league, plus race calendars and event waitlists.",
       ],
       skills: [
