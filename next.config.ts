@@ -21,11 +21,16 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     return [
-      // The resume used to live at /resume.pdf; keep old links (LinkedIn, applications) working.
+      // The resume is no longer served. Old links (LinkedIn, applications) land on the home page.
       {
         source: "/resume.pdf",
-        destination: "/Gray_Marshall_Resume.pdf",
-        permanent: true,
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/Gray_Marshall_Resume.pdf",
+        destination: "/",
+        permanent: false,
       },
     ];
   },

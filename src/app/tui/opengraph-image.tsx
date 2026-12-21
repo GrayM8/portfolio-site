@@ -10,7 +10,7 @@ export default async function Image() {
     title: ["gray@austin", "~$ help"],
     italicSecondLine: true,
     description:
-      "Interactive TUI portfolio. Type help, work, projects, case <slug>, resume, or neofetch.",
+      "Interactive TUI portfolio. Type help, work, projects, case <slug>, or neofetch.",
     footerLeft: "graymarshall.dev/tui",
     footerRight: "zsh · 120×32",
   });

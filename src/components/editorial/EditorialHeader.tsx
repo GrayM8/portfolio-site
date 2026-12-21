@@ -8,33 +8,6 @@ import { ModeControls } from "../ModeControls";
 import { useModeTheme } from "../ModeThemeProvider";
 import { paletteFor } from "./palette";
 import { useAustinTemp } from "@/lib/weather";
-import posthog from "posthog-js";
-import { PORTFOLIO } from "@/data/portfolio";
-
-async function requestResume(e: React.MouseEvent<HTMLAnchorElement>) {
-  e.preventDefault();
-  try {
-    const res = await fetch("/Gray_Marshall_Resume.pdf", { method: "HEAD", cache: "no-store" });
-    const type = res.headers.get("content-type") ?? "";
-    if (res.ok && type.includes("pdf")) {
-      const a = document.createElement("a");
-      a.href = "/Gray_Marshall_Resume.pdf";
-      a.download = "Gray_Marshall_Resume.pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      posthog.capture("resume_downloaded", { surface: "editorial" });
-      return;
-    }
-  } catch {
-    // fall through to mailto fallback
-  }
-  const subject = encodeURIComponent("Resume request — graymarshall.dev");
-  const body = encodeURIComponent(
-    "Hi Gray,\n\nCould you send a copy of your resume?\n\nThanks!",
-  );
-  window.location.href = `mailto:${PORTFOLIO.email}?subject=${subject}&body=${body}`;
-}
 
 const WRAP = "mx-auto w-full max-w-[1440px]";
 const PAD = "px-5 sm:px-8 md:px-10 lg:px-12";
@@ -172,14 +145,6 @@ export function EditorialHeader({ active, homeRoute = false }: Props) {
           </button>
 
           <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="/Gray_Marshall_Resume.pdf"
-              download
-              onClick={requestResume}
-              className="o3-link hidden lg:inline-block whitespace-nowrap text-[color:var(--sub)]"
-            >
-              ↓ Resume
-            </a>
             <ModeControls palette="editorial" />
           </div>
         </div>
@@ -210,17 +175,6 @@ export function EditorialHeader({ active, homeRoute = false }: Props) {
                   </Link>
                 );
               })}
-              <a
-                href="/Gray_Marshall_Resume.pdf"
-                download
-                onClick={(e) => {
-                  setMenuOpen(false);
-                  void requestResume(e);
-                }}
-                className="o3-link py-2 text-[color:var(--sub)] w-fit"
-              >
-                ↓ Resume
-              </a>
             </div>
           </div>
         )}

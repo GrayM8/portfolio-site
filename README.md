@@ -5,7 +5,7 @@ Personal portfolio of [Gray Marshall](https://www.graymarshall.dev) — software
 The site has two modes that share the same data:
 
 - **Editorial** (`/`) — a magazine-style layout with serif display type, engagement history, project tiles, and a live GitHub activity chart.
-- **Terminal** (`:terminal`, `/tui`) — a fully keyboard-driven TTY with `help`, `ls`, `cat`, `man`, `goto`, `resume`, and friends. Same content, different render.
+- **Terminal** (`:terminal`, `/tui`) — a fully keyboard-driven TTY with `help`, `ls`, `cat`, `man`, `goto`, and friends. Same content, different render.
 
 Toggle between them from the header; theme (light/dark) persists per mode in `localStorage` and is applied pre-hydration so there's no flash.
 
