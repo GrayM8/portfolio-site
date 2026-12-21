@@ -16,8 +16,6 @@ export function ProfileJsonLd() {
 
   const worksFor = [
     { name: "PitLane Systems", url: "https://www.pitlanesystems.com" },
-    { name: "Longhorn Sim Racing", url: "https://www.longhornsimracing.org" },
-    { name: "Trophy Sim Solutions", url: "https://www.trophysim.com" },
     { name: "Longhorn Racing", url: "https://www.longhornracing.org" },
   ];
 

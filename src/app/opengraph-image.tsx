@@ -18,12 +18,6 @@ async function loadHeadshotDataUrl(): Promise<string | undefined> {
   }
 }
 
-function formatToday(): string {
-  const now = new Date();
-  const month = now.toLocaleString("en-US", { month: "short" });
-  return `${month} ${now.getDate()} · ${now.getFullYear()}`;
-}
-
 export default async function Image() {
   const headshot = await loadHeadshotDataUrl();
   return renderOgImage({
@@ -31,10 +25,9 @@ export default async function Image() {
     title: ["Building", "things that", "don't break"],
     italicSecondLine: true,
     description:
-      "Third-year CS at UT Austin. Founder of PitLane Systems, co-founder and CTO at Longhorn Sim Racing and Trophy Sim Solutions, telemetry + autonomy engineer on Longhorn Racing.",
+      "Third-year CS at UT Austin. Software Engineer Intern at Neuralink, starting January 2027. Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems.",
     image: headshot,
-    imageCaption: "Austin · 2026",
+    imageCaption: "Austin, TX",
     footerLeft: "graymarshall.dev",
-    footerRight: formatToday(),
   });
 }

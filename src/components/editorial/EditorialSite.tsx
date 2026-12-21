@@ -136,34 +136,9 @@ export function EditorialSite() {
                 style={{ color: c.ink }}
               >
                 <span className="o3-kicker mr-2">Summary</span>
-                Gray Marshall is a third-year CS student at UT Austin — founder of{" "}
-                <a
-                  href="https://www.pitlanesystems.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="soft-link"
-                >
-                  PitLane Systems
-                </a>
-                , co-founder and CTO at{" "}
-                <a
-                  href="https://www.longhornsimracing.org"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="soft-link"
-                >
-                  Longhorn Sim Racing
-                </a>{" "}
-                and{" "}
-                <a
-                  href="https://www.trophysim.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="soft-link"
-                >
-                  Trophy Sim Solutions
-                </a>
-                , and the autonomous systems lead and former telemetry engineer at{" "}
+                Gray Marshall is a third-year CS student at UT Austin and a
+                Software Engineer Intern at Neuralink, starting January 2027.
+                He leads the autonomous driving program he founded at{" "}
                 <a
                   href="https://www.longhornracing.org"
                   target="_blank"
@@ -171,6 +146,25 @@ export function EditorialSite() {
                   className="soft-link"
                 >
                   Longhorn Racing
+                </a>
+                , founded{" "}
+                <a
+                  href="https://www.pitlanesystems.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="soft-link"
+                >
+                  PitLane Systems
+                </a>{" "}
+                to build broadcast software for sim racing leagues, and
+                co-founded{" "}
+                <a
+                  href="https://www.longhornsimracing.org"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="soft-link"
+                >
+                  Longhorn Sim Racing
                 </a>
                 . This is where the work lives.
               </div>
@@ -207,7 +201,7 @@ export function EditorialSite() {
                   }}
                 >
                   <div style={{ color: c.accent }}>Gray Marshall</div>
-                  <div style={{ color: c.sub }}>Austin · 2026</div>
+                  <div style={{ color: c.sub }}>Austin, TX</div>
                 </div>
               </div>
               <LiveTelemetry c={c} username={P.github.replace(/^github\.com\//, "")} />
@@ -272,12 +266,12 @@ export function EditorialSite() {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-5 md:gap-6">
                 {(
                   [
-                    ["2nd", "year at UT Austin"],
-                    ["2 race cars", "shipping telemetry for"],
-                    ["3 companies", "co-founded or led"],
+                    ["3rd", "year, CS at UT Austin"],
+                    ["22", "ROS 2 packages in the driverless stack"],
+                    ["195", "CAN signals in the telemetry I co-built"],
                     ["McCombs Fellow", "2026 cohort"],
-                    ["100+", "drivers on LSR"],
-                    ["<40ms", "p99 telemetry latency"],
+                    ["17", "overlays in PitLane Director AC"],
+                    ["170+", "members on the LSR platform"],
                   ] as const
                 ).map(([v, k]) => (
                   <div
@@ -360,7 +354,11 @@ export function EditorialSite() {
             title="Currently at the bench"
             sub={nowSub}
           />
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <div
+            className={`mt-8 grid grid-cols-1 sm:grid-cols-2 ${
+              P.now.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+            } gap-5 md:gap-6`}
+          >
             {P.now.map((n, i) => (
               <div key={i}>
                 <div

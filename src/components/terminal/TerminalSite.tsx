@@ -305,7 +305,7 @@ export function TerminalSite() {
         { t: "out", content: "  ls [-l]      — list virtual files", muted: true },
         { t: "out", content: "  cat <file>   — print file (| head -N | tail -N | wc -l)", muted: true },
         { t: "out", content: "  echo <text>  — print arguments", muted: true },
-        { t: "out", content: "  date         — current time (CST)", muted: true },
+        { t: "out", content: "  date         — current time (CT)", muted: true },
         { t: "out", content: "  pwd          — current directory", muted: true },
         { t: "out", content: "  uname [-a]   — system banner", muted: true },
         { t: "out", content: "  uptime       — time since Aug 2024", muted: true },
@@ -694,12 +694,12 @@ export function TerminalSite() {
             },
             {
               t: "out",
-              content: "telemetry.service        loaded active",
+              content: "autonomy.service         loaded active",
               color: "green",
             },
             {
               t: "out",
-              content: "lsr.service              loaded active",
+              content: "pitlane.service          loaded active",
               color: "green",
             },
           ];
@@ -1399,10 +1399,7 @@ export function TerminalSite() {
             ))}
           </div>
           <div className="tui-meta">
-            <span className="tui-meta-chip tui-meta-long">
-              status:&nbsp;<span style={{ color: c.green }}>available</span>
-            </span>
-            <span className="tui-meta-chip tui-meta-long">tz: CST</span>
+            <span className="tui-meta-chip tui-meta-long">tz: CT</span>
             {temp !== null && (
               <span className="tui-meta-chip tui-meta-long">
                 aus&nbsp;{temp}°F
