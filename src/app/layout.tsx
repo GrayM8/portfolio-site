@@ -1,10 +1,11 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Fraunces, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ModeThemeProvider } from "@/components/ModeThemeProvider";
 import { PORTFOLIO } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
+import { THEME_COLOR, THEME_KEY } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -49,10 +50,15 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, address: false, email: false },
 };
 
-// The dark cover colour; dark is the default theme whatever the system prefers.
-export const viewport: Viewport = {
-  themeColor: "#18160f",
-};
+/*
+ * Runs before first paint, so nothing flashes dark for a light-theme visitor.
+ * Dark is the default whatever the system prefers.
+ */
+const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem(${JSON.stringify(
+  THEME_KEY,
+)})}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=${JSON.stringify(
+  THEME_COLOR,
+)}[t]})();`;
 
 export default function RootLayout({
   children,
@@ -67,14 +73,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Pre-hydration theme script: runs synchronously before first paint
-            so pages without an EditorialSite/TerminalSite wrapper (like the
-            404 page) don't flash white before React hydrates. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('gm_theme');var v=(t==='light'||t==='dark')?t:'dark';document.documentElement.setAttribute('data-theme',v);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`,
-          }}
-        />
+        {/* Here rather than in `viewport`, so page changes never put back the default. */}
+        <meta name="theme-color" content={THEME_COLOR.dark} suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         <ModeThemeProvider>{children}</ModeThemeProvider>
