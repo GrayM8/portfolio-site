@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="1200" height="960" role="img" aria-labelledby="t d">
   <title id="t">One driverless stack, from simulation to the car</title>
-  <desc id="d">Perception, state estimation, planning and control run on one ROS 2 topic surface, with a mission manager and a safety supervisor over them. Under that surface the vehicle is swapped: a kinematic model, Gazebo Harmonic and Orion's Modelica model work in simulation, and Orion, the car, is in hardware bring-up.</desc>
+  <desc id="d">Perception, state estimation, planning and control run on one ROS 2 topic surface, with a mission manager and a safety supervisor over them. Under that surface the vehicle is swapped: a kinematic model, Gazebo Harmonic and Orion's Modelica model work in simulation, and Orion, the car, is in bench bring-up.</desc>
   <style>
     text { font-family: Georgia, "Times New Roman", serif; fill: #f4ecd6; text-anchor: middle; }
     .k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 23px; letter-spacing: 1px; }
@@ -33,7 +33,6 @@
 
   <!-- the stack -->
   <text class="k s a" x="28" y="44">DRIVERLESS STACK</text>
-  <text class="k e m" x="772" y="44">RUNS UNCHANGED</text>
 
   <rect class="b" x="28" y="62" width="359" height="68"/>
   <rect class="b" x="413" y="62" width="359" height="68"/>
@@ -105,5 +104,5 @@
   <path class="l" d="M28 581v10h551v-10"/>
   <path class="l d" d="M606 581v10h166v-10"/>
   <text class="k m" x="303.5" y="619">WORKING IN SIMULATION</text>
-  <text class="k a" x="689" y="619">BRING-UP</text>
+  <text class="k a" x="689" y="619">BENCH BRING-UP</text>
 </svg>

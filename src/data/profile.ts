@@ -10,7 +10,7 @@ import { PORTFOLIO, type Metric, type NowItem } from "./portfolio";
 export type SummaryRun = { text: string; href?: string };
 
 export type Profile = {
-  /** One-line headline (terminal status line, neofetch). Never about job-seeking. */
+  /** One-line headline (terminal status line, neofetch). */
   status: string;
   /** "third-year" until August 2027, then "fourth-year". */
   standing: string;
@@ -68,7 +68,7 @@ export function getProfile(now: Date): Profile {
   const longhornNow: NowItem = {
     what:
       nl === "upcoming"
-        ? "Leading the autonomous program as the driverless stack moves from simulation onto Orion."
+        ? "Leading the autonomous program as the driverless stack moves from simulation to real hardware."
         : "Autonomous Systems Lead of the driverless program I founded in 2026.",
     where: "Longhorn Racing",
   };

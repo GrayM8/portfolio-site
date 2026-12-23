@@ -264,9 +264,9 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                   eager
                   videoControls
                 />
-                {project.imageCredit && (
+                {(project.imageCaption || project.imageCredit) && (
                   <figcaption className="mt-6 font-mono text-[11px] text-sub">
-                    {project.imageCredit}
+                    {[project.imageCaption, project.imageCredit].filter(Boolean).join(" ")}
                   </figcaption>
                 )}
               </figure>
