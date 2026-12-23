@@ -41,7 +41,7 @@ export function ProjectFigure({ figure, number }: { figure: Figure; number: numb
           Fig. {String(number).padStart(2, "0")}
         </span>
         {caption && (
-          <span className="font-serif italic text-[15px] md:text-[16px] leading-[1.5] max-w-[62ch]">
+          <span className="font-serif italic text-[15px] md:text-[16px] leading-[1.5] max-w-[66ch] text-pretty">
             {caption}
           </span>
         )}

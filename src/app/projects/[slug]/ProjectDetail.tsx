@@ -68,6 +68,9 @@ function splitLead(note: string): { lead?: string; rest?: string } {
   return { rest: note };
 }
 
+const RUNNING: ProjectStatus[] = ["Live", "In Service"];
+const STOPPED: ProjectStatus[] = ["Paused", "Archived"];
+
 const lineup: AnyProject[] = [
   ...PORTFOLIO.featured,
   ...PORTFOLIO.projects.filter((p): p is typeof p & { slug: string } => Boolean(p.slug)),
@@ -93,12 +96,10 @@ function relatedTo(project: AnyProject): AnyProject[] {
     const overlap = techOf(p)
       .filter((t) => tech.includes(t))
       .reduce((sum, t) => sum + 2 / lineup.filter((q) => techOf(q).includes(t)).length, 0);
-    return (
-      shared * 3 +
-      overlap +
-      (PORTFOLIO.featured.some((f) => f.slug === p.slug) ? 2 : 0) -
-      (p.status === "Archived" || p.status === "Paused" ? 2 : 0)
-    );
+    // Featured work wins over a weak link, the lead project most of all.
+    const rank = PORTFOLIO.featured.findIndex((f) => f.slug === p.slug);
+    const featured = rank < 0 ? 0 : 3 - rank * 0.5;
+    return shared * 3 + overlap + featured - (STOPPED.includes(p.status) ? 2 : 0);
   };
   return lineup
     .filter((p) => p.slug !== project.slug)
@@ -121,7 +122,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
   // The first figure follows the overview, the second the highlights, and the
   // rest are spread evenly through the notes.
   const figures = (project.figures ?? []).map((figure, i) => (
-    <ProjectFigure key={figure.src} figure={figure} number={i + (hasHero ? 2 : 1)} />
+    <ProjectFigure key={figure.src} figure={figure} number={i + 1} />
   ));
   const [overviewFigure] = figures;
   const highlightsFigure = highlights.length > 0 ? figures[1] : undefined;
@@ -182,7 +183,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
         <header className={`${WRAP} ${PAD} pt-10 pb-12 md:pt-14 md:pb-16 lg:pt-16 lg:pb-20`}>
           <Link
             href="/#index"
-            className="pd-crumb inline-flex items-center gap-2 mb-8 md:mb-10 font-mono text-[11px] uppercase tracking-widest"
+            className="pd-crumb inline-flex items-center gap-2 py-2 -mt-2 mb-6 md:mb-8 font-mono text-[11px] uppercase tracking-widest"
           >
             <ArrowLeft size={12} strokeWidth={1.75} aria-hidden />
             <span>Back to index</span>
@@ -235,7 +236,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                     >
                       <Github size={13} strokeWidth={1.75} aria-hidden />
                       <span>{repo.label}</span>
-                      <span className="sr-only">on GitHub</span>
+                      <span className="sr-only">&nbsp;on GitHub</span>
                     </ProjectLink>
                   ))}
                 </div>
@@ -249,13 +250,8 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
 
             {hasHero && (
               <figure className="m-0 w-full" style={{ perspective: "1200px" }}>
-                <FeatureTile
-                  p={project}
-                  isEven={false}
-                  label={`FIG. 01 · ${slug}`}
-                  eager
-                  videoControls
-                />
+                {/* No corner label: it would cover the screenshot's own header. */}
+                <FeatureTile p={project} isEven={false} label="" eager videoControls />
                 {project.imageCredit && (
                   <figcaption className="mt-6 font-mono text-[11px] text-[color:var(--sub)]">
                     {project.imageCredit}
@@ -366,9 +362,6 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
     </div>
   );
 }
-
-const RUNNING: ProjectStatus[] = ["Live", "In Service"];
-const STOPPED: ProjectStatus[] = ["Paused", "Archived"];
 
 /** Same marks as the home page: solid when running, half when on its way, hollow and quiet when stopped. */
 function Status({ status }: { status: ProjectStatus }) {
@@ -498,7 +491,9 @@ function Notes({ notes, first }: { notes: string[]; first: number }) {
               {rest && (
                 <p
                   className={`m-0 text-pretty ${
-                    lead ? `pd-soft ${rest.startsWith("`") ? "" : "first-letter:uppercase"}` : ""
+                    lead
+                      ? `pd-soft ${rest.startsWith("`") ? "" : "first-letter:uppercase"}`
+                      : "font-serif text-[17px] md:text-[18px] leading-[1.5]"
                   }`}
                 >
                   <Rich text={rest} />
