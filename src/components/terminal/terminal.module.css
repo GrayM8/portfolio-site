@@ -112,6 +112,11 @@
   margin-top: 0.8em;
 }
 
+/* What `clear` leaves behind. */
+.entry:empty + .entry {
+  margin-top: 0;
+}
+
 @keyframes appear {
   from {
     opacity: 0;
@@ -438,15 +443,20 @@
     display: none;
   }
 
-  /* Short cells share a line; the long last cell gets its own. */
+  /* Short cells share a line, the long last cell gets its own, and whatever
+     wraps hangs under the first cell. */
   .stack {
     display: flex;
     flex-wrap: wrap;
+    padding-left: 2ch;
+  }
+
+  .stack > :first-child {
+    margin-left: -2ch;
   }
 
   .stack > :last-child {
     flex-basis: 100%;
-    padding-left: 2ch;
   }
 
   .stack + .stack {

@@ -340,7 +340,9 @@ export function buildSite(nowIso: string) {
       { stack: true },
     );
 
-  const nameLine = text([{ text: P.name, tone: "strong" }, ` · ${P.role} · ${P.location}`]);
+  // No-break spaces keep "Austin, TX" together on narrow phones.
+  const place = P.location.replace(/ /g, "\u00a0");
+  const nameLine = text([{ text: P.name, tone: "strong" }, ` · ${P.role} · ${place}`]);
 
   const whoami = (): Line[] => [nameLine, text(P.status, "accent"), text(P.tagline, "muted")];
 

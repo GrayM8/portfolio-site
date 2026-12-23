@@ -282,7 +282,7 @@ function systemctl(args: string[], { site }: Context): Line[] {
       const active: Text = {
         upcoming: { text: `enabled, ${when}`, tone: "blue" as const },
         current: { text: `active (running) for ${when}`, tone: "green" as const },
-        former: `inactive (dead), ran ${when}`,
+        former: `inactive, ran ${when}`,
       }[state];
       return [
         text([{ text: `${unit.name}.service`, tone: "strong" }, `: ${role.title}, ${role.org}`]),
@@ -309,7 +309,7 @@ function systemctl(args: string[], { site }: Context): Line[] {
   if (/^(re)?(start|load)$|^(stop|kill|enable|disable|mask)$/.test(verb)) {
     return [
       error(`Failed to ${verb} ${unit?.name ?? "gray"}.service: Interactive authentication required.`),
-      ...(/^(stop|kill|disable|mask)$/.test(verb)
+      ...(!unit && /^(stop|kill|disable|mask)$/.test(verb)
         ? [text("It has Restart=always anyway.", "muted")]
         : []),
     ];
