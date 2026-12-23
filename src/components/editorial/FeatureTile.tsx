@@ -19,8 +19,6 @@ type Props = {
   p: FeatureTileProject;
   /** When true, rests tilted right; otherwise tilted left. */
   isEven?: boolean;
-  /** Not drawn: figure labels belong under the picture. Accepted until the home page stops passing it. */
-  label?: string;
   /** Rendered widths, for `srcset`. The default fits a half-width column from 1024px up. */
   sizes?: string;
   /** Above the fold: load at once and at high priority. */
