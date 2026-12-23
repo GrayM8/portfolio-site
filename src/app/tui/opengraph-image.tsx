@@ -1,6 +1,6 @@
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og";
 
-export const alt = "gray@austin:~$ — Gray Marshall";
+export const alt = "gray@austin:~$ help, the terminal version of Gray Marshall's portfolio";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -10,8 +10,8 @@ export default async function Image() {
     title: ["gray@austin", "~$ help"],
     italicSecondLine: true,
     description:
-      "Interactive TUI portfolio. Type help, work, projects, case <slug>, or neofetch.",
+      "Gray Marshall's portfolio as a working terminal: projects, roles, and writing, one command at a time.",
     footerLeft: "graymarshall.dev/tui",
-    footerRight: "zsh · 120×32",
+    footerRight: "zsh, more or less",
   });
 }
