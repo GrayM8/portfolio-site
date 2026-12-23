@@ -44,7 +44,7 @@ export function FeatureTile({
   isEven = true,
   label,
   aspect,
-  sizes = "(min-width: 1440px) 640px, (min-width: 1024px) 48vw, 100vw",
+  sizes = "(min-width: 1440px) 700px, (min-width: 1024px) 50vw, 100vw",
   eager = false,
   videoControls = false,
 }: Props) {
