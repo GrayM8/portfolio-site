@@ -143,7 +143,7 @@ export const PORTFOLIO: Portfolio = {
   github: "github.com/GrayM8",
   linkedin: "linkedin.com/in/graymarshall",
   about: [
-    "At Longhorn Racing, I founded and lead the first autonomous driving program for UT Austin's Formula SAE EV team. I recruited a team of five and architected its ROS 2 driverless stack, spanning LiDAR cone detection, state estimation, path planning, and pure-pursuit control, along with a simulation-first pipeline for validating the software before it reaches hardware. Before that, I spent two years as a telemetry software engineer on the same team, co-building its telemetry system and owning the web tool and the in-car driver dashboard.",
+    "At Longhorn Racing, I founded and lead the first autonomous driving program for UT Austin’s Formula SAE EV team. I recruited a team of five and architected its ROS 2 driverless stack, spanning LiDAR cone detection, state estimation, path planning, and pure-pursuit control, along with a simulation-first pipeline for validating the software before it reaches hardware. Before that, I spent two years as a telemetry software engineer on the same team, co-building its telemetry system and owning the web tool and the in-car driver dashboard.",
     "I also co-founded Longhorn Sim Racing, where as CTO I led the build of the web platform (Next.js, React, TypeScript) that handles member accounts, event registration, payments, and league standings for 170+ members.",
     "In 2026, I founded PitLane Systems to build broadcast software for sim racing leagues. Its first product, PitLane Director AC, lets a single operator run an entire race broadcast, and I was selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin.",
   ],
@@ -151,7 +151,7 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "Longhorn Racing Driverless Stack",
       slug: "lhr-autonomy",
-      tagline: "Software to make Orion, Longhorn Racing Electric's Formula SAE car, drive itself",
+      tagline: "Software to make Orion, Longhorn Racing Electric’s Formula SAE car, drive itself",
       year: "2026 – Present",
       status: "In Development",
       tech: [
@@ -164,26 +164,26 @@ export const PORTFOLIO: Portfolio = {
         "Jetson AGX Orin",
       ],
       bullets: [
-        "Founded the team's first autonomous program, recruited five engineers, and architected its ROS 2 stack, from LiDAR cone detection to pure-pursuit control.",
-        "Built simulation first: the same stack drives three physics backends, including a model of the car's own vehicle dynamics, before it reaches hardware.",
+        "Founded the team’s first autonomous program, recruited five engineers, and architected its ROS 2 stack, from LiDAR cone detection to pure-pursuit control.",
+        "Built simulation first: the same stack drives three physics backends, including a model of the car’s own vehicle dynamics, before it reaches hardware.",
         "In simulation, the stack passed all 35 acceptance runs without hitting a cone, and caught every injected fault. The real car comes next.",
       ],
       overview:
-        "Longhorn Racing Electric's first driverless software, built to retrofit Orion, the team's electric Formula SAE car, so that it can drive itself. I founded the program, recruited and onboarded five engineers, wrote the approved roadmap, and architected the stack so that each group owns whole packages: perception, state estimation, planning and control, safety, and simulation. The planning, control, and mission code is the same in every simulator and on the car, so a change has to prove itself in simulation first. The stack has not driven the real car yet.",
+        "Longhorn Racing Electric’s first driverless software, built to retrofit Orion, the team’s electric Formula SAE car, to drive itself. I founded the program, recruited and onboarded five engineers, wrote the approved roadmap, and architected the stack so that each group owns whole packages: perception, state estimation, planning and control, safety, and simulation. The planning, control, and mission code is the same in every simulator and on the car, and a change has to pass in simulation first. The stack has not driven the real car yet.",
       detailBullets: [
-        "Perception: Euclidean clustering finds cones in the LiDAR cloud, a ZED 2i camera classifies their color, and fusion works out which side of the track each cone marks.",
-        "Planning and control: Delaunay triangulation turns the cones into an ordered centerline, and 20 Hz pure pursuit follows it with a lookahead that shortens from 5 m to 3 m on the tightest corners the rules allow.",
-        "State estimation and missions: an EKF fuses IMU and wheel speeds, and a five-state mission manager (Off, Ready, Driving, Finished, Emergency) decides when the car may move.",
-        "Safety: a supervisor watches the pose estimate, sensors, commands, steering, and a geofence, and latches an emergency stop when any check fails. A fault matrix breaks the stack 12 different ways at 3, 5, and 8 m/s. Every fault was caught by the check written for it, after one rerun for a bug in the test tool.",
-        "Simulation: procedural Catmull-Rom tracks, field-of-view-limited sensors, a simulated Livox Mid-360 LiDAR, and three swappable physics backends (a kinematic model, Gazebo Harmonic, and Orion's Modelica vehicle-dynamics model) behind one ROS 2 topic surface.",
-        "Acceptance: a run passes only if the car finishes, hits no cones, stays within 1.0 m of the reference line, and stops by itself. The first gate passed 18 of 18 runs on November 1, 2026. The harder Sim v2 gate passed 35 of 35 on November 30, with skidpad, seven extreme courses, and two real competition layouts added. The worst run was 0.66 m off the line.",
+        "Cone detection: Euclidean clustering finds cones in the LiDAR cloud, and a ZED 2i camera classifies their color. Fusion then works out which side of the track each cone marks.",
+        "Planning and control: Delaunay triangulation turns the cones into an ordered centerline, and pure pursuit follows it at 20 Hz. The lookahead shortens from 5 m to 3 m on the tightest corners the rules allow.",
+        "State and missions: An EKF fuses IMU and wheel speeds. A five-state mission manager (Off, Ready, Driving, Finished, Emergency) decides when the car may move.",
+        "Safety supervisor: One node watches the pose estimate, sensors, commands, steering, and a geofence, and latches an emergency stop when any check fails. A fault matrix runs 12 different failures at 3, 5, and 8 m/s. Every fault was caught by the check written for it, after one rerun for a bug in the test tool.",
+        "Three physics backends: A kinematic model, Gazebo Harmonic, and Orion’s Modelica vehicle-dynamics model are interchangeable behind one ROS 2 topic surface. Tracks are procedural Catmull-Rom splines. The simulated sensors have a limited field of view, and the simulated LiDAR is a Livox Mid-360.",
+        "Acceptance gates: A run passes only if the car finishes, hits no cones, stays within 1.0 m of the reference line, and stops by itself. The first gate passed 18 of 18 runs on November 1, 2026. The harder Sim v2 gate, which added skidpad, seven extreme courses, and two real competition layouts, passed 35 of 35 on November 30, 0.66 m off the line at worst.",
         "Python to C++: I wrote the port template, the parity and timing tools, and the safety and mission nodes, and teammates ported the other five. Each port is checked against its Python original on recorded data, and the C++ tests run under ASan and TSan in CI. On the Jetson, the new LiDAR detector uses 6.5 ms of CPU per scan, where the Python one used 92 ms and dropped scans.",
-        "Hardware bring-up, fall 2026: acceptance tests of a real Livox Mid-360, and the car-side stack running on a Jetson AGX Orin at about 11 W on replayed sensor data.",
-        "Team workflow: colcon CI on GitHub Actions, a Docker dev container, a test-gated merge queue, one shared Foxglove layout, and public docs.",
+        "Hardware bring-up: In fall 2026 we ran acceptance tests on a real Livox Mid-360 and got the car-side stack running on a Jetson AGX Orin, at about 11 W on replayed sensor data.",
+        "Team workflow: Merges go through a test-gated queue, with colcon CI on GitHub Actions. The team shares a Docker dev container, one Foxglove layout, and public docs.",
       ],
       image: "/assets/proj-autonomy.webp",
       imageAlt:
-        "Orion, Longhorn Racing Electric's number 97 Formula SAE car, seen side-on with a helmeted driver at the wheel, with orange cones and a grandstand behind it",
+        "Orion, Longhorn Racing Electric’s number 97 Formula SAE car, seen side-on with a helmeted driver at the wheel, with orange cones and a grandstand behind it",
       imageCaption: "Orion with a driver, before its autonomous retrofit.",
       cover: {
         src: "/assets/proj-autonomy-sim-poster.webp",
@@ -222,7 +222,7 @@ export const PORTFOLIO: Portfolio = {
         { k: "fault cases caught", v: "12" },
       ],
       seoDescription:
-        "ROS 2 driverless stack for Longhorn Racing Electric's Formula SAE car: LiDAR perception, state estimation, planning, control, and simulation-first testing.",
+        "ROS 2 driverless stack for Longhorn Racing Electric’s Formula SAE car: LiDAR perception, state estimation, planning, control, and simulation-first testing.",
     },
     {
       title: "PitLane Director AC",
@@ -242,21 +242,21 @@ export const PORTFOLIO: Portfolio = {
         "Cloudflare R2",
       ],
       bullets: [
-        "Puts the cameras, timing, and on-air graphics of an Assetto Corsa race broadcast in one operator's hands, without clicking into the game.",
-        "An AI director scores the race every 100 ms and cuts to battles, incidents, and pit stops, and the operator can take over at any moment.",
-        "Ships with 17 overlays, and with its own platform for accounts, licensing, billing, downloads, and auto-updates.",
+        "One operator runs the cameras, timing, and on-air graphics of an Assetto Corsa race broadcast without clicking into the game.",
+        "An AI director scores the race every 100 ms and cuts to battles, incidents, and pit stops. The operator can take over at any moment.",
+        "The app ships with 17 overlays, and pitlanesystems.com handles its accounts, licensing, billing, downloads, and updates.",
       ],
       overview:
-        "PitLane Systems builds broadcast software for sim racing leagues. Its first product, PitLane Director AC, is a Windows app that gives one person the camera, timing, and graphics control of a full TV crew for an Assetto Corsa race. I founded the company in 2026 and built both halves of the product: the desktop director, and pitlanesystems.com, the platform that licenses, bills, and delivers it. It is in closed beta with selected sim racing organizations.",
+        "PitLane Systems builds broadcast software for sim racing leagues. Its first product, PitLane Director AC, is a Windows app that lets one person direct the cameras, timing, and graphics of an Assetto Corsa race broadcast. I founded the company in 2026 and built both halves of the product: the desktop director, and pitlanesystems.com, the platform that licenses, bills, and delivers it. It is in closed beta with selected sim racing organizations.",
       detailBullets: [
-        "Only the broadcaster installs anything. The app reads the sim's Win32 shared memory through koffi FFI and fuses it with a CSP Lua sidecar that streams the whole session at 10 Hz over a local WebSocket and carries camera commands back.",
-        "The AI director weighs battles, incidents, fastest laps, and pit activity, then cuts cameras on its own, with a staged countdown, cooldowns, and manual override.",
-        "17 overlays run from a local server straight into OBS: a five-piece Pro broadcast set, five Simple templates, and a seven-piece Lonestar Cup set. The Pro and Lonestar Cup sets ship as packs that update themselves.",
-        "OBS is driven from inside the app through 30 obs-websocket calls covering scenes, sources, recording, and the replay buffer, and a wizard builds the whole broadcast scene in one click.",
-        "Workspaces with tear-off windows for a second monitor, a command palette, and a hotkey for every command.",
-        "Accounts and licensing: RFC 8628 device activation approved in the browser, Stripe subscriptions, and RSA-2048 JWT licenses with a 7-day offline grace period.",
-        "Distribution: installers and auto-updates come from Cloudflare R2 through pitlanesystems.com, a Next.js 16 site that also carries the blog, docs, and changelog.",
-        "Crash reports and usage data scrub file paths, emails, and usernames before anything leaves the user's machine.",
+        "One install: Only the broadcaster installs anything. The app reads the sim’s Win32 shared memory through koffi FFI and fuses it with a CSP Lua sidecar, which streams the whole session at 10 Hz over a local WebSocket and carries camera commands back.",
+        "AI director: It weighs battles, incidents, fastest laps, and pit activity, then cuts cameras on its own. Cuts have a staged countdown and cooldowns, and the operator can override them.",
+        "Overlay sets: A local server feeds 17 overlays to OBS: a five-piece Pro broadcast set, five Simple templates, and a seven-piece Lonestar Cup set. The Pro and Lonestar Cup sets ship as packs that update themselves.",
+        "OBS control: The app drives OBS through 30 obs-websocket calls covering scenes, sources, recording, and the replay buffer. A wizard builds the whole broadcast scene in one click.",
+        "Workspaces and hotkeys: Some workspaces tear off into their own windows for a second monitor. Every command is in the command palette and can have a hotkey.",
+        "Accounts and licensing: New devices are approved in the browser through RFC 8628 device activation, and Stripe handles subscriptions. Licenses are RSA-2048 JWTs with a 7-day offline grace period.",
+        "Downloads and updates: Installers and auto-updates come from Cloudflare R2 through pitlanesystems.com, a Next.js 16 site that also carries the blog, docs, and changelog.",
+        "Scrubbed crash reports: File paths, emails, and usernames are removed from crash reports and usage data before anything leaves the user’s machine.",
       ],
       image: "/assets/proj-pitlane.webp",
       imageAlt:
@@ -307,14 +307,13 @@ export const PORTFOLIO: Portfolio = {
         "Created the in-car driver dashboard, then handed it and the web tool to the team in July 2026.",
       ],
       overview:
-        "The telemetry system for Longhorn Racing Electric's cars. Rust daemons on the car's Raspberry Pi sample its CAN traffic and send it over cellular MQTT; Kafka, gRPC, and PostgreSQL carry it into Grafana dashboards and a Next.js web tool that strategists and the driver use. It is a team-built system. Over two years I co-built the pipeline, owned the web tool, and created the in-car driver dashboard, before moving in July 2026 to lead the team's autonomous program.",
+        "The telemetry system for Longhorn Racing Electric’s cars. Rust daemons on the car’s Raspberry Pi sample its CAN traffic and send it over cellular MQTT; Kafka, gRPC, and PostgreSQL carry it into Grafana dashboards and a Next.js web tool that strategists and the driver use. It is a team-built system. Over two years I co-built the pipeline, owned the web tool, and created the in-car driver dashboard, before moving in July 2026 to lead the team’s autonomous program.",
       detailBullets: [
         "On the car: Rust daemons on a Pi CM5 sample 71 CAN packets into 100 Hz protobuf snapshots, and a publisher sends them to the pit over cellular MQTT.",
-        "Off the car: Kafka, gRPC, and PostgreSQL fed 39 Grafana dashboards at handoff, live ones through a custom Kafka datasource and retrospective ones from Postgres.",
-        "Web tool, as its top contributor: Next.js 15 and React with NextAuth and Prisma, Leaflet track maps, plots in D3, Chart.js, and three.js, and a drag-and-drop dashboard layout.",
-        "Live viewer: I built the interface of the first version, and teammates built the Kafka feed and session replay. It has since grown into the team's trackside tool.",
-        "I mirrored the driver's dash screens in the web tool, so the pit could see what the driver saw.",
-        "Teammates own the processor services (lap timing, GPS classification, track mapping, GG plots) and the build and deployment tooling, all on one shared Kafka and database layer.",
+        "Off the car: Kafka, gRPC, and PostgreSQL fed 39 Grafana dashboards at handoff. Live dashboards read Kafka through a custom datasource, and retrospective ones read Postgres.",
+        "Web tool: I was its top contributor. It is built on Next.js 15 and React with NextAuth and Prisma, and has Leaflet track maps, plots in D3, Chart.js, and three.js, and a drag-and-drop dashboard layout. I also mirrored the driver’s dash screens there to give the pit the driver’s view.",
+        "Live viewer: I built the interface of the first version, and teammates built the Kafka feed and session replay. They have since grown it into the team’s trackside tool.",
+        "Built by teammates: The processor services (lap timing, GPS classification, track mapping, GG plots) and the build and deployment tooling are theirs. So is LAPDOG, the lap analysis tool, which loads its drive days from this system’s database.",
       ],
       image: "/assets/proj-telemetry-lapdog.webp",
       imageAlt:
@@ -323,8 +322,8 @@ export const PORTFOLIO: Portfolio = {
       figures: [
         {
           src: "/assets/proj-telemetry.webp",
-          alt: "The first live viewer in the telemetry web tool",
-          caption: "The first live viewer, which I built in fall 2025.",
+          alt: "The first live viewer: tiles for lap timing, event flags, a 3D model of the car, driver inputs, a live map of Circuit of the Americas, and a GG plot, shown with placeholder data",
+          caption: "The first live viewer. I built its interface in fall 2025.",
         },
       ],
       repos: [
@@ -343,26 +342,26 @@ export const PORTFOLIO: Portfolio = {
         { k: "Grafana dashboards", v: "39" },
       ],
       seoDescription:
-        "Telemetry for Longhorn Racing Electric's Formula SAE cars: 195 CAN signals over cellular MQTT and Kafka into Grafana and a Next.js live viewer.",
+        "Telemetry for Longhorn Racing Electric’s Formula SAE cars: 195 CAN signals over cellular MQTT and Kafka into Grafana and a Next.js live viewer.",
     },
   ],
   projects: [
     {
       title: "In-Vehicle Driver Dash System",
       slug: "dash",
-      tagline: "The real-time display in front of Longhorn Racing Electric's driver",
+      tagline: "The real-time display in front of Longhorn Racing Electric’s driver",
       year: "2025 – 2026",
       status: "In Service",
       tech: ["React", "TypeScript", "Rust", "WebSockets", "MQTT", "CAN Bus", "systemd"],
       overview:
-        "The driver display for Longhorn Racing Electric's Formula SAE car. Speed, state of charge, pack temperature, lap and energy deltas, brake bias, and driver-armed settings such as traction control and regen sit on four screens that the driver cycles from the wheel. I started it in December 2025 and carried it through first light on the car in May 2026. Teammates have since extended it with pacing and pit features.",
+        "The driver display for Longhorn Racing Electric’s Formula SAE car. Speed, state of charge, pack temperature, lap and energy deltas, brake bias, and driver-armed settings such as traction control and regen sit on four screens that the driver cycles from the wheel. I started it in December 2025 and carried it through first light on the car in May 2026. Teammates have since extended it with pacing and pit features.",
       detailBullets: [
-        "Two data paths: a Rust daemon on the car reads CAN data over Unix-socket IPC and sends it to the React screens over a 30 Hz WebSocket, while lap and energy values computed off the car arrive over typed MQTT topics.",
-        "Built to show dashes instead of stale numbers: CAN values clear after 3 seconds without a fresh snapshot, MQTT values expire after 5, and the display reconnects by itself after every drop.",
-        "Driving screen made for one-glance reads: an oversized speed digit, a lap-delta bar across the top, an energy readout anchored on its decimal point so the digits never jitter, and a power bar split 20% regen and 80% drive.",
-        "Pit Diagnostic screen for checks before and after a run: pedal sensors, brake pressures, temperatures, wheel speeds, and active faults. An alert latches when a cell passes 55 °C or the shutdown circuit reports a fault.",
-        "Runs as an 800×480 Chromium kiosk on the Pi, started by systemd behind a Plymouth splash screen, and boots in 6.5 seconds.",
-        "A demo mode synthesizes the full data stream, so the same dash runs off the car for development, presentations, and judging.",
+        "Two data paths: On the car, a Rust daemon reads CAN data over Unix-socket IPC and sends it to the React screens over a 30 Hz WebSocket. Lap and energy values are computed off the car and arrive over typed MQTT topics.",
+        "No stale numbers: When data stops, its field shows dashes. CAN values clear after 3 seconds without a fresh snapshot, MQTT values expire after 5, and the display reconnects by itself after every drop.",
+        "Driving screen: It is laid out to read in one glance: an oversized speed digit, a lap-delta bar across the top, and a power bar split 20% regen and 80% drive. The energy readout is anchored on its decimal point to keep the digits from jittering.",
+        "Pit Diagnostic screen: The crew checks pedal sensors, brake pressures, temperatures, wheel speeds, and active faults here before and after a run. An alert latches when a cell passes 55 °C or the shutdown circuit reports a fault.",
+        "Kiosk on the Pi: The dash is an 800×480 Chromium kiosk, started by systemd behind a Plymouth splash screen. It boots in 6.5 seconds.",
+        "Demo mode: A synthetic version of the full data stream runs the same dash off the car, for development, presentations, and judging.",
       ],
       image: "/assets/proj-dash.webp",
       imageAlt:
@@ -391,7 +390,7 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "Longhorn Sim Racing Platform",
       slug: "lsr",
-      tagline: "Membership, events, league racing, and payments for UT Austin's sim racing club",
+      tagline: "Membership, events, league racing, and payments for UT Austin’s sim racing club",
       year: "2025 – 2026",
       status: "Live",
       tech: [
@@ -407,12 +406,12 @@ export const PORTFOLIO: Portfolio = {
       overview:
         "The platform that runs Longhorn Sim Racing: member accounts, event registration and check-in, the Lone Star Cup league with its results and standings, payments, a merchandise store, and the officer tools behind all of it. As co-founder and CTO, I led the build and wrote most of the code from 2025 to December 2026.",
       detailBullets: [
-        "Event registration locks the event row with SELECT FOR UPDATE, so two people can't take the last spot, and a first-in, first-out waitlist promotes the next person when someone cancels.",
-        "League system: uploaded sim results become sessions, laps, driver profiles, and season standings, covering three seasons of the Lone Star Cup.",
-        "Stripe Checkout and webhooks grant access when a payment lands and end it on a full refund. Merchandise runs on a Shopify GraphQL storefront.",
-        "Officer tools cover check-in, attendance, and approvals, with an audit log of admin changes, plus an AI assistant that proposes changes for an officer to approve.",
-        "Recruiting: application rounds with a track per team, officer reviews, and decision emails with tracked delivery.",
-        "A pnpm monorepo with CI for lint, types, unit tests, and builds, deployed as self-hosted Docker images that roll back on their own if a release is unhealthy.",
+        "Event registration: SELECT FOR UPDATE locks the event row, so two people can’t take the last spot. When someone cancels, the next person on a first-in, first-out waitlist gets the place.",
+        "League results: Uploaded sim results become sessions, laps, driver profiles, and season standings. The data covers three seasons of the Lone Star Cup.",
+        "Payments and store: Stripe Checkout and webhooks grant access when a payment lands and end it on a full refund. Merchandise runs on a Shopify GraphQL storefront.",
+        "Officer tools: Officers run check-in, attendance, and approvals from the site, and admin changes go to an audit log. An AI assistant can propose changes for an officer to approve.",
+        "Recruiting rounds: Applications run in rounds, with a track for each team. Officers review them, and decision emails have tracked delivery.",
+        "Self-hosted deploys: The site ships as Docker images that roll back on their own if a release is unhealthy. CI on the pnpm monorepo runs lint, types, unit tests, and builds.",
       ],
       image: "/assets/proj-lsr.webp",
       imageAlt: "The Lone Star Cup page on the Longhorn Sim Racing site: the season 3 header over a dimmed shot of four race cars, with all 10 rounds marked as run",
@@ -429,18 +428,16 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "Longhorn Racing Recruiting Platform",
       slug: "lhr-recruiting",
-      tagline: "Applications, scorecards, and decisions for Longhorn Racing's recruiting cycle",
+      tagline: "Applications, scorecards, and decisions for Longhorn Racing’s recruiting cycle",
       year: "2026",
       status: "Paused",
       tech: ["Next.js 16", "TypeScript", "Tailwind v4", "Firebase", "AWS SES", "SWR"],
       overview:
         "The recruiting platform for Longhorn Racing at UT Austin. Prospects browse the teams, apply to each one, and follow every decision from a dashboard, while captains and leads review, score, and decide from one admin console. A teammate built the original platform. I joined in February 2026 with a frontend redesign, then wrote most of the merged pull requests for the Fall 2026 cycle.",
       detailBullets: [
-        "Per-team applications with question sets configured in Firestore, and an applicant dashboard that tracks each stage.",
-        "Role-gated admin console for applications, scorecards, users, and settings, with server-side role checks on staff actions and admin API routes.",
-        "Scorecards with per-section ratings that roll up to a candidate score, used to accept, reject, or waitlist.",
-        "Waitlist and decision-day gating with email-sent tracking, so reviewers can move candidates between stages without double-sending or losing the audit trail.",
-        "Templated transactional email through AWS SES.",
+        "Per-team applications: Each team’s question set is configured in Firestore, and applicants track every stage from a dashboard.",
+        "Admin console: Staff handle applications, users, and settings in one place, with scorecards whose section ratings roll up to a candidate score. Staff actions and admin API routes check the caller’s role on the server.",
+        "Decisions and email: Waitlist moves and decisions are gated by decision day. Templated emails go out through AWS SES, and each one is tracked as sent, which prevents double-sending and keeps the audit trail.",
       ],
       image: "/assets/proj-lhr-recruiting.webp",
       imageAlt: "Home page of the Longhorn Racing recruiting site, headed \"We are Longhorns\"",
@@ -467,11 +464,9 @@ export const PORTFOLIO: Portfolio = {
       overview:
         "A marketplace where traders publish trade histories verified against their brokerage records, and followers pay to see them. Buyers choose a permanent snapshot or a monthly subscription with live access and a daily email digest. PitLane Systems built it, with me as the sole engineer.",
       detailBullets: [
-        "Two ways to buy each trader, plus bundles: a snapshot freezes the record as it stood at purchase, and a subscription shows the live record while it lasts.",
-        "The paywall is enforced on the server. Every view of a trader's full data resolves to a reason (free preview, subscription, snapshot, or none), so the interface can always say why someone has access.",
-        "Better Auth handles email codes and Google sign-in, and its Stripe plugin creates customers at signup and keeps subscriptions in step from webhooks.",
-        "The daily digest runs on Vercel Cron and shares one code path with the admin's run-now button, so scheduled and manual sends can't drift apart.",
-        "Next.js 16 with React Server Components, on Neon Postgres through Drizzle.",
+        "Snapshots and subscriptions: A snapshot freezes a trader’s record as it stood at purchase. A subscription shows the live record while it lasts. Both can be bundled across traders.",
+        "Server-side paywall: Every view of a trader’s full data resolves on the server to a reason: free preview, subscription, snapshot, or none. The interface uses it to say why someone has access.",
+        "Accounts and billing: Better Auth handles email codes and Google sign-in. Its Stripe plugin creates customers at signup and keeps subscriptions in step from webhooks.",
       ],
       image: "/assets/proj-investcheck.webp",
       imageAlt: "The How it works section of the Invest Check home page: pick a trader, see verified trades, follow with confidence",
@@ -482,7 +477,7 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "AgentWorkspaces",
       slug: "agentworkspaces",
-      tagline: "Shared rooms where people and an AI work on the same state, on Cloudflare's edge",
+      tagline: "Shared rooms where people and an AI work on the same state, on Cloudflare’s edge",
       year: "2026",
       status: "Live",
       tech: [
@@ -494,15 +489,14 @@ export const PORTFOLIO: Portfolio = {
         "WebSockets",
       ],
       overview:
-        "A real-time collaboration app on Cloudflare's edge. People meet in persistent rooms with shared chat, memory, todos, and artifacts, and an AI in the room can change that state itself, through typed tools, alongside everyone else.",
+        "A real-time collaboration app on Cloudflare’s edge. People meet in persistent rooms with shared chat, memory, todos, and artifacts. An AI is in the room too, and it can change that state through typed tools.",
       detailBullets: [
-        "One Durable Object per room with WebSocket Hibernation, so an idle room holds its connections without keeping compute running.",
-        "A custom WebSocket protocol keeps chat, memory, todos, artifacts, and settings in sync across clients, with debounced, batched writes to durable storage.",
-        "A two-pass inference loop on Llama 3.3 70B with nine typed tools, so the AI changes room state through defined operations, not free text.",
-        "React 19, Vite, and Tailwind on Cloudflare Pages, with a Worker behind it and no servers to run.",
+        "One object per room: Each room is a Durable Object with WebSocket Hibernation, which holds idle connections open without keeping compute running.",
+        "Custom sync protocol: A WebSocket protocol keeps chat, memory, todos, artifacts, and settings in sync across clients. Writes to durable storage are debounced and batched.",
+        "Typed AI tools: The AI runs a two-pass inference loop on Llama 3.3 70B. It changes room state by calling nine typed tools, never through free text.",
       ],
       image: "/assets/proj-agents.webp",
-      imageAlt: "The AgentWorkspaces start page, with a form to create a room or join one by ID",
+      imageAlt: "An AgentWorkspaces room in use: the AI adds todos on request, and a side panel shows one pinned memory, three todos, and one artifact",
       link: "https://agentworkspaces.pages.dev/",
       repo: "https://github.com/GrayM8/cf_ai_agentworkspaces",
       seoDescription:
@@ -518,11 +512,9 @@ export const PORTFOLIO: Portfolio = {
       overview:
         "The third version of my site, and the one you are reading. It has two front ends, a serif magazine and a terminal you can type into, and both read from the same content.",
       detailBullets: [
-        "One typed content layer feeds the magazine, the terminal, the project pages, the social images, and the structured data.",
-        "Roles know their own dates. Pages regenerate daily and work out, in Austin time, whether a role is upcoming, current, or former, so the site stays right between deploys.",
-        "Both modes come in light and dark, with typography that scales from phones to ultrawide displays.",
-        "Every project has its own page, and a social image generated ahead of time from the same data.",
-        "Analytics run through PostHog behind a first-party proxy.",
+        "One content layer: The same typed files feed the magazine, the terminal, the project pages, the social images, and the structured data.",
+        "Roles with dates: Pages regenerate daily and work out, in Austin time, whether a role is upcoming, current, or former. A job can start or end without a deploy.",
+        "Themes and type: Both modes come in light and dark, with typography that scales from phones to ultrawide displays.",
       ],
       image: "/assets/proj-portfolio.webp",
       imageAlt: "The selected work section of graymarshall.dev in its magazine layout, led by the driverless stack",
@@ -540,11 +532,10 @@ export const PORTFOLIO: Portfolio = {
       overview:
         "TrophySim specified, sourced, installed, and calibrated sim racing rigs. I co-founded it in April 2026 and was the only engineer on its platform: a marketing site and a parts configurator in the spirit of PCPartPicker, with a compatibility engine and price tracking. The company closed in November 2026, and I froze the site into a static demo that serves the full catalog, guides, builds, and price history with no database behind it.",
       detailBullets: [
-        "Parts configurator over a 429-product catalog across 17 categories and 66 brands, described by 74 typed spec fields.",
-        "Compatibility engine of 13 pure TypeScript rules, covering wheel and base ecosystems, torque against rig rating, mounting, and displays against compute. It marks each conflict as incompatible, a warning, or a note, and suggests an adapter where one would fix it.",
-        "Builder with a running total, exports, and permanent links to a parts list, plus side-by-side compare, tier guides, and a gallery of builds.",
-        "Price tracking from Aug 2 to Nov 30, 2026: about 51,000 daily price points, shown as a history on every product page.",
-        "One TypeScript source renders the pages and generates their structured data, so the two can't disagree.",
+        "Parts catalog: The configurator covers 429 products in 17 categories from 66 brands, described by 74 typed spec fields.",
+        "Compatibility engine: Thirteen pure TypeScript rules cover wheel and base ecosystems, torque against rig rating, mounting, and displays against compute. Each conflict is marked as incompatible, a warning, or a note, with an adapter suggested where one would fix it.",
+        "Rig builder: It keeps a running total, exports the build, and gives each parts list a permanent link. Around it are side-by-side compare, tier guides, and a gallery of builds.",
+        "Price history: Tracking ran from Aug 2 to Nov 30, 2026 and collected about 51,000 daily price points. Every product page shows its own history.",
       ],
       image: "/assets/proj-trophysim.webp",
       imageAlt: "The TrophySim rig configurator with a sample build filled in, priced part by part, and no compatibility issues",
@@ -604,7 +595,7 @@ export const PORTFOLIO: Portfolio = {
       location: "Austin, TX",
       logo: "/assets/logo-lhr.webp",
       bullets: [
-        "Founded and lead Longhorn Racing Electric's first autonomous driving program. Recruited, interviewed, and onboarded five engineers across perception, state estimation, planning and control, simulation, and safety, and wrote the approved roadmap to retrofit Orion, the team's electric FSAE car, to drive itself.",
+        "Founded and lead Longhorn Racing Electric’s first autonomous driving program. Recruited, interviewed, and onboarded five engineers across perception, state estimation, planning and control, simulation, and safety, and wrote the approved roadmap to retrofit Orion, the team’s electric FSAE car, to drive itself.",
         "Architected a 22-package ROS 2 Jazzy driverless stack (32K lines of Python and C++, 38K lines of tests) and authored 82 of its first 119 merged PRs: Euclidean-clustering LiDAR cone detection with camera color classification, EKF state estimation, Delaunay track building, 20 Hz adaptive-lookahead pure pursuit, a five-state FSAE mission state machine, and a safety supervisor.",
         "Lead the Python-to-C++ port: wrote the template, the parity tests, and the safety and mission nodes, with teammates porting five more. Each is checked against its Python original on recorded data, and the C++ tests run under ASan and TSan in CI.",
         "Engineered a simulation-first pipeline with Catmull-Rom procedural tracks, FOV-limited sensor simulation, and three swappable physics backends (kinematic, Gazebo Harmonic, and a Modelica vehicle-dynamics FMU) behind one ROS 2 topic surface. In simulation, the stack passed 35 of 35 runs in automated acceptance testing, backed by a fault matrix of 12 failure cases at three speeds.",
@@ -629,7 +620,7 @@ export const PORTFOLIO: Portfolio = {
       location: "Austin, TX",
       logo: "/assets/logo-pitlane.svg",
       bullets: [
-        "Founded PitLane Systems to build broadcast software for sim racing leagues; selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin and named Official Broadcasting Partner and Gold Tier Sponsor of Longhorn Sim Racing's Fall 2026 Lone Star Cup.",
+        "Founded PitLane Systems to build broadcast software for sim racing leagues; selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin and named Official Broadcasting Partner and Gold Tier Sponsor of Longhorn Sim Racing’s Fall 2026 Lone Star Cup.",
         "Architected PitLane Director AC (Electron, TypeScript) for one-operator race broadcasts: a CSP Lua sidecar streams telemetry at 10 Hz over WebSocket, fused with Win32 shared memory via koffi FFI, driving OBS through 30 obs-websocket calls.",
         "Built the AI director that scores race action every 100 ms across battles, incidents, and pit stops to cut cameras, plus 17 overlays, RFC 8628 device activation, Stripe subscriptions, RSA-2048 JWT licensing, and auto-updates over Cloudflare R2.",
       ],
@@ -655,7 +646,7 @@ export const PORTFOLIO: Portfolio = {
       logo: "/assets/logo-lsr.webp",
       bullets: [
         "Co-founded Longhorn Sim Racing and led the build of its Next.js 16 and Postgres platform for 170+ members: race-condition-safe registration with SELECT FOR UPDATE locks, Stripe webhooks, and a Shopify GraphQL store.",
-        "Built the system that runs the club's competitions: race results, driver profiles, and season standings for the streamed Lone Star Cup league, plus race calendars and event waitlists.",
+        "Built the system that runs the club’s competitions: race results, driver profiles, and season standings for the streamed Lone Star Cup league, plus race calendars and event waitlists.",
       ],
       skills: [
         "Next.js",
@@ -675,7 +666,7 @@ export const PORTFOLIO: Portfolio = {
       location: "Austin, TX",
       logo: "/assets/logo-lhr.webp",
       bullets: [
-        "Co-built Longhorn Racing Electric's telemetry system: Rust daemons on a Pi CM5 sample 71 CAN packets (195 signals, up to 333 Hz) into 100 Hz protobuf snapshots, uplinked over cellular MQTT into Kafka, gRPC, PostgreSQL, and 39 Grafana dashboards.",
+        "Co-built Longhorn Racing Electric’s telemetry system: Rust daemons on a Pi CM5 sample 71 CAN packets (195 signals, up to 333 Hz) into 100 Hz protobuf snapshots, uplinked over cellular MQTT into Kafka, gRPC, PostgreSQL, and 39 Grafana dashboards.",
         "Owned the Next.js and React web tool as its top contributor: the React rebuild, auth, responsive layouts, and the first Kafka-backed live viewer, built with teammates and used by strategists and the driver.",
         "Created the in-car driver dashboard: React screens fed by a Rust daemon over Unix-socket IPC and a 30 Hz WebSocket, deployed as an 800x480 Chromium kiosk on the Pi (systemd, Plymouth, 6.5 s boot) and carried through first light on the car.",
       ],
@@ -812,7 +803,7 @@ export const PORTFOLIO: Portfolio = {
       read: "2 min",
       url: "https://www.pitlanesystems.com/blog/mccombs-entrepreneur-summer-fellow-2026",
       description:
-        "The Harkey Institute at UT Austin's McCombs School of Business backed PitLane Systems through its 2026 Entrepreneur Summer Fellowship.",
+        "The Harkey Institute at UT Austin’s McCombs School of Business backed PitLane Systems through its 2026 Entrepreneur Summer Fellowship.",
     },
     {
       title: "Announcing PitLane Systems",
@@ -821,7 +812,7 @@ export const PORTFOLIO: Portfolio = {
       read: "3 min",
       url: "https://www.pitlanesystems.com/blog/announcing-pitlane-systems",
       description:
-        "Over a year of producing sim racing broadcasts at UT Austin, and we kept hitting the same wall: the tool we needed didn't exist. So I built it.",
+        "Over a year of producing sim racing broadcasts at UT Austin, and we kept hitting the same wall: the tool we needed didn’t exist. So I built it.",
     },
   ],
 };

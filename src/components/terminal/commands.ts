@@ -193,12 +193,16 @@ function uptime(): string {
   ].join(", ");
 }
 
+/** Lets a typed apostrophe match the typographic one the copy uses. */
+const anyApostrophe = (needle: string) => needle.replace(/['’]/g, "['’]");
+
 function pattern(needle: string): RegExp {
   try {
-    return new RegExp(needle, "i");
+    return new RegExp(anyApostrophe(needle), "i");
   } catch {
     // "c++" is a search, not a broken expression.
-    return new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+    const literal = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(anyApostrophe(literal), "i");
   }
 }
 
