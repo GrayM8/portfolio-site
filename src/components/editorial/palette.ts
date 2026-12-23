@@ -11,15 +11,16 @@ export type Palette = {
   card: string;
 };
 
+/** Mirrored in src/app/globals.css; change both together. */
 export const o3Styles: { light: Palette; dark: Palette } = {
   light: {
     bg: "#f5ecd8",
     cover: "#e8dcbe",
     ink: "#18140a",
-    sub: "#6f6650",
+    sub: "#5f5743",
     rule: "#cfc09c",
-    accent: "#b94610",
-    soft: "#ddcea8",
+    accent: "#a43b0a",
+    soft: "#e4d7b6",
     card: "#fbf5e6",
   },
   dark: {
@@ -32,6 +33,22 @@ export const o3Styles: { light: Palette; dark: Palette } = {
     soft: "#1f1c13",
     card: "#16140d",
   },
+};
+
+/**
+ * The palette as references to the variables in globals.css, for components
+ * that take a `Palette`. Server markup built from it is right in both themes,
+ * so a light-theme visitor never sees a dark first paint.
+ */
+export const themeVars: Palette = {
+  bg: "var(--bg)",
+  cover: "var(--cover)",
+  ink: "var(--ink)",
+  sub: "var(--sub)",
+  rule: "var(--rule)",
+  accent: "var(--accent)",
+  soft: "var(--soft)",
+  card: "var(--card)",
 };
 
 export function paletteFor(theme: "light" | "dark"): Palette {

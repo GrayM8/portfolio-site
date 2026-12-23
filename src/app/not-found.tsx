@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div
+    <main
       className="min-h-[100svh] flex flex-col items-center justify-center px-6 py-16 text-center"
       style={{ background: "var(--bg)", color: "var(--ink)" }}
     >
@@ -31,7 +31,7 @@ export default function NotFound() {
         className="mt-8 max-w-[520px] font-serif italic text-[17px] md:text-[19px] leading-[1.45]"
         style={{ color: "var(--sub)" }}
       >
-        The story you're looking for either never went to press, or the
+        The story you’re looking for either never went to press, or the
         typesetter misplaced it between issues.
       </p>
 
@@ -45,7 +45,9 @@ export default function NotFound() {
         >
           ← Back to the masthead
         </Link>
-        <span style={{ color: "var(--rule)" }}>·</span>
+        <span aria-hidden className="hidden sm:inline" style={{ color: "var(--rule)" }}>
+          ·
+        </span>
         <Link
           href="/tui"
           className="o3-link"
@@ -54,6 +56,6 @@ export default function NotFound() {
           Drop into the terminal
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

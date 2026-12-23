@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Moon, Sun } from "lucide-react";
 import { useModeTheme } from "./ModeThemeProvider";
 
 type Props = {
@@ -21,7 +22,7 @@ export function ModeControls({ palette }: Props) {
           activeText: "var(--bg)",
           inactive: "var(--sub)",
           rule: "var(--rule)",
-          track: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.03)",
+          track: "color-mix(in srgb, var(--ink) 4%, transparent)",
           iconColor: "var(--ink)",
         }
       : {
@@ -34,7 +35,7 @@ export function ModeControls({ palette }: Props) {
         };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-stretch gap-2">
       <div
         className="flex items-stretch"
         style={{
@@ -44,7 +45,7 @@ export function ModeControls({ palette }: Props) {
       >
         <Link
           href="/"
-          aria-current={!isTerminal ? "page" : undefined}
+          aria-current={!isTerminal ? "true" : undefined}
           className="px-2.5 py-1 italic font-[family-name:var(--font-serif-alt)] text-[15px] leading-[1] tracking-normal normal-case transition-colors no-underline flex items-center"
           style={{
             background: !isTerminal ? col.active : "transparent",
@@ -55,7 +56,7 @@ export function ModeControls({ palette }: Props) {
         </Link>
         <Link
           href="/tui"
-          aria-current={isTerminal ? "page" : undefined}
+          aria-current={isTerminal ? "true" : undefined}
           className="px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors no-underline flex items-center"
           style={{
             background: isTerminal ? col.active : "transparent",
@@ -65,19 +66,21 @@ export function ModeControls({ palette }: Props) {
           :terminal
         </Link>
       </div>
+      {/* The label names the action, not the state, so server HTML is right in both themes. */}
       <button
         type="button"
         onClick={toggleTheme}
-        title={isDark ? "Switch to light" : "Switch to dark"}
-        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-        className="inline-flex items-center justify-center w-6 h-6 text-[13px] cursor-pointer transition-colors"
+        title="Switch between light and dark (T)"
+        aria-label="Switch between light and dark"
+        className="inline-flex items-center justify-center w-7 min-h-7 cursor-pointer transition-colors"
         style={{
           background: "transparent",
           color: col.iconColor,
           border: `1px solid ${col.rule}`,
         }}
       >
-        {isDark ? "☾" : "☀"}
+        <Moon size={13} strokeWidth={1.75} aria-hidden className="gm-if-dark" />
+        <Sun size={13} strokeWidth={1.75} aria-hidden className="gm-if-light" />
       </button>
     </div>
   );
