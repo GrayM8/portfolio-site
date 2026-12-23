@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="1200" height="960" role="img" aria-labelledby="t d">
+  <title id="t">One driverless stack, from simulation to the car</title>
+  <desc id="d">Perception, state estimation, planning and control run on one ROS 2 topic surface, with a mission manager and a safety supervisor over them. Under that surface the vehicle is swapped: a kinematic model, Gazebo Harmonic and Orion's Modelica model work in simulation, and Orion, the car, is in hardware bring-up.</desc>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif; fill: #f4ecd6; text-anchor: middle; }
+    .k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 23px; letter-spacing: 1px; }
+    .s { text-anchor: start; }
+    .e { text-anchor: end; }
+    .a { fill: #ff7a1a; }
+    .m { fill: #b3a88f; }
+    .h { font-size: 29px; }
+    .n { display: none; }
+    .b { fill: #1f1c13; stroke: #4a4434; stroke-width: 1.5; }
+    .o { stroke: #ff7a1a; }
+    .l { fill: none; stroke: #b3a88f; stroke-width: 2; }
+    .d { stroke-dasharray: 7 6; }
+    /* These queries see the rendered image width: detail appears only where it is readable. */
+    @media (min-width: 600px) {
+      .k { font-size: 15px; letter-spacing: 1.8px; }
+      .h { font-size: 23px; }
+      .n { display: inline; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; fill: #b3a88f; }
+      .u { transform: translateY(-22px); }
+      .v { transform: translateY(-12px); }
+    }
+  </style>
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#b3a88f"/>
+    </marker>
+  </defs>
+
+  <rect x=".75" y=".75" width="798.5" height="638.5" fill="#16140d" stroke="#4a4434" stroke-width="1.5"/>
+
+  <!-- the stack -->
+  <text class="k s a" x="28" y="44">DRIVERLESS STACK</text>
+  <text class="k e m" x="772" y="44">RUNS UNCHANGED</text>
+
+  <rect class="b" x="28" y="62" width="359" height="68"/>
+  <rect class="b" x="413" y="62" width="359" height="68"/>
+  <text class="h v" x="207.5" y="105">Mission manager</text>
+  <text class="n" x="207.5" y="116">Five states gate every drive command</text>
+  <text class="h v" x="592.5" y="105">Safety supervisor</text>
+  <text class="n" x="592.5" y="116">Any failed check latches a stop</text>
+
+  <rect class="b" x="28" y="148" width="166" height="106"/>
+  <rect class="b" x="221" y="148" width="166" height="106"/>
+  <rect class="b" x="413" y="148" width="166" height="106"/>
+  <rect class="b" x="606" y="148" width="166" height="106"/>
+  <path class="l" marker-end="url(#p)" d="M196 201h23"/>
+  <path class="l" marker-end="url(#p)" d="M389 201h22"/>
+  <path class="l" marker-end="url(#p)" d="M581 201h23"/>
+
+  <text class="h u" x="111" y="210">Perception</text>
+  <text class="n" x="111" y="215">LiDAR cones,</text>
+  <text class="n" x="111" y="235">camera color</text>
+
+  <text class="h u" x="304" y="210">Estimation</text>
+  <text class="n" x="304" y="215">EKF on IMU and</text>
+  <text class="n" x="304" y="235">wheel speeds</text>
+
+  <text class="h u" x="496" y="210">Planning</text>
+  <text class="n" x="496" y="215">Track boundaries</text>
+  <text class="n" x="496" y="235">to centerline</text>
+
+  <text class="h u" x="689" y="210">Control</text>
+  <text class="n" x="689" y="215">20 Hz adaptive</text>
+  <text class="n" x="689" y="235">pure pursuit</text>
+
+  <!-- the seam -->
+  <path class="l" marker-end="url(#p)" d="M111 316v-56"/>
+  <path class="l" marker-end="url(#p)" d="M689 257v56"/>
+  <text class="k s m" x="128" y="294">SENSORS</text>
+  <text class="k e m" x="672" y="294">COMMANDS</text>
+
+  <rect class="b o" x="28" y="320" width="744" height="56"/>
+  <text class="h a" x="400" y="357">One ROS 2 topic surface</text>
+
+  <!-- what runs under it -->
+  <path class="l" marker-start="url(#p)" marker-end="url(#p)" d="M111 382v72"/>
+  <path class="l" marker-start="url(#p)" marker-end="url(#p)" d="M304 382v72"/>
+  <path class="l" marker-start="url(#p)" marker-end="url(#p)" d="M496 382v72"/>
+  <path class="l d" marker-start="url(#p)" marker-end="url(#p)" d="M689 382v72"/>
+
+  <rect class="b" x="28" y="460" width="166" height="110"/>
+  <rect class="b" x="221" y="460" width="166" height="110"/>
+  <rect class="b" x="413" y="460" width="166" height="110"/>
+  <rect class="b o d" x="606" y="460" width="166" height="110"/>
+
+  <text class="h u" x="111" y="524">Kinematic</text>
+  <text class="n" x="111" y="529">Bicycle model on</text>
+  <text class="n" x="111" y="549">generated tracks</text>
+
+  <text class="h u" x="304" y="524">Gazebo</text>
+  <text class="n" x="304" y="529">Harmonic physics,</text>
+  <text class="n" x="304" y="549">simulated LiDAR</text>
+
+  <text class="h u" x="496" y="524">Modelica</text>
+  <text class="n" x="496" y="529">Orion's dynamics</text>
+  <text class="n" x="496" y="549">as an FMU</text>
+
+  <text class="h u a" x="689" y="524">Orion</text>
+  <text class="n" x="689" y="529">Mid-360, ZED 2i,</text>
+  <text class="n" x="689" y="549">Jetson AGX Orin</text>
+
+  <path class="l" d="M28 581v10h551v-10"/>
+  <path class="l d" d="M606 581v10h166v-10"/>
+  <text class="k m" x="303.5" y="619">WORKING IN SIMULATION</text>
+  <text class="k a" x="689" y="619">BRING-UP</text>
+</svg>
