@@ -112,6 +112,8 @@ export type Note = {
 
 export type Portfolio = {
   name: string;
+  /** The home page headline, one entry per line. The second line is set in italics and a period is added. */
+  headline: [string, string, string];
   role: string;
   tagline: string;
   location: string;
@@ -132,6 +134,7 @@ export type Portfolio = {
 
 export const PORTFOLIO: Portfolio = {
   name: "Gray Marshall",
+  headline: ["Software", "for things", "that move"],
   role: "Software Engineer",
   tagline: "Autonomous driving software, real-time systems, and production web platforms.",
   location: "Austin, TX",
@@ -313,9 +316,17 @@ export const PORTFOLIO: Portfolio = {
         "I mirrored the driver's dash screens in the web tool, so the pit could see what the driver saw.",
         "Teammates own the processor services (lap timing, GPS classification, track mapping, GG plots) and the build and deployment tooling, all on one shared Kafka and database layer.",
       ],
-      image: "/assets/proj-telemetry.webp",
+      image: "/assets/proj-telemetry-lapdog.webp",
       imageAlt:
-        "Tiles from the home page of the telemetry web tool: drive days, tuning, Grafana dashboards, and the live viewer",
+        "LAPDOG, a lap analysis view: throttle and brake, speed, steering, torque, and power plotted by distance against the best lap, with lap times, car state, and a session timeline",
+      imageCaption: "LAPDOG, the lap analysis tool the team built on this system.",
+      figures: [
+        {
+          src: "/assets/proj-telemetry.webp",
+          alt: "The first live viewer in the telemetry web tool",
+          caption: "The first live viewer, which I built in fall 2025.",
+        },
+      ],
       repos: [
         {
           label: "Telemetry",
