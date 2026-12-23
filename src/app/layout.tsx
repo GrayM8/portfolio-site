@@ -52,13 +52,15 @@ export const metadata: Metadata = {
 
 /*
  * Runs before first paint, so nothing flashes dark for a light-theme visitor.
- * Dark is the default whatever the system prefers.
+ * Dark is the default whatever the system prefers. The script also creates the
+ * theme-color tag: React would add a second one beside a tag whose value it did
+ * not write, and `viewport.themeColor` would put the default back on navigation.
  */
-const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem(${JSON.stringify(
+const THEME_SCRIPT = `(function(d){var t;try{t=localStorage.getItem(${JSON.stringify(
   THEME_KEY,
-)})}catch(e){}t=t==='light'?t:'dark';document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').content=${JSON.stringify(
+)})}catch(e){}t=t==='light'?t:'dark';d.documentElement.setAttribute('data-theme',t);var m=d.createElement('meta');m.name='theme-color';m.content=${JSON.stringify(
   THEME_COLOR,
-)}[t]})();`;
+)}[t];d.head.appendChild(m)})(document);`;
 
 export default function RootLayout({
   children,
@@ -73,8 +75,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Here rather than in `viewport`, so page changes never put back the default. */}
-        <meta name="theme-color" content={THEME_COLOR.dark} suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
