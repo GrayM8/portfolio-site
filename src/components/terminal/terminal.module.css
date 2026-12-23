@@ -297,7 +297,7 @@
 
 .fetch {
   display: grid;
-  grid-template-columns: auto minmax(0, 72ch);
+  grid-template-columns: max-content minmax(0, 72ch);
   align-items: center;
   gap: 1.6em 5ch;
   padding: 0.6em 0;
