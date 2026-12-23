@@ -242,6 +242,12 @@ export const PORTFOLIO: Portfolio = {
         "PitLane Director AC during a race: live leaderboard, program monitor, camera controls, track map, and overlay panel in one window",
       figures: [
         {
+          src: "/assets/proj-pitlane-live.mp4",
+          poster: "/assets/proj-pitlane-live-poster.webp",
+          alt: "PitLane Director AC running a race at Imola: the AI director counts down and cuts between trackside and cockpit cameras while the leaderboard, battles, track map, and event log update.",
+          caption: "The AI director at work: it finds the next battle and cuts to it with nobody touching the controls.",
+        },
+        {
           src: "/assets/proj-pitlane-site.webp",
           alt: "The pitlanesystems.com home page, headed \"The broadcast director for sim racing\"",
           caption:
