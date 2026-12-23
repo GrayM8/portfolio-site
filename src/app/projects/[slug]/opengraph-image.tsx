@@ -28,25 +28,19 @@ async function loadMedia(project: AnyProject): Promise<OgMedia | undefined> {
   const backdrop = BACKDROPS[project.slug];
   const src = backdrop ?? project.image;
   if (!src) return undefined;
-  try {
-    const file = await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), "public", src));
-    // The card renderer cannot draw WebP, and a crop at final size keeps the card small.
-    const jpeg = await sharp(file)
-      .resize(
-        backdrop
-          ? OG_SIZE
-          : { width: 553, height: 440, fit: "cover", position: "left top" },
-      )
-      .jpeg({ quality: 92 })
-      .toBuffer();
-    return {
-      kind: backdrop ? "backdrop" : "screenshot",
-      src: `data:image/jpeg;base64,${jpeg.toString("base64")}`,
-    };
-  } catch (error) {
-    console.warn(`social card for ${project.slug}: cannot use ${src}, rendering without it`, error);
-    return undefined;
-  }
+  // A missing or unreadable image throws, which stops the build.
+  const file = await readFile(path.join(/* turbopackIgnore: true */ process.cwd(), "public", src));
+  // The card renderer cannot draw WebP, and a crop at final size keeps the card small.
+  const jpeg = await sharp(file)
+    .resize(
+      backdrop ? OG_SIZE : { width: 553, height: 440, fit: "cover", position: "left top" },
+    )
+    .jpeg({ quality: 92 })
+    .toBuffer();
+  return {
+    kind: backdrop ? "backdrop" : "screenshot",
+    src: `data:image/jpeg;base64,${jpeg.toString("base64")}`,
+  };
 }
 
 /** Splits a title into the fewest lines that fit `max` characters, as even as possible. */

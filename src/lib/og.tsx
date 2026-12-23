@@ -147,7 +147,7 @@ export async function renderOgImage(opts: OgTemplateOptions): Promise<ImageRespo
                 flexDirection: "column",
                 marginTop: 14,
                 fontSize: size,
-                lineHeight: 1,
+                lineHeight: 1.03,
                 letterSpacing: size * -0.03,
               }}
             >
@@ -178,6 +178,7 @@ export async function renderOgImage(opts: OgTemplateOptions): Promise<ImageRespo
                   maxWidth: layout === "backdrop" ? 530 : 940,
                   fontSize: 29,
                   lineHeight: 1.32,
+                  textWrap: "balance",
                   color: TEXT,
                 }}
               >

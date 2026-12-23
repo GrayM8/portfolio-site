@@ -33,8 +33,10 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-serif-alt",
   subsets: ["latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
+  style: ["italic"],
   display: "swap",
+  // One small label in the header uses it, so it does not compete with the page's own type.
+  preload: false,
 });
 
 // Shared by every page. Titles, descriptions, canonicals and social tags are per

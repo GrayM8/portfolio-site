@@ -25,7 +25,7 @@ export function ProfileJsonLd({ now }: { now: Date }) {
     alternateName: "Matthew Gray Marshall",
     url: SITE_URL,
     mainEntityOfPage: { "@id": PROFILE_PAGE_ID },
-    image: `${SITE_URL}/assets/headshot-og.jpg`,
+    image: `${SITE_URL}/assets/headshot.webp`,
     jobTitle: P.role,
     description: profile.ogDescription,
     email: `mailto:${P.email}`,

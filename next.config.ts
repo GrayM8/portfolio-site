@@ -21,7 +21,7 @@ function contentSecurityPolicy(): string {
     "font-src": ["'self'"],
     "media-src": ["'self'"],
     "connect-src": ["'self'", "https://api.open-meteo.com"],
-    // PostHog compresses session recordings in a worker it builds from a blob.
+    // PostHog's session recorder can start a worker from a blob.
     "worker-src": ["'self'", "blob:"],
     "manifest-src": ["'self'"],
     "object-src": ["'none'"],
