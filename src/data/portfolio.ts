@@ -322,7 +322,7 @@ export const PORTFOLIO: Portfolio = {
       figures: [
         {
           src: "/assets/proj-telemetry.webp",
-          alt: "The first live viewer in the telemetry web tool",
+          alt: "The first live viewer: tiles for lap timing, event flags, a 3D model of the car, driver inputs, a live map of Circuit of the Americas, and a GG plot, shown with placeholder data",
           caption: "The first live viewer. I built its interface in fall 2025.",
         },
       ],
@@ -496,7 +496,7 @@ export const PORTFOLIO: Portfolio = {
         "Typed AI tools: The AI runs a two-pass inference loop on Llama 3.3 70B. It changes room state by calling nine typed tools, never through free text.",
       ],
       image: "/assets/proj-agents.webp",
-      imageAlt: "The AgentWorkspaces start page, with a form to create a room or join one by ID",
+      imageAlt: "An AgentWorkspaces room in use: the AI adds todos on request, and a side panel shows one pinned memory, three todos, and one artifact",
       link: "https://agentworkspaces.pages.dev/",
       repo: "https://github.com/GrayM8/cf_ai_agentworkspaces",
       seoDescription:
