@@ -51,8 +51,10 @@ export type OgMedia = {
 };
 
 export type OgTemplateOptions = {
+  /** Set large in the masthead, in place of the site address, which moves to the right. */
+  name?: string;
   /** Small uppercase line above the headline. */
-  kicker: string;
+  kicker?: string;
   /** Headline, one entry per line. */
   title: string[];
   /** Sets the second line in light italic, like the hero. */
@@ -64,7 +66,7 @@ export type OgTemplateOptions = {
 };
 
 const TEXT_WIDTH = { none: 1088, portrait: 700, screenshot: 548, backdrop: 600 };
-const TITLE_MAX = { none: 120, portrait: 84, screenshot: 76, backdrop: 80 };
+const TITLE_MAX = { none: 120, portrait: 77, screenshot: 76, backdrop: 80 };
 
 /** Largest headline size at which the longest line still fits its column. */
 function titleSize(lines: string[], width: number, max: number): number {
@@ -112,12 +114,20 @@ export async function renderOgImage(opts: OgTemplateOptions): Promise<ImageRespo
             borderBottom: `1px solid ${INK}`,
           }}
         >
-          <div style={{ display: "flex", fontSize: 32, letterSpacing: -0.5 }}>
-            graymarshall<span style={{ color: ACCENT }}>.dev</span>
-          </div>
-          <div style={{ display: "flex", fontSize: 24, color: layout === "none" ? SUB : TEXT }}>
-            Austin, TX
-          </div>
+          {opts.name ? (
+            <div style={{ display: "flex", fontSize: 58, lineHeight: 1, letterSpacing: -1.5 }}>
+              {opts.name}
+            </div>
+          ) : (
+            <SiteAddress size={32} />
+          )}
+          {opts.name ? (
+            <SiteAddress size={30} />
+          ) : (
+            <div style={{ display: "flex", fontSize: 24, color: layout === "none" ? SUB : TEXT }}>
+              Austin, TX
+            </div>
+          )}
         </div>
 
         <div style={{ display: "flex", flex: 1, justifyContent: "space-between" }}>
@@ -129,23 +139,25 @@ export async function renderOgImage(opts: OgTemplateOptions): Promise<ImageRespo
               width,
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                fontSize: 23,
-                color: ACCENT,
-                letterSpacing: 2.5,
-                textTransform: "uppercase",
-              }}
-            >
-              {opts.kicker}
-            </div>
+            {opts.kicker && (
+              <div
+                style={{
+                  display: "flex",
+                  marginBottom: 14,
+                  fontSize: 23,
+                  color: ACCENT,
+                  letterSpacing: 2.5,
+                  textTransform: "uppercase",
+                }}
+              >
+                {opts.kicker}
+              </div>
+            )}
 
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                marginTop: 14,
                 fontSize: size,
                 lineHeight: 1.03,
                 letterSpacing: size * -0.03,
@@ -211,6 +223,14 @@ export async function renderOgImage(opts: OgTemplateOptions): Promise<ImageRespo
   );
 }
 
+function SiteAddress({ size }: { size: number }) {
+  return (
+    <div style={{ display: "flex", fontSize: size, letterSpacing: -0.5 }}>
+      graymarshall<span style={{ color: ACCENT }}>.dev</span>
+    </div>
+  );
+}
+
 function Portrait({ src }: { src: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center" }}>
@@ -254,7 +274,7 @@ function Backdrop({ src }: { src: string }) {
       {/* The photo comes out of the dark to the right of the text, under a shaded masthead. */}
       {[
         "linear-gradient(to right, rgba(11,10,7,0.98) 0%, rgba(11,10,7,0.95) 42%, rgba(11,10,7,0.4) 66%, rgba(11,10,7,0.05) 100%)",
-        "linear-gradient(to bottom, rgba(11,10,7,0.75) 0%, rgba(11,10,7,0) 28%)",
+        "linear-gradient(to bottom, rgba(11,10,7,0.96) 0%, rgba(11,10,7,0.9) 14%, rgba(11,10,7,0) 34%)",
       ].map((background) => (
         <div
           key={background}

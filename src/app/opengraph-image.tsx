@@ -4,7 +4,7 @@ import { getProfile } from "@/data/profile";
 import { PORTFOLIO } from "@/data/portfolio";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage, type OgMedia } from "@/lib/og";
 
-export const alt = "Gray Marshall: Building things that don't break.";
+export const alt = `${PORTFOLIO.name}: ${PORTFOLIO.headline.join(" ")}.`;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -20,8 +20,8 @@ async function loadPortrait(): Promise<OgMedia> {
 
 export default async function Image() {
   return renderOgImage({
-    kicker: PORTFOLIO.name,
-    title: ["Building", "things that", "don’t break"],
+    name: PORTFOLIO.name,
+    title: PORTFOLIO.headline,
     italicSecondLine: true,
     description: getProfile(new Date()).ogDescription,
     media: await loadPortrait(),
