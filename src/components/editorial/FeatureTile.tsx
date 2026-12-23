@@ -76,7 +76,7 @@ export function FeatureTile({
       ref={ref}
       onPointerMove={onPointerMove}
       onPointerLeave={() => tilt(REST_X, restY, 1)}
-      className="o3-feat-frame relative overflow-hidden border border-[color:var(--rule)] bg-[color:var(--soft)] [transform:rotateX(var(--tilt-x))_rotateY(var(--tilt-y))_scale(var(--tilt-s))] motion-reduce:[transform:none] [@media(hover:none)]:[transform:none]"
+      className="o3-feat-frame relative overflow-hidden border border-rule bg-soft [transform:rotateX(var(--tilt-x))_rotateY(var(--tilt-y))_scale(var(--tilt-s))] motion-reduce:[transform:none] [@media(hover:none)]:[transform:none]"
       style={
         {
           aspectRatio: computedAspect,
@@ -111,14 +111,14 @@ export function FeatureTile({
       ) : (
         <div
           aria-hidden
-          className="absolute inset-0 grid place-items-center p-10 text-center font-serif italic font-light leading-[1.1] text-[color:var(--ink)]"
+          className="absolute inset-0 grid place-items-center p-10 text-center font-serif italic font-light leading-[1.1] text-ink"
           style={{ fontSize: "clamp(24px, 3.4vw, 44px)" }}
         >
           {p.title}
         </div>
       )}
       {computedLabel && (
-        <div className="absolute top-3 left-3 font-mono text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border border-[color:var(--rule)] bg-[color:var(--bg)] text-[color:var(--ink)] pointer-events-none">
+        <div className="absolute top-3 left-3 font-mono text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border border-rule bg-paper text-ink pointer-events-none">
           {computedLabel}
         </div>
       )}

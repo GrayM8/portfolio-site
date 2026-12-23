@@ -27,7 +27,7 @@ export function ProjectFigure({ figure, number }: { figure: Figure; number: numb
   return (
     <figure className="m-0 mx-auto w-full" style={{ maxWidth }}>
       <div
-        className="relative overflow-hidden border border-[color:var(--rule)] bg-[color:var(--card)]"
+        className="relative overflow-hidden border border-rule bg-card"
         style={{ aspectRatio: `${width} / ${height}` }}
       >
         {isVideo ? (
@@ -36,8 +36,8 @@ export function ProjectFigure({ figure, number }: { figure: Figure; number: numb
           <AssetImage src={src} alt={alt} fill sizes={sizes} className="object-contain" />
         )}
       </div>
-      <figcaption className="mt-3 md:mt-4 flex gap-3 md:gap-4 items-baseline text-[color:var(--sub)]">
-        <span className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-[color:var(--accent)]">
+      <figcaption className="mt-3 md:mt-4 flex gap-3 md:gap-4 items-baseline text-sub">
+        <span className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-accent">
           Fig. {String(number).padStart(2, "0")}
         </span>
         {caption && (

@@ -4,21 +4,18 @@ import path from "node:path";
 export type MediaSize = { width: number; height: number };
 
 /**
- * Pixel size of an image in `public/`, read from its header when a page is
- * built, so a figure of any shape reserves its space without the data having to
- * state its size. Server only. Null when the file is missing or not a PNG,
- * WebP, JPEG or SVG.
+ * Pixel size of an image in `public/`, read from its header when the page is
+ * rendered, so a figure of any shape reserves its space without the data having
+ * to state its size. Server only. Null when the format is not PNG, WebP, JPEG
+ * or SVG.
+ *
+ * A missing file throws on purpose: a wrong path fails the build, and a failed
+ * daily regeneration keeps the last good page instead of a misshapen one.
  */
 export function mediaSize(src: string): MediaSize | null {
-  try {
-    const file = readFileSync(path.join(process.cwd(), "public", src));
-    const size = src.endsWith(".svg")
-      ? svgSize(file.toString("utf8"))
-      : (pngSize(file) ?? webpSize(file) ?? jpegSize(file));
-    return size && size.width > 0 && size.height > 0 ? size : null;
-  } catch {
-    return null;
-  }
+  const file = readFileSync(path.join(process.cwd(), "public", src));
+  if (src.endsWith(".svg")) return svgSize(file.toString("utf8"));
+  return pngSize(file) ?? webpSize(file) ?? jpegSize(file);
 }
 
 function svgSize(svg: string): MediaSize | null {

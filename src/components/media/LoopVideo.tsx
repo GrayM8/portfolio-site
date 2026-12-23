@@ -113,7 +113,7 @@ export function LoopVideo({
           type="button"
           onClick={() => setChoice(wantsPlay ? "pause" : "play")}
           aria-label={wantsPlay ? "Pause video" : "Play video"}
-          className={`absolute z-10 grid place-items-center cursor-pointer border border-[color:var(--rule)] bg-[color:var(--bg)] text-[color:var(--ink)] hover:text-[color:var(--accent)] hover:border-[color:var(--accent)] ${
+          className={`absolute z-10 grid place-items-center cursor-pointer border border-rule bg-paper text-ink hover:text-accent hover:border-accent ${
             wantsPlay ? "right-3 bottom-3 w-9 h-9" : "inset-0 m-auto w-16 h-16"
           }`}
         >

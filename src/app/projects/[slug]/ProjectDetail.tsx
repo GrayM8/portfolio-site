@@ -5,17 +5,15 @@ import {
   PORTFOLIO,
   type AnyProject,
   type Metric,
-  type ProjectStatus,
   type RepoRef,
 } from "@/data/portfolio";
 import { EditorialFooter } from "@/components/editorial/EditorialFooter";
 import { EditorialHeader } from "@/components/editorial/EditorialHeader";
 import { FeatureTile } from "@/components/editorial/FeatureTile";
-import { ProjectLink, ProjectViewed } from "@/components/media/ProjectAnalytics";
+import { PAD, StatusMark, WRAP } from "@/components/editorial/shared";
+import { TrackedLink } from "@/components/editorial/TrackedLink";
 import { ProjectFigure } from "@/components/media/ProjectFigure";
-
-const WRAP = "mx-auto w-full max-w-[1440px]";
-const PAD = "px-5 sm:px-8 md:px-10 lg:px-12";
+import { ProjectViewed } from "@/components/media/ProjectViewed";
 
 /** Section heads, notes and prose share this grid, so text lines up beside the numerals. */
 const MARGIN_GRID = "grid grid-cols-[36px_1fr] md:grid-cols-[80px_1fr] gap-x-4 md:gap-x-6";
@@ -32,9 +30,20 @@ function normalizeUrl(url: string): string {
   return `https://${url}`;
 }
 
-function reposOf(p: AnyProject): RepoRef[] {
-  if (p.repos?.length) return p.repos;
-  return p.repo ? [{ label: "Source", url: p.repo }] : [];
+type ProjectLink = { type: "live" | "repo"; label: string; url: string };
+
+/** The public site or demo first, if there is one, then every repository. */
+function linksOf(p: AnyProject): ProjectLink[] {
+  const live = p.linkLabel ?? (p.status === "Archived" ? "View archived demo" : "Visit live");
+  const repos: RepoRef[] = p.repos?.length
+    ? p.repos
+    : p.repo
+      ? [{ label: "Source", url: p.repo }]
+      : [];
+  return [
+    ...(p.link ? [{ type: "live" as const, label: live, url: normalizeUrl(p.link) }] : []),
+    ...repos.map((r) => ({ type: "repo" as const, label: r.label, url: normalizeUrl(r.url) })),
+  ];
 }
 
 /** Longest title word sets the type size, so "pitlanesystems.com" fits its column at any width. */
@@ -68,9 +77,6 @@ function splitLead(note: string): { lead?: string; rest?: string } {
   return { rest: note };
 }
 
-const RUNNING: ProjectStatus[] = ["Live", "In Service"];
-const STOPPED: ProjectStatus[] = ["Paused", "Archived"];
-
 const lineup: AnyProject[] = [
   ...PORTFOLIO.featured,
   ...PORTFOLIO.projects.filter((p): p is typeof p & { slug: string } => Boolean(p.slug)),
@@ -99,7 +105,7 @@ function relatedTo(project: AnyProject): AnyProject[] {
     // Featured work wins over a weak link, the lead project most of all.
     const rank = PORTFOLIO.featured.findIndex((f) => f.slug === p.slug);
     const featured = rank < 0 ? 0 : 3 - rank * 0.5;
-    return shared * 3 + overlap + featured - (STOPPED.includes(p.status) ? 2 : 0);
+    return shared * 3 + overlap + featured - (p.status === "Archived" || p.status === "Paused" ? 2 : 0);
   };
   return lineup
     .filter((p) => p.slug !== project.slug)
@@ -113,7 +119,7 @@ function relatedTo(project: AnyProject): AnyProject[] {
 export function ProjectDetail({ project }: { project: AnyProject }) {
   const { slug, title } = project;
   const hasHero = Boolean(project.image || project.video);
-  const repos = reposOf(project);
+  const links = linksOf(project);
   const highlights = project.bullets ?? [];
   const notes = project.detailBullets ?? [];
   const metrics = project.metrics ?? [];
@@ -137,18 +143,11 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
   const numeral = (name: string) => `${toRoman(sections.indexOf(name) + 1)}.`;
 
   return (
-    <div className="pd-page min-h-screen bg-[color:var(--bg)] text-[color:var(--ink)] font-sans text-[14px] leading-[1.55]">
+    <div className="min-h-screen bg-paper text-ink font-sans text-[14px] leading-[1.55]">
       <style>{`
         @layer components {
-          .pd-kicker { font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: 2px; text-transform: uppercase; color: var(--sub); }
           .pd-soft { color: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
           .pd-code { font-family: var(--font-mono); font-size: .86em; font-style: normal; padding: .12em .32em; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow-wrap: anywhere; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-          .pd-card { transition: border-color .2s ease; }
-          .pd-card:hover { border-color: var(--accent); }
-          .pd-card:hover .pd-card-title { color: var(--accent); }
-          .pd-card:hover .pd-card-arrow { transform: translateX(4px); color: var(--accent); }
-          .pd-card-title { transition: color .2s ease; }
-          .pd-card-arrow { transition: transform .25s ease, color .2s ease; }
           .pd-btn { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
           .pd-btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
           .pd-btn-primary:hover { background: var(--accent); border-color: var(--accent); }
@@ -158,10 +157,6 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
           .pd-crumb:hover { color: var(--accent); }
           .pd-crumb:hover svg { transform: translateX(-2px); }
           .pd-crumb svg { transition: transform .2s ease; }
-          .pd-dot { display: inline-block; width: 7px; height: 7px; margin-right: .8em; border: 1px solid currentColor; border-radius: 50%; vertical-align: 1px; }
-          @media (prefers-reduced-motion: reduce) {
-            .pd-page main a, .pd-page main a * { transition: none; transform: none !important; }
-          }
         }
         .pd-dropcap::first-letter {
           float: left;
@@ -195,12 +190,10 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
             }`}
           >
             <div className="min-w-0 [container-type:inline-size]">
-              <p className="pd-kicker m-0 mb-4 md:mb-5">
-                <Status status={project.status} />
-                <span aria-hidden className="mx-3 text-[color:var(--rule)]">
-                  /
-                </span>
-                {project.year}
+              <p className="m-0 mb-4 md:mb-5 flex flex-wrap items-center gap-x-3 font-mono text-[11px] uppercase tracking-[0.15em] text-sub">
+                <StatusMark status={project.status} />
+                <span aria-hidden>/</span>
+                <span>{project.year}</span>
               </p>
               <h1
                 className="font-serif font-normal m-0 text-balance [overflow-wrap:anywhere]"
@@ -211,38 +204,45 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                 }}
               >
                 {title}
-                <span aria-hidden className="text-[color:var(--accent)]">
+                <span aria-hidden className="text-accent">
                   .
                 </span>
               </h1>
-              <p className="font-serif italic m-0 mt-5 md:mt-6 max-w-[56ch] text-pretty text-[18px] md:text-[20px] leading-[1.4] text-[color:var(--sub)]">
+              <p className="font-serif italic m-0 mt-5 md:mt-6 max-w-[56ch] text-pretty text-[18px] md:text-[20px] leading-[1.4] text-sub">
                 {project.tagline}
               </p>
 
-              {(project.link || repos.length > 0) && (
+              {links.length > 0 && (
                 <div className="flex flex-wrap gap-2.5 md:gap-3 mt-7 md:mt-8 font-mono text-[11px] uppercase tracking-widest">
-                  {project.link && (
-                    <PrimaryLink project={project} href={normalizeUrl(project.link)} />
-                  )}
-                  {repos.map((repo) => (
-                    <ProjectLink
-                      key={repo.url}
-                      slug={slug}
-                      title={title}
-                      type="repo"
-                      label={repo.label}
-                      href={normalizeUrl(repo.url)}
-                      className="pd-btn pd-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 border no-underline"
+                  {links.map(({ type, label, url }) => (
+                    <TrackedLink
+                      key={url}
+                      href={url}
+                      event="project_link_clicked"
+                      data={{
+                        project_slug: slug,
+                        project_title: title,
+                        link_type: type,
+                        link_label: label,
+                        link_url: url,
+                      }}
+                      className={`pd-btn ${
+                        type === "live" ? "pd-btn-primary" : "pd-btn-secondary"
+                      } inline-flex items-center gap-2 px-4 py-2.5 border no-underline`}
                     >
-                      <Github size={13} strokeWidth={1.75} aria-hidden />
-                      <span>{repo.label}</span>
-                      <span className="sr-only">&nbsp;on GitHub</span>
-                    </ProjectLink>
+                      {type === "live" ? (
+                        <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
+                      ) : (
+                        <Github size={13} strokeWidth={1.75} aria-hidden />
+                      )}
+                      <span>{label}</span>
+                      {type === "repo" && <span className="sr-only">&nbsp;on GitHub</span>}
+                    </TrackedLink>
                   ))}
                 </div>
               )}
               {project.linkNote && (
-                <p className="m-0 mt-3 font-mono text-[11px] text-[color:var(--sub)]">
+                <p className="m-0 mt-3 font-mono text-[11px] text-sub">
                   {project.linkNote}
                 </p>
               )}
@@ -251,9 +251,21 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
             {hasHero && (
               <figure className="m-0 w-full" style={{ perspective: "1200px" }}>
                 {/* No corner label: it would cover the screenshot's own header. */}
-                <FeatureTile p={project} isEven={false} label="" eager videoControls />
+                <FeatureTile
+                  p={{
+                    title,
+                    image: project.image,
+                    imageAlt: project.imageAlt,
+                    video: project.video,
+                    poster: project.poster,
+                  }}
+                  isEven={false}
+                  label=""
+                  eager
+                  videoControls
+                />
                 {project.imageCredit && (
-                  <figcaption className="mt-6 font-mono text-[11px] text-[color:var(--sub)]">
+                  <figcaption className="mt-6 font-mono text-[11px] text-sub">
                     {project.imageCredit}
                   </figcaption>
                 )}
@@ -264,14 +276,14 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
 
         <Metrics metrics={metrics} />
 
-        <div className="border-t border-b border-[color:var(--rule)] bg-[color:var(--card)]">
+        <div className="border-t border-b border-rule bg-card">
           <div
             className={`${WRAP} ${PAD} py-4 md:py-5 flex flex-col sm:flex-row gap-x-6 gap-y-3 sm:items-baseline`}
           >
-            <h2 className="pd-kicker m-0 font-normal shrink-0">Stack</h2>
+            <h2 className="o3-kicker m-0 font-normal shrink-0">Stack</h2>
             <ul className="list-none p-0 m-0 flex flex-wrap gap-2 font-mono text-[11px]">
               {project.tech.map((t) => (
-                <li key={t} className="px-2 py-0.5 border border-[color:var(--rule)]">
+                <li key={t} className="px-2 py-0.5 border border-rule">
                   {t}
                 </li>
               ))}
@@ -307,7 +319,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                   {highlights.map((b, i) => (
                     <li
                       key={i}
-                      className="border-t-2 border-[color:var(--accent)] pt-4 font-serif text-[17px] leading-[1.5] text-pretty"
+                      className="border-t-2 border-accent pt-4 font-serif text-[17px] leading-[1.5] text-pretty"
                     >
                       <Rich text={b} />
                     </li>
@@ -336,22 +348,22 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
             {notes.length === 0 && noteFigures}
 
             {sections.length === 0 && (
-              <p className="font-serif italic text-center text-[17px] py-8 m-0 text-[color:var(--sub)]">
+              <p className="font-serif italic text-center text-[17px] py-8 m-0 text-sub">
                 Write-up forthcoming.
               </p>
             )}
           </div>
         </div>
 
-        <section className="border-t border-[color:var(--rule)]">
+        <section className="border-t border-rule">
           <div className={`${WRAP} ${PAD} py-12 md:py-16`}>
             <div className="mb-5 md:mb-6 flex items-center gap-3">
-              <h2 className="pd-kicker m-0 font-normal">Other work</h2>
-              <span aria-hidden className="flex-1 h-px bg-[color:var(--rule)]" />
+              <h2 className="o3-kicker m-0 font-normal">Other work</h2>
+              <span aria-hidden className="flex-1 h-px bg-rule" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {related.map((r) => (
-                <RelatedCard key={r.slug} p={r} />
+              {related.map((r, i) => (
+                <RelatedCard key={r.slug} p={r} from={slug} position={i} />
               ))}
             </div>
           </div>
@@ -360,40 +372,6 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
 
       <EditorialFooter />
     </div>
-  );
-}
-
-/** Same marks as the home page: solid when running, half when on its way, hollow and quiet when stopped. */
-function Status({ status }: { status: ProjectStatus }) {
-  const stopped = STOPPED.includes(status);
-  const fill = RUNNING.includes(status) ? "100%" : stopped ? "0%" : "50%";
-  return (
-    <span className={stopped ? undefined : "text-[color:var(--accent)]"}>
-      <span
-        aria-hidden
-        className="pd-dot"
-        style={{ background: `linear-gradient(to right, currentColor ${fill}, transparent ${fill})` }}
-      />
-      {status}
-    </span>
-  );
-}
-
-function PrimaryLink({ project, href }: { project: AnyProject; href: string }) {
-  const label =
-    project.linkLabel ?? (project.status === "Archived" ? "View archived demo" : "Visit live");
-  return (
-    <ProjectLink
-      slug={project.slug}
-      title={project.title}
-      type="live"
-      label={label}
-      href={href}
-      className="pd-btn pd-btn-primary inline-flex items-center gap-2 px-4 py-2.5 border no-underline"
-    >
-      <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
-      <span>{label}</span>
-    </ProjectLink>
   );
 }
 
@@ -407,9 +385,9 @@ const METRIC_COLUMNS: Record<number, string> = {
 function Metrics({ metrics }: { metrics: Metric[] }) {
   if (metrics.length === 0) return null;
   return (
-    <section className="border-t border-[color:var(--ink)] bg-[color:var(--card)]">
+    <section className="border-t border-ink bg-card">
       <div className={`${WRAP} ${PAD} pt-7 pb-3 md:pt-9 md:pb-9`}>
-        <h2 className="pd-kicker m-0 mb-2 md:mb-6 font-normal">By the numbers</h2>
+        <h2 className="o3-kicker m-0 mb-2 md:mb-6 font-normal">By the numbers</h2>
         <dl
           className={`m-0 grid grid-cols-1 md:gap-x-8 md:gap-y-8 ${
             METRIC_COLUMNS[metrics.length] ?? "md:grid-cols-4"
@@ -418,9 +396,9 @@ function Metrics({ metrics }: { metrics: Metric[] }) {
           {metrics.map((m) => (
             <div
               key={m.k}
-              className="flex justify-between items-baseline gap-6 py-3 border-t border-[color:var(--rule)] first:border-t-0 md:flex-col-reverse md:justify-end md:items-start md:gap-3 md:py-1 md:pl-6 md:border-t-0 md:border-l md:first:border-l md:first:border-[color:var(--rule)]"
+              className="flex justify-between items-baseline gap-6 py-3 border-t border-rule first:border-t-0 md:flex-col-reverse md:justify-end md:items-start md:gap-3 md:py-1 md:pl-6 md:border-t-0 md:border-l md:first:border-l md:first:border-rule"
             >
-              <dt className="font-mono text-[11px] leading-[1.5] uppercase tracking-widest text-[color:var(--sub)]">
+              <dt className="font-mono text-[11px] leading-[1.5] uppercase tracking-widest text-sub">
                 {m.k}
               </dt>
               <dd
@@ -447,16 +425,16 @@ function SectionHead({
   title: string;
 }) {
   return (
-    <div className={`${MARGIN_GRID} items-baseline border-b border-[color:var(--ink)] pb-4 md:pb-5`}>
+    <div className={`${MARGIN_GRID} items-baseline border-b border-ink pb-4 md:pb-5`}>
       <div
         aria-hidden
-        className="font-serif italic font-light leading-[0.9] text-[color:var(--accent)]"
+        className="font-serif italic font-light leading-[0.9] text-accent"
         style={{ fontSize: "clamp(28px, 5vw, 48px)" }}
       >
         {roman}
       </div>
       <div>
-        <div className="pd-kicker">{kicker}</div>
+        <div className="o3-kicker">{kicker}</div>
         <h2
           className="font-serif font-normal m-0 mt-1"
           style={{ fontSize: "clamp(28px, 5vw, 44px)", lineHeight: 1, letterSpacing: "-0.02em" }}
@@ -477,9 +455,9 @@ function Notes({ notes, first }: { notes: string[]; first: number }) {
         return (
           <li
             key={i}
-            className={`${MARGIN_GRID} items-baseline py-5 md:py-6 border-b border-[color:var(--rule)]`}
+            className={`${MARGIN_GRID} items-baseline py-5 md:py-6 border-b border-rule`}
           >
-            <span aria-hidden className="font-mono text-[12px] text-[color:var(--accent)]">
+            <span aria-hidden className="font-mono text-[12px] text-accent">
               {pad(first + i)}
             </span>
             <div className="min-w-0 max-w-[70ch] text-[15px] md:text-[16px] leading-[1.65]">
@@ -507,31 +485,39 @@ function Notes({ notes, first }: { notes: string[]; first: number }) {
   );
 }
 
-function RelatedCard({ p }: { p: AnyProject }) {
+function RelatedCard({ p, from, position }: { p: AnyProject; from: string; position: number }) {
   return (
-    <Link
-      href={`/projects/${p.slug}`}
-      className="pd-card flex flex-col border border-[color:var(--rule)] bg-[color:var(--card)] text-[color:var(--ink)] p-5 no-underline"
-    >
-      <div className="pd-kicker mb-2.5">
-        <Status status={p.status} /> · {p.year}
+    <article className="o3-tile relative flex flex-col border border-rule bg-card p-5">
+      <div className="mb-2.5 flex flex-wrap items-center gap-x-2.5 font-mono text-[10px] uppercase tracking-[0.15em] text-sub">
+        <StatusMark status={p.status} />
+        <span aria-hidden>/</span>
+        <span>{p.year}</span>
       </div>
-      <h3 className="pd-card-title m-0 font-serif font-normal text-[21px] leading-[1.15]">
-        {p.title}
+      <h3 className="m-0 font-serif font-normal text-[21px] leading-[1.15]">
+        <TrackedLink
+          href={`/projects/${p.slug}`}
+          event="project_card_clicked"
+          data={{
+            project_slug: p.slug,
+            project_title: p.title,
+            project_status: p.status,
+            card_type: "related",
+            from_project: from,
+            position,
+          }}
+          className="o3-cardlink o3-title"
+        >
+          {p.title}
+        </TrackedLink>
       </h3>
-      <p className="m-0 mt-1.5 mb-4 font-serif italic text-[14px] leading-[1.45] text-[color:var(--sub)]">
+      <p className="m-0 mt-1.5 mb-4 font-serif italic text-[14px] leading-[1.45] text-sub">
         {p.tagline}
       </p>
-      <div className="mt-auto flex items-center justify-between gap-3 font-mono text-[11px] text-[color:var(--sub)]">
+      <div className="mt-auto flex items-center justify-between gap-3 font-mono text-[11px] text-sub">
         <span>{p.tech.slice(0, 3).join(" · ")}</span>
-        <ArrowRight
-          size={13}
-          strokeWidth={1.75}
-          aria-hidden
-          className="pd-card-arrow shrink-0"
-        />
+        <ArrowRight size={13} strokeWidth={1.75} aria-hidden className="shrink-0" />
       </div>
-    </Link>
+    </article>
   );
 }
 
