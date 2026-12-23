@@ -545,6 +545,8 @@ export const PORTFOLIO: Portfolio = {
       title: "Co-Founder & CTO",
       org: "Longhorn Sim Racing",
       period: "Mar 2025 — Dec 2026",
+      // Ended this month; without a day it would read as current until Dec 31.
+      end: "2026-12-20",
       location: "Austin, TX",
       logo: "/assets/lsr.png",
       bullets: [
