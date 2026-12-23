@@ -1,116 +1,76 @@
 import type { AnyProject } from "@/data/portfolio";
-import { SITE_URL } from "@/lib/site";
+import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
+import { JsonLd } from "./JsonLd";
+import { PERSON_ID, WEBSITE_ID } from "./ids";
 
-/**
- * Choose the schema.org type for a project's `mainEntity`. Defaults to
- * CreativeWork. Projects that are shipped products with a live URL upgrade
- * to SoftwareApplication (desktop/electron/native apps) or WebSite (hosted
- * marketing / product sites). Keep this aligned with the intent of the
- * project's case study — the portfolio page is an ItemPage *about* the
- * work, so the live site can keep its own schema without conflict.
- */
-function resolveSchemaType(
-  project: AnyProject,
-): "SoftwareApplication" | "WebSite" | "CreativeWork" {
-  const slug = "slug" in project ? project.slug : "";
-  const softwareSlugs = new Set([
-    "dash",
-    "lhr-autonomy",
-    "fsae",
-    "pitlane",
-    "agentworkspaces",
-  ]);
-  const websiteSlugs = new Set([
-    "trophysim",
-    "pitlane-site",
-    "invest-check",
-    "personal-website-v3",
-    "lsr",
-  ]);
-  if (softwareSlugs.has(slug)) return "SoftwareApplication";
-  if (websiteSlugs.has(slug)) return "WebSite";
-  return "CreativeWork";
-}
-
-type Props = {
-  project: AnyProject;
+/** Shipped products, named by hand. Everything else is described by what it links to. */
+const PRODUCTS: Record<string, object> = {
+  pitlane: {
+    "@type": "SoftwareApplication",
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Windows",
+  },
+  lsr: { "@type": "WebSite" },
+  trophysim: { "@type": "WebSite" },
+  "invest-check": { "@type": "WebSite" },
 };
 
-export function ProjectJsonLd({ project }: Props) {
-  const slug = "slug" in project ? project.slug : "";
-  const pageUrl = `${SITE_URL}/projects/${slug}`;
-  const description = project.overview ?? project.tagline;
-  const schemaType = resolveSchemaType(project);
-  const imageUrl = project.image
-    ? project.image.startsWith("http")
-      ? project.image
-      : `${SITE_URL}${project.image}`
-    : undefined;
+function describe(project: AnyProject): object {
+  const product = PRODUCTS[project.slug];
+  if (product) return { ...product, ...(project.link ? { url: project.link } : {}) };
+  const repo = project.repo ?? project.repos?.[0]?.url;
+  return repo
+    ? { "@type": "SoftwareSourceCode", codeRepository: repo }
+    : { "@type": "CreativeWork" };
+}
 
-  const mainEntity: Record<string, unknown> = {
-    "@type": schemaType,
-    name: project.title,
-    description,
-    ...(project.link ? { url: project.link } : {}),
-    ...(imageUrl ? { image: imageUrl } : {}),
-    ...(project.tech?.length ? { keywords: project.tech.join(", ") } : {}),
-  };
+/**
+ * Project-page JSON-LD. The page is an ItemPage about the work, so a linked
+ * product site can keep its own schema without conflict.
+ */
+export function ProjectJsonLd({ project }: { project: AnyProject }) {
+  const pageUrl = `${SITE_URL}/projects/${project.slug}`;
+  const description = project.seoDescription ?? project.tagline;
 
-  if (schemaType === "SoftwareApplication") {
-    mainEntity.applicationCategory = "DeveloperApplication";
-    mainEntity.operatingSystem = "Any";
-  }
-
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Portfolio",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Projects",
-        item: `${SITE_URL}/#index`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: project.title,
-        item: pageUrl,
-      },
-    ],
-  };
-
-  const itemPage = {
-    "@context": "https://schema.org",
+  const page = {
     "@type": "ItemPage",
+    "@id": pageUrl,
     url: pageUrl,
     name: `${project.title} | Gray Marshall`,
     description,
+    inLanguage: "en-US",
+    dateModified: CONTENT_UPDATED,
+    isPartOf: { "@id": WEBSITE_ID },
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     author: {
       "@type": "Person",
-      "@id": `${SITE_URL}/#gray`,
+      "@id": PERSON_ID,
       name: "Gray Marshall",
       url: SITE_URL,
     },
-    mainEntity,
+    mainEntity: { "@id": `${pageUrl}#project` },
   };
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemPage) }}
-      />
-    </>
-  );
+  const work = {
+    ...describe(project),
+    "@id": `${pageUrl}#project`,
+    name: project.title,
+    description,
+    ...(project.image ? { image: `${SITE_URL}${project.image}` } : {}),
+    keywords: project.tech.join(", "),
+    // Not `author`: several of these are team projects.
+    contributor: { "@id": PERSON_ID },
+  };
+
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Portfolio", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_URL}/#index` },
+      { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+    ],
+  };
+
+  return <JsonLd graph={[page, work, breadcrumb]} />;
 }

@@ -1,3 +1,6 @@
+import { PORTFOLIO } from "@/data/portfolio";
+import { austinDay } from "@/lib/tenure";
+
 /**
  * Canonical base URL for the site. Used by metadata, sitemap, robots.ts,
  * and JSON-LD schema.
@@ -18,3 +21,28 @@ function computeSiteUrl(): string {
 }
 
 export const SITE_URL = computeSiteUrl();
+
+export const SITE_NAME = "graymarshall.dev";
+
+/** Day the copy was last edited (YYYY-MM-DD). Set it by hand with each content change. */
+export const CONTENT_UPDATED = "2026-12-23";
+
+function nextDay(day: string): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * Day the home page last changed: the last edit, or the last time a dated role
+ * started or ended and the page rewrote itself, whichever is later.
+ */
+export function homeUpdated(now: Date): string {
+  const today = austinDay(now);
+  return PORTFOLIO.experience
+    .flatMap((role) => [role.start, role.end && nextDay(role.end)])
+    .reduce<string>(
+      (latest, day) => (day && day <= today && day > latest ? day : latest),
+      CONTENT_UPDATED,
+    );
+}
