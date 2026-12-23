@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="224" height="224" role="img" aria-label="PitLane Systems mark">
+  <rect width="512" height="512" rx="80" fill="#1a1a1a"/>
+  <g fill="#3b91d6">
+    <rect x="121" y="162" width="270" height="37.5" rx="9"/>
+    <rect x="121" y="237" width="180" height="37.5" rx="9" opacity=".7"/>
+    <rect x="121" y="312" width="112" height="37.5" rx="9" opacity=".45"/>
+  </g>
+</svg>
