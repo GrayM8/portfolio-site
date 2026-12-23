@@ -57,7 +57,7 @@ export function ModeControls({ palette }: Props) {
         <Link
           href="/tui"
           aria-current={isTerminal ? "true" : undefined}
-          className="px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors no-underline flex items-center"
+          className="px-2.5 py-1 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors no-underline flex items-center"
           style={{
             background: isTerminal ? col.active : "transparent",
             color: isTerminal ? col.activeText : col.inactive,

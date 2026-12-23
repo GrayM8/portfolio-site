@@ -32,7 +32,7 @@ export type IndexProject = {
   bullets?: string[];
   image?: string;
   /** Picture for the home page when it should differ from the one on the project page. */
-  cover?: { src: string; alt: string };
+  cover?: { src: string; alt: string; caption?: string };
   /** What the image shows, for screen readers. */
   imageAlt?: string;
   /** A line under the image on the project page, for what the picture alone does not say. */
@@ -188,6 +188,7 @@ export const PORTFOLIO: Portfolio = {
       cover: {
         src: "/assets/proj-autonomy-sim-poster.webp",
         alt: "A simulated lap in Foxglove: the car follows a green planned path between detected blue and yellow cones, with LiDAR points around it",
+        caption: "A simulated lap: LiDAR points, detected cones, and the planned path.",
       },
       figures: [
         {

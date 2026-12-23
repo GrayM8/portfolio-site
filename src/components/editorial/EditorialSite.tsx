@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PORTFOLIO } from "@/data/portfolio";
 import { getProfile, type Profile } from "@/data/profile";
-import { TOC_SECTIONS } from "@/lib/sections";
 import { Cover } from "./Cover";
 import { EditorialFooter } from "./EditorialFooter";
 import { EditorialHeader } from "./EditorialHeader";
@@ -11,7 +10,7 @@ import { NotesSection } from "./NotesSection";
 import { ProjectIndex } from "./ProjectIndex";
 import { rolesAt } from "./roles";
 import { SelectedWork } from "./SelectedWork";
-import { DotList, OrgMark, PAD, SpreadHead, WRAP } from "./shared";
+import { OrgMark, PAD, Separated, SpreadHead, WRAP } from "./shared";
 import { TrackedLink } from "./TrackedLink";
 
 /** The home page. Rendered on the server; only the header, tiles and tracked links hydrate. */
@@ -23,9 +22,9 @@ export function EditorialSite({ nowIso }: { nowIso: string }) {
   return (
     <div className="min-h-full bg-paper text-ink font-sans text-[14px] leading-[1.55]">
       <EditorialHeader homeRoute nowIso={nowIso} />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="flex flex-col">
         <Cover profile={profile} roles={roles} />
-        <Contents glance={profile.glance} />
+        <Glance items={profile.glance} />
         <SelectedWork projects={PORTFOLIO.featured} />
         <Now items={profile.now} />
         <ProjectIndex projects={PORTFOLIO.projects} />
@@ -39,69 +38,22 @@ export function EditorialSite({ nowIso }: { nowIso: string }) {
   );
 }
 
-function Contents({ glance }: { glance: Profile["glance"] }) {
+/** One line of figures under the cover. On a phone it follows the work instead. */
+function Glance({ items }: { items: Profile["glance"] }) {
   return (
-    <section aria-label="In this issue" className="border-b border-rule">
-      <div
-        className={`${WRAP} ${PAD} py-10 md:py-12 grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-0`}
+    <section aria-label="At a glance" className="border-b border-rule">
+      <dl
+        className={`${WRAP} ${PAD} m-0 py-7 md:py-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-5 lg:gap-x-6 gap-y-5`}
       >
-        {/* The sticky menu covers this on a phone, where it would push everything a screen down. */}
-        <div className="hidden md:block lg:pr-10 lg:border-r border-rule">
-          <div className="o3-kicker mb-3">In This Issue</div>
-          <ol className="list-none p-0 m-0 font-serif md:max-lg:columns-2 md:max-lg:gap-10">
-            {TOC_SECTIONS.map((s) => (
-              <li key={s.id} className="break-inside-avoid">
-                <a
-                  href={`#${s.id}`}
-                  className="group grid grid-cols-[36px_1fr_auto] py-2.5 border-b border-dotted border-rule items-baseline gap-3 no-underline"
-                >
-                  <span aria-hidden className="italic text-[14px] text-sub">
-                    {s.roman}
-                  </span>
-                  <span>
-                    <span className="block text-[19px] md:text-[20px] leading-[1.15] text-ink transition-colors group-hover:text-accent">
-                      {s.toc.title}
-                    </span>
-                    <span className="block text-[11px] font-mono mt-0.5 text-sub tracking-[0.3px]">
-                      {s.toc.sub}
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden
-                    className="inline-block font-mono text-[11px] text-sub transition group-hover:text-accent group-hover:translate-x-0.5"
-                  >
-                    →
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="flex flex-col gap-8 lg:pl-10">
-          <div>
-            <div className="o3-kicker mb-4">At a Glance</div>
-            <dl className="m-0 grid grid-cols-2 md:grid-cols-3 gap-x-5 gap-y-6 md:gap-x-6 md:gap-y-7">
-              {glance.map(({ v, k }) => (
-                <div key={k} className="pt-3 border-t border-ink flex flex-col-reverse justify-end">
-                  <dt className="mt-2 font-mono text-[11px] leading-[1.5] text-sub tracking-[0.2px]">
-                    {k}
-                  </dt>
-                  <dd className="m-0 font-serif font-normal text-ink leading-none tracking-[-1px] text-[clamp(28px,4vw,38px)] lg:text-[clamp(30px,2.9vw,40px)]">
-                    {v}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+        {items.map(({ v, k }) => (
+          <div key={k} className="@container flex flex-col-reverse justify-end border-t border-ink pt-2.5">
+            <dt className="mt-1.5 font-mono text-[11px] leading-[1.45] text-sub">{k}</dt>
+            <dd className="m-0 font-serif font-normal text-ink leading-none tracking-[-0.02em] whitespace-nowrap text-[length:min(26px,12.8cqw)]">
+              {v}
+            </dd>
           </div>
-          <figure className="m-0 flex flex-col justify-center p-5 md:p-6 lg:flex-1 border-l-[3px] border-accent bg-soft">
-            <blockquote className="m-0 font-serif italic text-[16px] md:text-[18px] leading-[1.5] text-ink text-pretty">
-              “I optimize for tight feedback loops, clear abstractions, and durable
-              software that ships fast and performs under pressure.”
-            </blockquote>
-            <figcaption className="o3-kicker mt-3">Gray, on how he works</figcaption>
-          </figure>
-        </div>
-      </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -128,7 +80,7 @@ function Now({ items }: { items: Profile["now"] }) {
         >
           {items.map((n, i) => (
             <div key={n.where}>
-              <div className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.12em] mb-2.5 text-accent">
+              <div className="font-mono text-[11px] uppercase tracking-[0.1em] mb-2.5 text-accent">
                 {String(i + 1).padStart(2, "0")} · {n.where}
               </div>
               <p className="m-0 font-serif font-normal leading-[1.3] text-[18px] lg:text-[21px] text-ink text-pretty">
@@ -150,7 +102,7 @@ function Schooling({ standing }: { standing: string }) {
       <div
         className={`${WRAP} ${PAD} py-12 md:py-16 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-14 lg:gap-12`}
       >
-        <div id="education" className="scroll-mt-20">
+        <div id="education" className="scroll-mt-20 flex flex-col">
           <SpreadHead
             id="education"
             sub={`${year.charAt(0).toUpperCase()}${year.slice(1)} at UT Austin.`}
@@ -166,10 +118,10 @@ function Schooling({ standing }: { standing: string }) {
                 <div className="mt-1 font-serif italic text-[15px] text-ink">
                   {education.degree}
                 </div>
-                <div className="mt-1.5 font-mono text-[11px] text-sub">
-                  <span className="whitespace-nowrap">{education.period}</span> ·{" "}
-                  <span className="whitespace-nowrap">{education.location}</span>
-                </div>
+                <Separated
+                  items={[education.period, education.location]}
+                  className="mt-1.5 font-mono text-[11px] text-sub"
+                />
               </div>
             </div>
             <div className="mt-7">
@@ -180,7 +132,7 @@ function Schooling({ standing }: { standing: string }) {
                     key={course}
                     className="grid grid-cols-[30px_1fr] items-baseline font-serif text-[15px] text-ink"
                   >
-                    <span aria-hidden className="font-mono text-[10px] text-sub">
+                    <span aria-hidden className="font-mono text-[11px] text-sub">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span>{course}</span>
@@ -189,6 +141,14 @@ function Schooling({ standing }: { standing: string }) {
               </ul>
             </div>
           </div>
+          {/* Ends level with the taller stack list beside it. */}
+          <figure className="m-0 mt-10 lg:mt-auto p-5 md:p-6 border-l-[3px] border-accent bg-soft">
+            <blockquote className="m-0 font-serif italic text-[16px] md:text-[18px] leading-[1.5] text-ink text-pretty">
+              “I optimize for tight feedback loops, clear abstractions, and durable
+              software that ships fast and performs under pressure.”
+            </blockquote>
+            <figcaption className="o3-kicker mt-3">Gray, on how he works</figcaption>
+          </figure>
         </div>
         <div id="systems" className="scroll-mt-20">
           <SpreadHead id="systems" sub="What I reach for when shipping." compact />
@@ -201,7 +161,7 @@ function Schooling({ standing }: { standing: string }) {
                 <h3 className="m-0 font-serif italic font-normal text-[20px] md:text-[22px] text-ink">
                   {cat}
                 </h3>
-                <DotList items={items} className="font-serif text-[15px] leading-[1.6] text-ink" />
+                <Separated items={items} className="[--gap:1.5em] font-serif text-[15px] leading-[1.6] text-ink" />
               </div>
             ))}
           </div>

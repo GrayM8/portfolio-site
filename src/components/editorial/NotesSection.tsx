@@ -54,7 +54,7 @@ export function NotesSection({ notes }: { notes: Note[] }) {
 
 function Kicker({ n }: { n: Note }) {
   return (
-    <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent">
+    <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
       {n.tag} · {n.date}
     </div>
   );
@@ -82,7 +82,7 @@ function Title({ n, lead = false }: { n: Note; lead?: boolean }) {
 
 function Meta({ n }: { n: Note }) {
   return (
-    <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-sub">
+    <div className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-sub">
       {n.read}
       {n.url && " · Read ↗"}
     </div>

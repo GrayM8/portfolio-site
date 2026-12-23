@@ -79,26 +79,30 @@ export function SpreadHead({
 }
 
 /**
- * Items in running text with a dot between them. The dot stays with the item
- * before it, so no line starts with one.
+ * Items on wrapping lines with a separator between them, and none at either end
+ * of a line: each separator sits in the gap before its item, and at the start of
+ * a line that gap hangs outside the box, where it is clipped.
  */
-export function DotList({ items, className = "" }: { items: string[]; className?: string }) {
+export function Separated({
+  items,
+  sep = "·",
+  className = "",
+}: {
+  items: ReactNode[];
+  sep?: string;
+  className?: string;
+}) {
   return (
-    <ul className={`list-none m-0 p-0 ${className}`}>
-      {items.map((item, i) => (
-        <li key={item} className="inline">
-          <span className="whitespace-nowrap">
+    <div className={`o3-sep ${className}`}>
+      <ul>
+        {items.map((item, i) => (
+          <li key={typeof item === "string" ? item : i}>
+            {i > 0 && <span aria-hidden>{sep}</span>}
             {item}
-            {i < items.length - 1 && (
-              <span aria-hidden className="mx-[0.55em]">
-                ·
-              </span>
-            )}
-          </span>
-          <wbr />
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

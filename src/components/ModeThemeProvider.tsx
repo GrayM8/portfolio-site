@@ -2,10 +2,7 @@
 
 import posthog from "posthog-js";
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
-
-export type Theme = "light" | "dark";
-
-const THEME_KEY = "gm_theme";
+import { THEME_COLOR, THEME_KEY, type Theme } from "@/lib/theme";
 
 /*
  * The theme lives in `data-theme` on <html>. The script in layout.tsx sets it
@@ -15,6 +12,9 @@ const listeners = new Set<() => void>();
 
 function applyTheme(next: Theme) {
   document.documentElement.setAttribute("data-theme", next);
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", THEME_COLOR[next]);
   listeners.forEach((notify) => notify());
 }
 

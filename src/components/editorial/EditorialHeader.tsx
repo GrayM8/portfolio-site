@@ -27,6 +27,7 @@ function monthYear(d: Date): string {
 
 export function EditorialHeader({ homeRoute = false, nowIso }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const temp = useAustinTemp();
   const clientNow = useClientNow();
@@ -41,8 +42,18 @@ export function EditorialHeader({ homeRoute = false, nowIso }: Props) {
       setMenuOpen(false);
       menuButton.current?.focus();
     };
+    // A tap, or a Tab, that lands outside the bar.
+    const onOutside = (e: Event) => {
+      if (!nav.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
+    };
   }, [menuOpen]);
 
   const navLink = (id: string, label: string, className: string) => {
@@ -69,7 +80,7 @@ export function EditorialHeader({ homeRoute = false, nowIso }: Props) {
         <div
           className={`${WRAP} ${PAD} py-3 md:py-3.5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-6`}
         >
-          <div className="hidden md:block col-start-1 font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-sub">
+          <div className="hidden md:block col-start-1 font-mono text-[11px] tracking-[0.08em] uppercase whitespace-nowrap text-sub">
             Vol. 03<span className="max-lg:hidden"> · Issue 01</span>
             {now && ` · ${monthYear(now)}`}
           </div>
@@ -90,6 +101,7 @@ export function EditorialHeader({ homeRoute = false, nowIso }: Props) {
       </header>
 
       <nav
+        ref={nav}
         aria-label="Main"
         className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85"
       >
@@ -115,20 +127,20 @@ export function EditorialHeader({ homeRoute = false, nowIso }: Props) {
             )}
             <span>{menuOpen ? "Close" : "Menu"}</span>
           </button>
+          {/* Right after its button, so Tab goes from the button into the links. */}
+          <div
+            id="mobile-nav"
+            hidden={!menuOpen}
+            className="lg:hidden absolute inset-x-0 top-full border-y border-rule bg-paper shadow-[0_24px_40px_-24px_rgba(0,0,0,0.45)]"
+          >
+            <div
+              className={`${WRAP} ${PAD} py-3 grid grid-cols-2 sm:grid-cols-4 gap-x-6 font-mono text-[12px] tracking-widest uppercase text-sub`}
+            >
+              {NAV_SECTIONS.map((s) => navLink(s.id, s.nav, "py-2.5 after:bottom-[7px] w-fit"))}
+            </div>
+          </div>
 
           <ModeControls palette="editorial" />
-        </div>
-
-        <div
-          id="mobile-nav"
-          hidden={!menuOpen}
-          className="lg:hidden absolute inset-x-0 top-full border-y border-rule bg-paper shadow-[0_24px_40px_-24px_rgba(0,0,0,0.45)]"
-        >
-          <div
-            className={`${WRAP} ${PAD} py-3 grid grid-cols-2 sm:grid-cols-4 gap-x-6 font-mono text-[12px] tracking-widest uppercase text-sub`}
-          >
-            {NAV_SECTIONS.map((s) => navLink(s.id, s.nav, "py-2.5 after:bottom-[7px] w-fit"))}
-          </div>
         </div>
       </nav>
     </>
