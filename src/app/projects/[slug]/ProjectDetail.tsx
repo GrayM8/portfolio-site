@@ -66,7 +66,7 @@ function titleSize(title: string): string {
 
 /** A drop cap needs lines to sit beside, so a short overview goes without. */
 function dropCap(overview: string): string {
-  if (overview.length < 280) return "";
+  if (overview.length < 300) return "";
   return /^[TUVWY]/.test(overview) ? "pd-dropcap pd-dropcap-wide" : "pd-dropcap";
 }
 
@@ -286,7 +286,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
           <div
             className={`${WRAP} ${PAD} py-4 md:py-5 flex flex-col sm:flex-row gap-x-6 gap-y-3 sm:items-baseline`}
           >
-            <h2 className="o3-kicker text-[11px] m-0 font-normal shrink-0">Stack</h2>
+            <h2 className="o3-kicker m-0 font-normal shrink-0">Stack</h2>
             <ul className="list-none p-0 m-0 flex flex-wrap gap-2 font-mono text-[11px]">
               {project.tech.map((t) => (
                 <li key={t} className="px-2 py-0.5 border border-rule">
@@ -338,7 +338,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
         <section className="border-t border-rule">
           <div className={`${WRAP} ${PAD} py-12 md:py-16`}>
             <div className="mb-5 md:mb-6 flex items-center gap-3">
-              <h2 className="o3-kicker text-[11px] m-0 font-normal">Other work</h2>
+              <h2 className="o3-kicker m-0 font-normal">Other work</h2>
               <span aria-hidden className="flex-1 h-px bg-rule" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -367,7 +367,7 @@ function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
     <section className="border-t border-ink bg-card">
       <div className={`${WRAP} ${PAD} pt-7 pb-3 md:pt-9 md:pb-9`}>
-        <h2 className="o3-kicker text-[11px] m-0 mb-2 md:mb-6 font-normal">By the numbers</h2>
+        <h2 className="o3-kicker m-0 mb-2 md:mb-6 font-normal">By the numbers</h2>
         <dl
           className={`m-0 grid grid-cols-1 md:gap-x-8 md:gap-y-8 ${
             METRIC_COLUMNS[metrics.length] ?? "md:grid-cols-4"
@@ -414,7 +414,7 @@ function SectionHead({
         {roman}
       </div>
       <div>
-        <div className="o3-kicker text-[11px]">{kicker}</div>
+        <div className="o3-kicker">{kicker}</div>
         <h2
           className="font-serif font-normal m-0 mt-1"
           style={{ fontSize: "clamp(28px, 5vw, 44px)", lineHeight: 1, letterSpacing: "-0.02em" }}
