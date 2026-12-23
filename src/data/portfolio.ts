@@ -31,6 +31,8 @@ export type IndexProject = {
   /** Three short points; required to be featured on the home page. */
   bullets?: string[];
   image?: string;
+  /** Picture for the home page when it should differ from the one on the project page. */
+  cover?: { src: string; alt: string };
   /** What the image shows, for screen readers. */
   imageAlt?: string;
   /** A line under the image on the project page, for what the picture alone does not say. */
@@ -180,6 +182,10 @@ export const PORTFOLIO: Portfolio = {
       imageAlt:
         "Orion, Longhorn Racing Electric's number 97 Formula SAE car, seen side-on with a helmeted driver at the wheel, with orange cones and a grandstand behind it",
       imageCaption: "Orion with a driver, before its autonomous retrofit.",
+      cover: {
+        src: "/assets/proj-autonomy-sim-poster.webp",
+        alt: "A simulated lap in Foxglove: the car follows a green planned path between detected blue and yellow cones, with LiDAR points around it",
+      },
       figures: [
         {
           src: "/assets/proj-autonomy-sim.mp4",
@@ -251,7 +257,7 @@ export const PORTFOLIO: Portfolio = {
       ],
       image: "/assets/proj-pitlane.webp",
       imageAlt:
-        "PitLane Director AC during a race: live leaderboard, program monitor, camera controls, track map, and overlay panel in one window",
+        "The PitLane Director AC program monitor during a race at Imola, with the timing tower, track map, battle graphic, and driver card on air under the camera controls",
       figures: [
         {
           src: "/assets/proj-pitlane-live.mp4",
