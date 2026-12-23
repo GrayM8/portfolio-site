@@ -1,55 +1,89 @@
 /**
- * Derives role tenure ("1 yr 5 mos") from a period string like
- * "Aug 2024 — Jul 2026" or "Mar 2026 — Present", so it stays current
- * without hand-editing. Active ("Present") roles measure through the
- * current month, so any prerendered rendering of an active tenure must
- * sit inside a `suppressHydrationWarning` boundary (build vs. view month
- * can differ). Terminal usages are command-generated client-side, so
- * they're already safe.
+ * Role timing, derived from data and an explicit `now` so the site stays
+ * right without edits: a role reads "Incoming" before it starts, "Currently"
+ * while it runs, and "Former" after it ends.
+ *
+ * Every function takes `now`. Pages are regenerated daily and pass the render
+ * time down (`nowIso`), so server and client markup always agree.
  */
 
-const MONTHS: Record<string, number> = {
-  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
-  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+export type RoleState = "upcoming" | "current" | "former";
+
+export type RoleTiming = {
+  /** Display string: "Mar 2025 – Dec 2026" or "Jul 2026 – Present". */
+  period: string;
+  /** Exact first day (YYYY-MM-DD) when the month alone is not precise enough. */
+  start?: string;
+  /** Exact last day (YYYY-MM-DD). */
+  end?: string;
 };
 
-function parseMonthYear(token: string): Date | null {
-  const [mon, yr] = token.trim().split(/\s+/);
-  const m = MONTHS[mon];
-  if (m === undefined || !yr) return null;
-  return new Date(Number(yr), m, 1);
+type YearMonth = { y: number; m: number };
+
+/** Calendar day in Austin as YYYY-MM-DD, whatever the server's time zone is. */
+export function austinDay(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
 }
 
-function parsePeriod(period: string): {
-  start: Date | null;
-  end: Date | null;
-  active: boolean;
-} {
-  const [left, right = ""] = period.split("—").map((s) => s.trim());
-  const start = left ? parseMonthYear(left) : null;
-  const active = right === "" || right.toLowerCase() === "present";
-  const end = active ? null : parseMonthYear(right);
-  return { start, end, active };
+function parseMonthYear(token: string): YearMonth | null {
+  const [mon = "", yr = ""] = token.trim().split(/\s+/);
+  const m = MONTHS.indexOf(mon.slice(0, 3));
+  const y = Number(yr);
+  return m >= 0 && Number.isInteger(y) && y > 0 ? { y, m } : null;
 }
 
-export function isActivePeriod(period: string): boolean {
-  return parsePeriod(period).active;
+function parsePeriod(period: string): { start: YearMonth | null; end: YearMonth | null } {
+  // Any of an em dash, en dash, hyphen or "to" separates the two sides.
+  const [left = "", right = ""] = period.split(/\s*[—–-]\s*|\s+to\s+/i);
+  return { start: parseMonthYear(left), end: parseMonthYear(right) };
 }
 
-export function formatTenure(period: string): string {
-  const { start, end } = parsePeriod(period);
-  if (!start) return "";
-  const to = end ?? new Date();
-  // Inclusive of both endpoint months, matching how LinkedIn counts.
-  const months =
-    (to.getFullYear() - start.getFullYear()) * 12 +
-    (to.getMonth() - start.getMonth()) +
-    1;
-  const total = Math.max(1, months);
+function fromDay(day: string): YearMonth {
+  const [y, m] = day.split("-").map(Number);
+  return { y, m: m - 1 };
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export function periodState(role: RoleTiming, now: Date): RoleState {
+  const today = austinDay(now);
+  const { start, end } = parsePeriod(role.period);
+  const first = role.start ?? (start ? `${start.y}-${pad(start.m + 1)}-01` : null);
+  // Day 31 is an inclusive upper bound for any month when comparing strings.
+  const last = role.end ?? (end ? `${end.y}-${pad(end.m + 1)}-31` : null);
+  if (first && today < first) return "upcoming";
+  if (last && today > last) return "former";
+  return "current";
+}
+
+/** "1 yr 5 mos", counting both endpoint months the way LinkedIn does. Empty before the start. */
+export function formatTenure(role: RoleTiming, now: Date): string {
+  const state = periodState(role, now);
+  const parsed = parsePeriod(role.period);
+  const start = role.start ? fromDay(role.start) : parsed.start;
+  if (!start || state === "upcoming") return "";
+  const to = state === "former" && parsed.end ? parsed.end : fromDay(austinDay(now));
+  const total = Math.max(1, (to.y - start.y) * 12 + (to.m - start.m) + 1);
   const yrs = Math.floor(total / 12);
   const mos = total % 12;
   const parts: string[] = [];
   if (yrs) parts.push(`${yrs} yr${yrs > 1 ? "s" : ""}`);
   if (mos) parts.push(`${mos} mo${mos > 1 ? "s" : ""}`);
   return parts.join(" ");
+}
+
+/** "Jan 2027", for "starts Jan 2027". */
+export function formatStart(role: RoleTiming): string {
+  const start = role.start ? fromDay(role.start) : parsePeriod(role.period).start;
+  return start ? `${MONTHS[start.m]} ${start.y}` : "";
 }

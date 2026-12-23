@@ -15,7 +15,8 @@ import {
 } from "recharts";
 import { PORTFOLIO, type FeaturedProject, type Note } from "@/data/portfolio";
 import { useGithubActivity } from "@/lib/github";
-import { formatTenure } from "@/lib/tenure";
+import { getProfile } from "@/data/profile";
+import { formatTenure, periodState } from "@/lib/tenure";
 import { useModeTheme } from "../ModeThemeProvider";
 import { EditorialFooter } from "./EditorialFooter";
 import { EditorialHeader, NAV_ITEMS, type NavId } from "./EditorialHeader";
@@ -25,10 +26,11 @@ import { paletteFor, paletteToVars, type Palette } from "./palette";
 const WRAP = "mx-auto w-full max-w-[1440px]";
 const PAD = "px-5 sm:px-8 md:px-10 lg:px-12";
 
-export function EditorialSite() {
+export function EditorialSite({ nowIso }: { nowIso: string }) {
   const { theme } = useModeTheme();
   const c = paletteFor(theme);
-  const P = PORTFOLIO;
+  const now = new Date(nowIso);
+  const P = { ...PORTFOLIO, ...getProfile(now) };
   const [active, setActive] = useState<NavId>(NAV_ITEMS[0].id);
   const [today, setToday] = useState<Date | null>(null);
 
@@ -448,7 +450,7 @@ export function EditorialSite() {
             roman="IV."
             kicker="Engagements"
             title="Where I spend my weeks"
-            sub={`${P.experience.length} roles, ${P.experience.filter((e) => e.period.includes("Present")).length} active.`}
+            sub={`${P.experience.length} roles, ${P.experience.filter((e) => periodState(e, now) === "current").length} active.`}
           />
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {P.experience.map((e, i) => (
@@ -473,11 +475,11 @@ export function EditorialSite() {
                   <div className="flex-1 min-w-0">
                     <div
                       className="o3-kicker mb-1.5"
-                      style={{ color: e.period.includes("Present") ? c.accent : c.sub }}
+                      style={{ color: periodState(e, now) === "current" ? c.accent : c.sub }}
                     >
-                      {e.period.includes("Present") ? "●" : "○"}{" "}
-                      {e.period.includes("Present") ? "Currently" : "Former"} ·{" "}
-                      <span suppressHydrationWarning>{formatTenure(e.period)}</span>
+                      {periodState(e, now) === "current" ? "●" : "○"}{" "}
+                      {periodState(e, now) === "current" ? "Currently" : "Former"} ·{" "}
+                      <span suppressHydrationWarning>{formatTenure(e, now)}</span>
                     </div>
                     <div
                       className="font-serif font-normal text-[22px] md:text-[24px] lg:text-[26px] leading-[1.15]"

@@ -15,6 +15,7 @@ import { PORTFOLIO } from "@/data/portfolio";
 import { ModeControls } from "../ModeControls";
 import { useModeTheme } from "../ModeThemeProvider";
 import { useAustinTemp } from "@/lib/weather";
+import { getProfile } from "@/data/profile";
 import { formatTenure } from "@/lib/tenure";
 
 type Palette = {
@@ -120,10 +121,11 @@ const SLASH_NAV: Array<{ label: string; cmd: string }> = [
   { label: "contact", cmd: "contact" },
 ];
 
-export function TerminalSite() {
+export function TerminalSite({ nowIso }: { nowIso: string }) {
   const { theme, toggleTheme } = useModeTheme();
   const c = theme === "dark" ? o2Styles.dark : o2Styles.light;
-  const P = PORTFOLIO;
+  const now = useMemo(() => new Date(nowIso), [nowIso]);
+  const P = useMemo(() => ({ ...PORTFOLIO, ...getProfile(now) }), [now]);
   const temp = useAustinTemp();
   const router = useRouter();
 
@@ -265,7 +267,7 @@ export function TerminalSite() {
       ],
       "experience.md": P.experience.flatMap((e) => [
         `${e.title} — ${e.org}`,
-        `  ${e.period} · ${e.location} · ${formatTenure(e.period)}`,
+        `  ${e.period} · ${e.location} · ${formatTenure(e, now)}`,
         ...e.bullets.map((b) => `  - ${b}`),
         "",
       ]),
@@ -489,7 +491,7 @@ export function TerminalSite() {
         ...printRule("experience"),
         ...P.experience.flatMap((e) => [
           { t: "out" as const, content: `▸ ${e.title} — ${e.org}`, color: "accent" as const },
-          { t: "out" as const, content: `  ${e.period} · ${e.location} · ${formatTenure(e.period)}`, muted: true },
+          { t: "out" as const, content: `  ${e.period} · ${e.location} · ${formatTenure(e, now)}`, muted: true },
           ...e.bullets.map((b) => ({ t: "out" as const, content: `  · ${b}` })),
           { t: "out" as const, content: `  [${e.skills.join(" · ")}]`, muted: true },
           { t: "out" as const, content: "" },

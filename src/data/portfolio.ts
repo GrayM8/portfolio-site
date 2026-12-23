@@ -1,41 +1,56 @@
+import type { RoleTiming } from "@/lib/tenure";
+
 export type Metric = { k: string; v: string };
 
 export type RepoRef = { label: string; url: string };
 
-export type FeaturedProject = {
+export type ProjectStatus =
+  | "Live"
+  | "In Service"
+  | "In Development"
+  | "Closed Beta"
+  | "Paused"
+  | "Archived";
+
+/** A figure shown in the body of a project page. */
+export type Figure = {
+  src: string;
+  /** Poster frame; set it only when `src` is a video. */
+  poster?: string;
+  alt: string;
+  caption?: string;
+};
+
+export type IndexProject = {
   title: string;
-  slug: string;
+  slug?: string;
   tagline: string;
   year: string;
-  status: "Live" | "In Development" | "Archived" | string;
+  status: ProjectStatus;
   tech: string[];
-  bullets: string[];
+  /** Three short points; required to be featured on the home page. */
+  bullets?: string[];
   image?: string;
+  /** What the image shows, for screen readers. */
+  imageAlt?: string;
+  imageCredit?: string;
   video?: string;
+  poster?: string;
+  figures?: Figure[];
   link?: string;
+  /** Button text for `link`; defaults to "Visit live". */
+  linkLabel?: string;
   linkNote?: string;
   repo?: string;
   repos?: RepoRef[];
   metrics?: Metric[];
   overview?: string;
   detailBullets?: string[];
+  /** Meta description, at most 160 characters. Falls back to the tagline. */
+  seoDescription?: string;
 };
 
-export type IndexProject = {
-  title: string;
-  tagline: string;
-  tech: string[];
-  status: "Live" | "In Development" | "Archived" | string;
-  year: string;
-  image?: string;
-  slug?: string;
-  link?: string;
-  linkNote?: string;
-  repo?: string;
-  repos?: RepoRef[];
-  overview?: string;
-  detailBullets?: string[];
-};
+export type FeaturedProject = IndexProject & { slug: string; bullets: string[] };
 
 export type AnyProject = FeaturedProject | (IndexProject & { slug: string });
 
@@ -57,11 +72,13 @@ export function getAllProjectSlugs(): string[] {
   ];
 }
 
-export type Experience = {
+export type Experience = RoleTiming & {
   title: string;
   org: string;
-  period: string;
+  /** Organization site, used by structured data. */
+  url?: string;
   location: string;
+  /** Omit for a typographic monogram. */
   logo?: string;
   bullets: string[];
   skills: string[];
@@ -85,6 +102,8 @@ export type Note = {
   read: string;
   url?: string;
   description?: string;
+  /** The one note shown large; the rest are listed. */
+  lead?: boolean;
 };
 
 export type Portfolio = {
@@ -92,12 +111,13 @@ export type Portfolio = {
   role: string;
   tagline: string;
   location: string;
-  status: string;
+  /** Month the content was last reviewed, e.g. "December 2026". */
+  updated: string;
   email: string;
   github: string;
   linkedin: string;
+  /** Paragraphs after the date-aware first one, which `getProfile` supplies. */
   about: string[];
-  now: NowItem[];
   featured: FeaturedProject[];
   projects: IndexProject[];
   experience: Experience[];
@@ -111,30 +131,15 @@ export const PORTFOLIO: Portfolio = {
   role: "Software Engineer",
   tagline: "Real-time & autonomous systems. Race-car telemetry. Production web platforms.",
   location: "Austin, TX",
-  status: "Software Engineer Intern at Neuralink, starting January 2027",
+  updated: "December 2026",
   email: "matthew.gray.marshall@gmail.com",
   github: "github.com/GrayM8",
   linkedin: "linkedin.com/in/graymarshall",
   about: [
-    "I'm a third-year CS major at UT Austin and a Software Engineer Intern on the Implant team at Neuralink, starting January 2027.",
     "At Longhorn Racing, I founded and lead the first autonomous driving program for UT Austin's Formula SAE EV team. I recruited a team of five and architected its ROS 2 driverless stack, spanning LiDAR cone detection, state estimation, path planning, and pure-pursuit control, along with a simulation-first pipeline for validating the software before it reaches hardware. Before that, I spent two years as a telemetry software engineer on the same team, co-building its telemetry system and owning the web tool and the in-car driver dashboard.",
     "I also co-founded Longhorn Sim Racing, where as CTO I built the web platform (Next.js, React, TypeScript) that handles member accounts, event registration, payments, and league standings for 170+ members.",
     "In 2026, I founded PitLane Systems to build broadcast software for sim racing leagues. Its first product, PitLane Director AC, lets a single operator run an entire race broadcast, and I was selected as a 2026 McCombs Entrepreneur Summer Fellow at UT Austin.",
     "Across all of it, I lead from the front — setting technical direction, building the teams and systems to deliver it, and shipping software that performs under pressure. Build • Lead • Ship.",
-  ],
-  now: [
-    {
-      what: "Leading the autonomous program as the driverless stack moves from simulation onto Orion.",
-      where: "Longhorn Racing",
-    },
-    {
-      what: "Developing PitLane Director AC through closed beta.",
-      where: "PitLane Systems",
-    },
-    {
-      what: "Joining the Implant team as a Software Engineer Intern in January 2027.",
-      where: "Neuralink",
-    },
   ],
   featured: [
     {
@@ -479,6 +484,17 @@ export const PORTFOLIO: Portfolio = {
     { title: "Command Interpreter", tagline: "Parser + execution control", tech: ["C", "Systems"], status: "Archived", year: "2024" },
   ],
   experience: [
+    {
+      title: "Software Engineer Intern",
+      org: "Neuralink",
+      period: "Jan 2027 – Apr 2027",
+      start: "2027-01-04",
+      end: "2027-04-30",
+      url: "https://neuralink.com",
+      location: "Austin, TX",
+      bullets: ["Software Engineer Intern on the Implant team."],
+      skills: [],
+    },
     {
       title: "Autonomous Systems Lead",
       org: "Longhorn Racing (FSAE EV)",
