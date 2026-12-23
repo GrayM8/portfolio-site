@@ -179,6 +179,13 @@ export const PORTFOLIO: Portfolio = {
         "Orion, Longhorn Racing Electric's number 97 Formula SAE car, seen side-on with a helmeted driver at the wheel, with orange cones and a grandstand behind it",
       figures: [
         {
+          src: "/assets/proj-autonomy-sim.mp4",
+          poster: "/assets/proj-autonomy-sim-poster.webp",
+          alt: "Foxglove during a simulated lap: the car follows a green planned path between detected blue and yellow cones, with LiDAR points around it and panels for mission state, safety, camera, speed, and steering.",
+          caption:
+            "A simulated lap in Foxglove: LiDAR points, detected cones, and the path the car is following.",
+        },
+        {
           src: "/assets/proj-autonomy-pipeline.svg",
           alt: "Diagram: one driverless stack of perception, estimation, planning, and control, with a mission manager and a safety supervisor, on one ROS 2 topic surface. Under it, kinematic, Gazebo, and Modelica simulators are marked as working, and Orion, the car, as in bring-up.",
           caption:
@@ -564,7 +571,7 @@ export const PORTFOLIO: Portfolio = {
         "Founded and lead Longhorn Racing Electric's first autonomous driving program. Recruited, interviewed, and onboarded five engineers across perception, state estimation, planning and control, simulation, and safety, and wrote the approved roadmap to retrofit Orion, the team's electric FSAE car, to drive itself.",
         "Architected a 22-package ROS 2 Jazzy driverless stack (32K lines of Python and C++, 38K lines of tests) and authored 82 of its 119 merged PRs: Euclidean-clustering LiDAR cone detection with camera color classification, EKF state estimation, Delaunay track building, 20 Hz adaptive-lookahead pure pursuit, a five-state FSAE mission state machine, and a safety supervisor.",
         "Lead the Python-to-C++ port: 7 core nodes now run on C++ cores bound through pybind11, checked against the Python originals by recorded-bag parity tests under ASan and TSan in CI.",
-        "Engineered a simulation-first pipeline with Catmull-Rom procedural tracks, FOV-limited sensor simulation, and three swappable physics backends (kinematic, Gazebo Harmonic, and a Modelica vehicle-dynamics FMU) behind one ROS 2 topic surface. In simulation, the stack completes 18 of 18 laps in automated acceptance testing, backed by a 77-run fault-injection matrix.",
+        "Engineered a simulation-first pipeline with Catmull-Rom procedural tracks, FOV-limited sensor simulation, and three swappable physics backends (kinematic, Gazebo Harmonic, and a Modelica vehicle-dynamics FMU) behind one ROS 2 topic surface. In simulation, the stack passed 35 of 35 runs in automated acceptance testing, backed by a 77-run fault-injection matrix.",
         "Began hardware bring-up with Livox Mid-360 LiDAR acceptance tests and a Jetson AGX Orin running the full stack at about 11 W, supported by colcon CI on GitHub Actions, a Docker dev container, a test-gated merge queue, and the docs.lhre.org onboarding site.",
       ],
       skills: [
