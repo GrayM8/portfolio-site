@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -7,109 +9,81 @@ export const OG_CONTENT_TYPE = "image/png" as const;
 const BG = "#0b0a07";
 const COVER = "#18160f";
 const INK = "#f4ecd6";
-const SUB = "#948b78";
-const RULE = "#2b2820";
+/* Lighter than the site's `sub`: feeds show a card at about a third of its size. */
+const TEXT = "#cdc3ac";
+const SUB = "#a59b86";
+const RULE = "#3a362b";
 const ACCENT = "#ff7a1a";
 
-/*
- * Loads a Google font subset that Satori can parse. Sending NO User-Agent
- * header makes Google return a TTF; a modern UA returns WOFF2 which Satori
- * can't read. The `text=` param only includes glyphs we actually need.
- */
-async function loadGoogleFont(
-  family: string,
-  weight: number,
-  text: string,
-  italic = false,
-): Promise<ArrayBuffer | null> {
-  try {
-    const wghtPart = italic ? `ital,wght@1,${weight}` : `wght@${weight}`;
-    const url = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(
-      family,
-    )}:${wghtPart}&text=${encodeURIComponent(text)}`;
-    const cssRes = await fetch(url);
-    const css = await cssRes.text();
-    const match = css.match(
-      /src:\s*url\(([^)]+)\)\s*format\(['"](?:opentype|truetype)['"]\)/,
-    );
-    if (!match) return null;
-    const fontRes = await fetch(match[1]);
-    return await fontRes.arrayBuffer();
-  } catch {
-    return null;
-  }
-}
+const PADDING = 56;
 
 type FontEntry = {
   name: string;
-  data: ArrayBuffer;
-  weight: 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
+  data: Buffer;
+  weight: 300 | 400 | 600;
   style: "normal" | "italic";
 };
 
+const FONT_FILES = {
+  regular: "Fraunces-Regular.ttf",
+  lightItalic: "Fraunces-LightItalic.ttf",
+  semiBold: "Fraunces-SemiBold.ttf",
+};
+
+/**
+ * Reads a bundled font: Fraunces from Google Fonts, with rotated components such
+ * as the bar of "+" flattened, because the renderer misplaces them. Cards also regenerate at run time, where a failed
+ * download would leave a card in the wrong typeface until the next day.
+ */
+export function readFont(face: keyof typeof FONT_FILES): Promise<Buffer> {
+  return readFile(path.join(process.cwd(), "src", "lib", "fonts", FONT_FILES[face]));
+}
+
+export type OgMedia = {
+  /**
+   * `portrait`: framed photo on the right.
+   * `screenshot`: enlarged and running off the right edge.
+   * `backdrop`: a 1200x630 photo behind the text.
+   */
+  kind: "portrait" | "screenshot" | "backdrop";
+  /** PNG or JPEG data URL. The renderer draws nothing at all for WebP. */
+  src: string;
+};
+
 export type OgTemplateOptions = {
-  /** Small uppercase kicker, e.g. "FEATURE · 01" or "CASE · lsr" */
+  /** Small uppercase line above the headline. */
   kicker: string;
-  /** Main serif headline, up to 3 lines. Each array entry renders as its own line. */
+  /** Headline, one entry per line. */
   title: string[];
-  /** Whether the 2nd line of the title should be italic (like the hero). */
+  /** Sets the second line in light italic, like the hero. */
   italicSecondLine?: boolean;
-  /** Optional serif lede under the title. */
   description?: string;
-  /** Optional right-side image (data URL or absolute URL). Scales the title down. */
-  image?: string;
-  /** Optional overlay caption shown under the image, e.g. "TOKYO · 2023". */
-  imageCaption?: string;
-  /** Bottom-left label, e.g. "graymarshall.dev/projects/lsr". */
-  footerLeft: string;
-  /** Bottom-right label, e.g. "2026 · AUSTIN". */
+  media?: OgMedia;
+  footerLeft?: string;
   footerRight?: string;
 };
 
-export async function renderOgImage(
-  opts: OgTemplateOptions,
-): Promise<ImageResponse> {
-  const allText = [
-    ...opts.title,
-    opts.kicker,
-    opts.description ?? "",
-    opts.footerLeft,
-    opts.footerRight ?? "",
-    "graymarshall.dev",
-    "portfolio",
-    "—",
-    "·",
-  ].join(" ");
+const TEXT_WIDTH = { none: 1088, portrait: 700, screenshot: 548, backdrop: 600 };
+const TITLE_MAX = { none: 120, portrait: 84, screenshot: 76, backdrop: 80 };
 
-  const [frauncesRegular, frauncesItalicLight] = await Promise.all([
-    loadGoogleFont("Fraunces", 400, allText),
-    loadGoogleFont("Fraunces", 300, allText, true),
-  ]);
+/** Largest headline size at which the longest line still fits its column. */
+function titleSize(lines: string[], width: number, max: number): number {
+  const longest = Math.max(...lines.map((l) => l.length));
+  // A wide word such as "AgentWorkspaces" averages 0.54 em per character at this tracking.
+  return Math.floor(Math.min(max, width / (longest * 0.55)));
+}
 
-  const fonts: FontEntry[] = [];
-  if (frauncesRegular) {
-    fonts.push({
-      name: "Fraunces",
-      data: frauncesRegular,
-      weight: 400,
-      style: "normal",
-    });
-  }
-  if (frauncesItalicLight) {
-    fonts.push({
-      name: "Fraunces",
-      data: frauncesItalicLight,
-      weight: 300,
-      style: "italic",
-    });
-  }
+export async function renderOgImage(opts: OgTemplateOptions): Promise<ImageResponse> {
+  const [regular, lightItalic] = await Promise.all([readFont("regular"), readFont("lightItalic")]);
+  const fonts: FontEntry[] = [
+    { name: "Fraunces", data: regular, weight: 400, style: "normal" },
+    { name: "Fraunces", data: lightItalic, weight: 300, style: "italic" },
+  ];
 
-  // Scale title with length so long project names stay on the card.
-  const longestLine = Math.max(...opts.title.map((l) => l.length));
-  const hasImage = Boolean(opts.image);
-  const titleSize = hasImage
-    ? longestLine > 18 ? 64 : longestLine > 12 ? 78 : 96
-    : longestLine > 24 ? 82 : longestLine > 16 ? 108 : 132;
+  const layout = opts.media?.kind ?? "none";
+  const width = TEXT_WIDTH[layout];
+  const size = titleSize(opts.title, width, TITLE_MAX[layout]);
+  const hasFooter = Boolean(opts.footerLeft || opts.footerRight);
 
   return new ImageResponse(
     (
@@ -117,133 +91,94 @@ export async function renderOgImage(
         style={{
           width: "100%",
           height: "100%",
-          background: `linear-gradient(to bottom, ${COVER}, ${BG})`,
-          color: INK,
-          fontFamily: "Fraunces, serif",
+          position: "relative",
           display: "flex",
           flexDirection: "column",
-          padding: "42px 56px 36px",
+          padding: `40px ${PADDING}px ${hasFooter ? 34 : 48}px`,
+          background: `linear-gradient(to bottom, ${COVER}, ${BG})`,
+          color: INK,
+          fontFamily: "Fraunces",
         }}
       >
-        {/* masthead strip */}
+        {opts.media?.kind === "backdrop" && <Backdrop src={opts.media.src} />}
+        {opts.media?.kind === "screenshot" && <Screenshot src={opts.media.src} />}
+
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
-            alignItems: "center",
+            alignItems: "baseline",
             paddingBottom: 14,
             borderBottom: `1px solid ${INK}`,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "baseline",
-              fontSize: 26,
-              fontWeight: 400,
-              letterSpacing: -0.5,
-              color: INK,
-            }}
-          >
+          <div style={{ display: "flex", fontSize: 32, letterSpacing: -0.5 }}>
             graymarshall<span style={{ color: ACCENT }}>.dev</span>
-            <span style={{ color: SUB, marginLeft: 10, marginRight: 10 }}>—</span>
-            <span
-              style={{ fontStyle: "italic", fontWeight: 300, color: INK }}
-            >
-              portfolio
-            </span>
           </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 13,
-              color: SUB,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-            }}
-          >
-            Vol. 03 · Austin, TX
+          <div style={{ display: "flex", fontSize: 24, color: layout === "none" ? SUB : TEXT }}>
+            Austin, TX
           </div>
         </div>
 
-        {/* body row: text column + optional image column */}
-        <div
-          style={{
-            display: "flex",
-            flex: 1,
-            flexDirection: "row",
-            marginTop: 40,
-            gap: 48,
-          }}
-        >
+        <div style={{ display: "flex", flex: 1, justifyContent: "space-between" }}>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              flex: 1,
-              minWidth: 0,
+              justifyContent: "center",
+              width,
             }}
           >
-            {/* kicker */}
             <div
               style={{
                 display: "flex",
-                fontSize: 14,
-                color: SUB,
-                letterSpacing: 3,
+                fontSize: 23,
+                color: ACCENT,
+                letterSpacing: 2.5,
                 textTransform: "uppercase",
               }}
             >
               {opts.kicker}
             </div>
 
-            {/* headline */}
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                marginTop: 18,
-                color: INK,
-                fontSize: titleSize,
-                lineHeight: 0.94,
-                letterSpacing: -4,
+                marginTop: 14,
+                fontSize: size,
+                lineHeight: 1,
+                letterSpacing: size * -0.03,
               }}
             >
-              {opts.title.map((line, i) => (
-                <div
-                  key={i}
-                  style={{
-                    display: "flex",
-                    fontStyle:
-                      opts.italicSecondLine && i === 1 ? "italic" : "normal",
-                    fontWeight:
-                      opts.italicSecondLine && i === 1 ? 300 : 400,
-                  }}
-                >
-                  {i === opts.title.length - 1 ? (
-                    <>
-                      {line}
-                      <span style={{ color: ACCENT }}>.</span>
-                    </>
-                  ) : (
-                    line
-                  )}
-                </div>
-              ))}
+              {opts.title.map((line, i) => {
+                const italic = opts.italicSecondLine && i === 1;
+                return (
+                  <div
+                    key={line}
+                    style={{
+                      display: "flex",
+                      whiteSpace: "nowrap",
+                      fontStyle: italic ? "italic" : "normal",
+                      fontWeight: italic ? 300 : 400,
+                    }}
+                  >
+                    {line}
+                    {i === opts.title.length - 1 && <span style={{ color: ACCENT }}>.</span>}
+                  </div>
+                );
+              })}
             </div>
 
-            {/* description */}
             {opts.description && (
               <div
                 style={{
                   display: "flex",
-                  marginTop: 22,
-                  maxWidth: hasImage ? 640 : 900,
-                  fontSize: hasImage ? 19 : 22,
-                  lineHeight: 1.4,
-                  color: SUB,
-                  fontStyle: "italic",
-                  fontWeight: 300,
+                  marginTop: 24,
+                  maxWidth: layout === "backdrop" ? 530 : 940,
+                  fontSize: 29,
+                  lineHeight: 1.32,
+                  color: TEXT,
                 }}
               >
                 {opts.description}
@@ -251,82 +186,80 @@ export async function renderOgImage(
             )}
           </div>
 
-          {opts.image && (
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-end",
-                flexShrink: 0,
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  position: "relative",
-                  width: 300,
-                  height: 360,
-                  border: `1px solid ${INK}`,
-                  overflow: "hidden",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={opts.image}
-                  alt=""
-                  width={300}
-                  height={360}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    filter: "grayscale(0.15) contrast(1.02)",
-                  }}
-                />
-                {opts.imageCaption && (
-                  <div
-                    style={{
-                      display: "flex",
-                      position: "absolute",
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      padding: "8px 12px",
-                      background: "rgba(11,10,7,0.78)",
-                      color: INK,
-                      fontSize: 11,
-                      letterSpacing: 3,
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {opts.imageCaption}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+          {opts.media?.kind === "portrait" && <Portrait src={opts.media.src} />}
         </div>
 
-        {/* footer */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            paddingTop: 16,
-            borderTop: `1px solid ${RULE}`,
-            fontSize: 14,
-            letterSpacing: 3,
-            textTransform: "uppercase",
-          }}
-        >
-          <div style={{ display: "flex", color: INK }}>{opts.footerLeft}</div>
-          <div style={{ display: "flex", color: SUB }}>
-            {opts.footerRight ?? "by Gray Marshall"}
+        {hasFooter && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "baseline",
+              paddingTop: 16,
+              borderTop: `1px solid ${RULE}`,
+              fontSize: 24,
+            }}
+          >
+            <div style={{ display: "flex", color: INK }}>{opts.footerLeft}</div>
+            <div style={{ display: "flex", color: SUB }}>{opts.footerRight}</div>
           </div>
-        </div>
+        )}
       </div>
     ),
-    { ...OG_SIZE, fonts: fonts.length > 0 ? fonts : undefined },
+    { ...OG_SIZE, fonts },
+  );
+}
+
+function Portrait({ src }: { src: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt=""
+        width={336}
+        height={430}
+        style={{ objectFit: "cover", border: `1px solid ${INK}` }}
+      />
+    </div>
+  );
+}
+
+function Screenshot({ src }: { src: string }) {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 646,
+        top: 137,
+        width: 554,
+        height: 442,
+        display: "flex",
+        border: `1px solid ${SUB}`,
+        borderRightWidth: 0,
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" width={553} height={440} />
+    </div>
+  );
+}
+
+function Backdrop({ src }: { src: string }) {
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, display: "flex" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" width={1200} height={630} />
+      {/* The photo comes out of the dark to the right of the text, under a shaded masthead. */}
+      {[
+        "linear-gradient(to right, rgba(11,10,7,0.98) 0%, rgba(11,10,7,0.95) 42%, rgba(11,10,7,0.4) 66%, rgba(11,10,7,0.05) 100%)",
+        "linear-gradient(to bottom, rgba(11,10,7,0.75) 0%, rgba(11,10,7,0) 28%)",
+      ].map((background) => (
+        <div
+          key={background}
+          style={{ position: "absolute", left: 0, top: 0, width: 1200, height: 630, background }}
+        />
+      ))}
+    </div>
   );
 }

@@ -1,33 +1,35 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og";
+import { getProfile } from "@/data/profile";
+import { PORTFOLIO } from "@/data/portfolio";
+import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage, type OgMedia } from "@/lib/og";
 
-export const runtime = "nodejs";
-export const alt = "graymarshall.dev — portfolio";
+// The text follows the date, like the page it stands for.
+export const revalidate = 86400;
+
+export const alt = "Gray Marshall: Building things that don't break.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-async function loadHeadshotDataUrl(): Promise<string | undefined> {
+async function loadPortrait(): Promise<OgMedia | undefined> {
   try {
-    const buf = await readFile(
-      path.join(process.cwd(), "public", "assets", "headshot.png"),
+    const file = await readFile(
+      path.join(process.cwd(), "public", "assets", "headshot-og.jpg"),
+      "base64",
     );
-    return `data:image/png;base64,${buf.toString("base64")}`;
+    return { kind: "portrait", src: `data:image/jpeg;base64,${file}` };
   } catch {
+    console.warn("home social card: public/assets/headshot-og.jpg is missing, rendering without it");
     return undefined;
   }
 }
 
 export default async function Image() {
-  const headshot = await loadHeadshotDataUrl();
   return renderOgImage({
-    kicker: "Feature · 01",
+    kicker: PORTFOLIO.name,
     title: ["Building", "things that", "don't break"],
     italicSecondLine: true,
-    description:
-      "Third-year CS at UT Austin. Software Engineer Intern at Neuralink, starting January 2027. Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems.",
-    image: headshot,
-    imageCaption: "Austin, TX",
-    footerLeft: "graymarshall.dev",
+    description: getProfile(new Date()).ogDescription,
+    media: await loadPortrait(),
   });
 }
