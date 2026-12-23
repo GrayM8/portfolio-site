@@ -25,7 +25,10 @@ export function SelectedWork({ projects }: { projects: FeaturedProject[] }) {
 function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
   const flip = idx % 2 === 1;
   const href = `/projects/${p.slug}`;
-  const note = [p.imageCaption, p.imageCredit].filter(Boolean).join(" ");
+  // `imageCaption` is written for `image`; a cover is a different picture with its own caption.
+  const note = p.cover
+    ? p.cover.caption
+    : [p.imageCaption, p.imageCredit].filter(Boolean).join(" ");
   const track = {
     event: "project_card_clicked",
     data: {
@@ -74,8 +77,7 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
           <span className="shrink-0 font-mono text-[11px] leading-[20px] uppercase tracking-[0.1em]">
             Fig. {idx + 1}
           </span>
-          {/* The caption is written for `image`; a cover is a different picture. */}
-          {!p.cover && note && (
+          {note && (
             <span className="font-serif italic text-[14px] leading-[20px] text-pretty">{note}</span>
           )}
         </figcaption>
