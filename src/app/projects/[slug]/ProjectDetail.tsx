@@ -44,31 +44,28 @@ function titleSize(title: string): string {
   return `min(clamp(40px, 7vw, 84px), max(24px, ${(100 / (longest * 0.56)).toFixed(2)}cqi))`;
 }
 
+/** Longest opening phrase set as a heading; past this it is a sentence, not a label. */
+const MAX_LEAD = 64;
+
 /**
- * Splits a long point into its claim and the evidence after it, at the first
- * colon or dash outside brackets and code, or else after a short first
- * sentence. A short point is all claim; a long one with no such break is all
- * evidence.
+ * Splits a note into a short opening phrase and the text after it, at the first
+ * colon, dash or full stop outside brackets and code. Notes that open with a
+ * long sentence have no lead, even if a colon comes later.
  */
-function splitPoint(text: string): { claim?: string; rest?: string } {
+function splitLead(note: string): { lead?: string; rest?: string } {
+  if (note.length <= MAX_LEAD) return { lead: note };
   let depth = 0;
   let inCode = false;
-  for (let i = 0; i < Math.min(text.length, 150); i++) {
-    const ch = text[i];
+  for (let i = 0; i <= MAX_LEAD; i++) {
+    const ch = note[i];
     if (ch === "`") inCode = !inCode;
-    if (inCode) continue;
     if (ch === "(") depth++;
     if (ch === ")") depth--;
-    if (depth > 0) continue;
-    const mark = text.slice(i).match(/^(: | — |\. (?=[A-Z`]))/)?.[0];
-    if (mark) {
-      return {
-        claim: text.slice(0, i) + (mark === ". " ? "." : ""),
-        rest: text.slice(i + mark.length),
-      };
-    }
+    if (inCode || depth > 0) continue;
+    const mark = note.slice(i, i + 3).match(/^(: | — |\. )/)?.[0];
+    if (mark) return { lead: note.slice(0, mark === ". " ? i + 1 : i), rest: note.slice(i + mark.length) };
   }
-  return text.length <= 200 ? { claim: text } : { rest: text };
+  return { rest: note };
 }
 
 const lineup: AnyProject[] = [
@@ -160,7 +157,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
           .pd-crumb:hover { color: var(--accent); }
           .pd-crumb:hover svg { transform: translateX(-2px); }
           .pd-crumb svg { transition: transform .2s ease; }
-          .pd-page main a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+          .pd-dot { display: inline-block; width: 7px; height: 7px; margin-right: .8em; border: 1px solid currentColor; border-radius: 50%; vertical-align: 1px; }
           @media (prefers-reduced-motion: reduce) {
             .pd-page main a, .pd-page main a * { transition: none; transform: none !important; }
           }
@@ -181,7 +178,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
       <ProjectViewed slug={slug} title={title} status={project.status} year={project.year} />
       <EditorialHeader />
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <header className={`${WRAP} ${PAD} pt-10 pb-12 md:pt-14 md:pb-16 lg:pt-16 lg:pb-20`}>
           <Link
             href="/#index"
@@ -370,12 +367,21 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
   );
 }
 
-/** Filled and in the accent color when people can use it today; hollow and quiet otherwise. */
+const RUNNING: ProjectStatus[] = ["Live", "In Service"];
+const STOPPED: ProjectStatus[] = ["Paused", "Archived"];
+
+/** Same marks as the home page: solid when running, half when on its way, hollow and quiet when stopped. */
 function Status({ status }: { status: ProjectStatus }) {
-  const running = status === "Live" || status === "In Service";
+  const stopped = STOPPED.includes(status);
+  const fill = RUNNING.includes(status) ? "100%" : stopped ? "0%" : "50%";
   return (
-    <span className={running ? "text-[color:var(--accent)]" : undefined}>
-      <span aria-hidden>{running ? "●" : "○"}</span> {status}
+    <span className={stopped ? undefined : "text-[color:var(--accent)]"}>
+      <span
+        aria-hidden
+        className="pd-dot"
+        style={{ background: `linear-gradient(to right, currentColor ${fill}, transparent ${fill})` }}
+      />
+      {status}
     </span>
   );
 }
@@ -474,25 +480,25 @@ function Notes({ notes, first }: { notes: string[]; first: number }) {
   return (
     <ol className="list-none p-0 m-0" start={first}>
       {notes.map((note, i) => {
-        const { claim, rest } = splitPoint(note);
+        const { lead, rest } = splitLead(note);
         return (
           <li
             key={i}
-            className={`${MARGIN_GRID} items-baseline py-5 md:py-7 border-b border-[color:var(--rule)]`}
+            className={`${MARGIN_GRID} items-baseline py-5 md:py-6 border-b border-[color:var(--rule)]`}
           >
             <span aria-hidden className="font-mono text-[12px] text-[color:var(--accent)]">
               {pad(first + i)}
             </span>
             <div className="min-w-0 max-w-[70ch] text-[15px] md:text-[16px] leading-[1.65]">
-              {claim && (
-                <p className="m-0 font-serif font-medium text-[18px] md:text-[21px] leading-[1.35] text-pretty">
-                  <Rich text={claim} />
+              {lead && (
+                <p className="m-0 mb-1.5 last:mb-0 font-serif font-medium text-[18px] md:text-[20px] leading-[1.35] text-pretty">
+                  <Rich text={lead} />
                 </p>
               )}
               {rest && (
                 <p
-                  className={`pd-soft m-0 text-pretty ${
-                    claim ? `mt-2 ${rest.startsWith("`") ? "" : "first-letter:uppercase"}` : ""
+                  className={`m-0 text-pretty ${
+                    lead ? `pd-soft ${rest.startsWith("`") ? "" : "first-letter:uppercase"}` : ""
                   }`}
                 >
                   <Rich text={rest} />
