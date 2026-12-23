@@ -17,7 +17,10 @@ const OPERATORS = ["&&", "||", ">>", "|", ";", "&", ">", "<"];
 const VARIABLE = /\$(?:\{(\w+)\}|(\w+|\?))/;
 
 function expand(s: string, vars: Record<string, string>): string {
-  return s.replace(new RegExp(VARIABLE, "g"), (_, braced, name) => vars[braced ?? name] ?? "");
+  return s.replace(new RegExp(VARIABLE, "g"), (_, braced, name) => {
+    const key = braced ?? name;
+    return Object.hasOwn(vars, key) ? vars[key] : "";
+  });
 }
 
 function tokenize(input: string, vars: Record<string, string>): Token[] {

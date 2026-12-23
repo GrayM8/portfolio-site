@@ -19,7 +19,7 @@
   --color-card: var(--card);
 }
 
-/* Palette tokens, mirrored in src/components/editorial/palette.ts. The script in
+/* Palette tokens. The script in
    layout.tsx sets `data-theme` before first paint, so anything styled from these
    variables has the right colors before React hydrates.
    Light `--sub` and `--accent` hold 4.5:1 on every surface, `--soft` included. */
@@ -212,6 +212,8 @@ body {
   }
   /* The screenshot lies tilted inside its own plate and never runs under text. */
   .o3-plate {
+    /* Clicks go through to the card link stretched underneath. */
+    pointer-events: none;
     perspective: 700px;
     background: var(--soft);
   }

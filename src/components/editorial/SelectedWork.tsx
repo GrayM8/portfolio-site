@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { FeaturedProject } from "@/data/portfolio";
 import { FeatureTile } from "./FeatureTile";
 import { DotList, PAD, SpreadHead, StatusMark, WRAP } from "./shared";
@@ -50,8 +49,9 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
     >
       <figure className={`m-0 w-full min-w-0 ${flip ? "lg:order-2" : ""}`}>
         {/* For the pointer only; the title below is the link people tab to and hear. */}
-        <Link
+        <TrackedLink
           href={href}
+          {...track}
           tabIndex={-1}
           aria-hidden
           className="block"
@@ -65,7 +65,7 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
               idx === 0 ? "(min-width: 1440px) 735px, (min-width: 1024px) 52vw, 100vw" : undefined
             }
           />
-        </Link>
+        </TrackedLink>
         {p.imageCredit && (
           <figcaption className="mt-6 font-mono text-[10px] text-sub text-right">
             {p.imageCredit}

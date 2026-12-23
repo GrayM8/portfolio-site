@@ -46,9 +46,9 @@ Every environment variable is optional locally. Put them in `.env.local`:
 
 ### Dates take care of themselves
 
-A role has a `period` for display and, where the month is not precise enough, an exact `start` and `end` day. Everything else follows from the current day in Austin: which roles read as current, how long they have lasted, the summary, the page description, the structured data and the home social card.
+A role has a `period` for display and, where the month is not precise enough, an exact `start` and `end` day. Everything else follows from the current day in Austin: which roles read as current, how long they have lasted, the summary, the page description, and the structured data. The home social card is worded to stay true throughout, because link previews cache it.
 
-`/`, `/tui`, the project pages, the home card, the sitemap and the manifest are static and regenerate at most once a day, when someone visits a copy that is a day old. A role therefore turns current within about a day of starting, with no deploy. To keep it that way, never call `new Date()` while rendering a component; pass the page's `now` down.
+`/`, `/tui`, the project pages, the sitemap and the manifest are static and regenerate at most once a day, when someone visits a copy that is a day old. The first visitor after a change can still get the previous day's copy; the next one gets the new page. No deploy is needed. To keep it that way, never call `new Date()` while rendering a component; pass the page's `now` down.
 
 When you edit copy, also set `CONTENT_UPDATED` in `src/lib/site.ts` and `updated` in `portfolio.ts`. The sitemap and structured data report the first, the page shows the second.
 

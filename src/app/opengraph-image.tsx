@@ -4,9 +4,6 @@ import { getProfile } from "@/data/profile";
 import { PORTFOLIO } from "@/data/portfolio";
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage, type OgMedia } from "@/lib/og";
 
-// The text follows the date, like the page it stands for.
-export const revalidate = 86400;
-
 export const alt = "Gray Marshall: Building things that don't break.";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;

@@ -5,7 +5,7 @@
  */
 import { PORTFOLIO, type Experience, type IndexProject } from "@/data/portfolio";
 import { getProfile } from "@/data/profile";
-import { formatStart, formatTenure, periodState, type RoleState } from "@/lib/tenure";
+import { displayPeriod, formatStart, formatTenure, periodState, type RoleState } from "@/lib/tenure";
 import {
   BLANK,
   item,
@@ -248,7 +248,7 @@ export function buildSite(nowIso: string) {
   const roleTiming = (role: Experience): string =>
     periodState(role, now) === "upcoming"
       ? `incoming, starts ${formatStart(role)}`
-      : [role.period, formatTenure(role, now)].filter(Boolean).join(" · ");
+      : [displayPeriod(role, now), formatTenure(role, now)].filter(Boolean).join(" · ");
 
   const roleLines = (role: Experience, opts: { skills?: boolean } = {}): Line[] => [
     text([{ text: role.title, tone: "accent" }, `, ${role.org}`]),

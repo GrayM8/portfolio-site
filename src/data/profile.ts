@@ -25,6 +25,9 @@ export type Profile = {
   ogDescription: string;
 };
 
+/** First day the site calls him a fourth-year. */
+export const SENIOR_YEAR_START = "2027-08-01";
+
 export function neuralinkState(now: Date): RoleState {
   const role = PORTFOLIO.experience.find((e) => e.org === "Neuralink");
   return role ? periodState(role, now) : "former";
@@ -33,7 +36,7 @@ export function neuralinkState(now: Date): RoleState {
 export function getProfile(now: Date): Profile {
   const nl = neuralinkState(now);
   const day = austinDay(now);
-  const senior = day >= "2027-08-01";
+  const senior = day >= SENIOR_YEAR_START;
   const standing = senior ? "fourth-year" : "third-year";
 
   const status = {
@@ -50,7 +53,7 @@ export function getProfile(now: Date): Profile {
 
   const lead = {
     upcoming: `Gray Marshall is a ${standing} CS student at UT Austin and an incoming Software Engineer Intern at Neuralink, starting January 2027. He founded and leads the autonomous driving program at `,
-    // Past tense only: during the internship nothing here may read as side work.
+    // The first thing visitors read, so during the internship it leads with that alone.
     current: `Gray Marshall is a ${standing} CS student at UT Austin and a Software Engineer Intern at Neuralink. Before that, he founded the autonomous driving program at `,
     former: `Gray Marshall is a ${standing} CS student at UT Austin who spent spring 2027 as a Software Engineer Intern at Neuralink. He founded and leads the autonomous driving program at `,
   }[nl];
@@ -106,13 +109,8 @@ export function getProfile(now: Date): Profile {
     ],
     description:
       "Gray Marshall is a software engineer and CS student at UT Austin. Autonomous driving software, real-time systems, and production web platforms.",
-    ogDescription: {
-      upcoming:
-        "Incoming Software Engineer Intern at Neuralink. Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. CS at UT Austin.",
-      current:
-        "Software Engineer Intern at Neuralink. Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. CS at UT Austin.",
-      former:
-        "Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. Previously a Software Engineer Intern at Neuralink. CS at UT Austin.",
-    }[nl],
+    // True before, during and after the internship: link previews cache the card for months.
+    ogDescription:
+      "Software Engineer Intern at Neuralink, spring 2027. Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. CS at UT Austin.",
   };
 }

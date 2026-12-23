@@ -53,12 +53,17 @@ function contentSecurityPolicy(): string {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Cards are prerendered, but Vercel may run this route again if a cached copy is evicted.
+  outputFileTracingIncludes: {
+    "/projects/[slug]/opengraph-image": ["./public/assets/*.{webp,jpg}"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Content is at most 1440px wide, so nothing needs the default 2048 and 3840 variants.
     deviceSizes: [480, 640, 828, 1080, 1280, 1600, 1920],
     imageSizes: [32, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 86400,
+    // Vercel counts every expiry as a new transformation, so keep variants for a month.
+    minimumCacheTTL: 2678400,
     localPatterns: [{ pathname: "/assets/**", search: "" }],
   },
   async headers() {

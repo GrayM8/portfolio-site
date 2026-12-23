@@ -82,6 +82,16 @@ export function formatTenure(role: RoleTiming, now: Date): string {
   return parts.join(" ");
 }
 
+/**
+ * The dates to show. A fixed end date stays out of sight until it has passed:
+ * "Jan 2027", then "Jan 2027 – Present", then the full period.
+ */
+export function displayPeriod(role: RoleTiming, now: Date): string {
+  const state = periodState(role, now);
+  if (state === "former" || !role.end) return role.period;
+  return state === "upcoming" ? formatStart(role) : `${formatStart(role)} – Present`;
+}
+
 /** "Jan 2027", for "starts Jan 2027". */
 export function formatStart(role: RoleTiming): string {
   const start = role.start ? fromDay(role.start) : parsePeriod(role.period).start;

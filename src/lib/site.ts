@@ -1,4 +1,5 @@
 import { PORTFOLIO } from "@/data/portfolio";
+import { SENIOR_YEAR_START } from "@/data/profile";
 import { austinDay } from "@/lib/tenure";
 
 /**
@@ -35,12 +36,13 @@ function nextDay(day: string): string {
 
 /**
  * Day the home page last changed: the last edit, or the last time a dated role
- * started or ended and the page rewrote itself, whichever is later.
+ * started or ended, or he became a fourth-year, and the page rewrote itself.
  */
 export function homeUpdated(now: Date): string {
   const today = austinDay(now);
   return PORTFOLIO.experience
     .flatMap((role) => [role.start, role.end && nextDay(role.end)])
+    .concat(SENIOR_YEAR_START)
     .reduce<string>(
       (latest, day) => (day && day <= today && day > latest ? day : latest),
       CONTENT_UPDATED,

@@ -36,7 +36,7 @@ export function ExperienceList({ roles }: { roles: RoleEntry[] }) {
  * skills in the margin. A role with one line of text is as finished as one with
  * five, and any number of roles fits.
  */
-function Role({ role, state, timing }: RoleEntry) {
+function Role({ role, state, timing, period }: RoleEntry) {
   const { label, fill, className } = STATE[state];
   return (
     <article className="grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[410px_1fr_176px] gap-x-10 gap-y-5 py-8 md:py-10 last:pb-0">
@@ -59,7 +59,11 @@ function Role({ role, state, timing }: RoleEntry) {
             {role.org}
           </div>
           <div className="mt-1 font-mono text-[11px] leading-[1.6] text-sub">
-            <span className="whitespace-nowrap">{role.period}</span> ·{" "}
+            {period && (
+              <>
+                <span className="whitespace-nowrap">{period}</span> ·{" "}
+              </>
+            )}
             <span className="whitespace-nowrap">{role.location}</span>
           </div>
         </div>

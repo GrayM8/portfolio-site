@@ -17,14 +17,10 @@ export type FeatureTileProject = {
 
 type Props = {
   p: FeatureTileProject;
-  /** Index — used for FIG label when `label` not supplied */
-  idx?: number;
   /** When true, rests tilted right; otherwise tilted left. */
   isEven?: boolean;
-  /** Override for the top-left corner label. */
+  /** Label for the top-left corner. */
   label?: string;
-  /** Force aspect ratio (CSS value). Defaults to "5/3" when video, otherwise "16/10". */
-  aspect?: string;
   /** Rendered widths, for `srcset`. The default fits a half-width column from 1024px up. */
   sizes?: string;
   /** Above the fold: load at once and at high priority. */
@@ -37,10 +33,8 @@ const REST_X = -4;
 
 export function FeatureTile({
   p,
-  idx,
   isEven = true,
   label,
-  aspect,
   sizes = "(min-width: 1440px) 700px, (min-width: 1024px) 50vw, 100vw",
   eager = false,
   videoControls = false,
@@ -63,9 +57,6 @@ export function FeatureTile({
     tilt(yPct * -22, xPct * 22, 1.03);
   };
 
-  const computedAspect = aspect ?? (p.video ? "5 / 3" : "16 / 10");
-  const computedLabel =
-    label ?? (p.slug ? `FIG. 0${(idx ?? 0) + 2} · ${p.slug}` : undefined);
   const alt = p.imageAlt ?? p.title;
 
   return (
@@ -76,7 +67,7 @@ export function FeatureTile({
       className="o3-feat-frame relative overflow-hidden border border-rule bg-soft [transform:rotateX(var(--tilt-x))_rotateY(var(--tilt-y))_scale(var(--tilt-s))] motion-reduce:[transform:none] [@media(hover:none)]:[transform:none]"
       style={
         {
-          aspectRatio: computedAspect,
+          aspectRatio: p.video ? "5 / 3" : "16 / 10",
           "--tilt-x": `${REST_X}deg`,
           "--tilt-y": `${restY}deg`,
           "--tilt-s": 1,
@@ -114,9 +105,9 @@ export function FeatureTile({
           {p.title}
         </div>
       )}
-      {computedLabel && (
+      {label && (
         <div className="absolute top-3 left-3 font-mono text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border border-rule bg-paper text-ink pointer-events-none">
-          {computedLabel}
+          {label}
         </div>
       )}
     </div>

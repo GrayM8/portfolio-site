@@ -85,7 +85,8 @@ export function TerminalSite({ nowIso }: { nowIso: string }) {
           else window.open(url, "_blank", "noopener,noreferrer");
         },
         setTheme: (next) => {
-          if (next !== theme) toggleTheme();
+          // Read live: one command line can switch the theme more than once.
+          if (next !== document.documentElement.dataset.theme) toggleTheme();
         },
         browser: () => ({
           host: window.location.host,
