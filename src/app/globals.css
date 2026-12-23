@@ -188,19 +188,9 @@ body {
   .o3-title {
     transition: color 0.2s ease;
   }
-  .o3-feat:hover .o3-feat-frame {
-    border-color: var(--accent);
-  }
-  .o3-feat:has(a:hover) .o3-title,
-  .o3-tile:has(.o3-cardlink):hover .o3-title {
-    color: var(--accent);
-  }
 
   .o3-tile {
     transition: border-color 0.2s ease;
-  }
-  .o3-tile:has(.o3-cardlink):hover {
-    border-color: var(--accent);
   }
   /* A title link that covers its positioned card, so the card is one target
      with a short name. The card shows the focus ring. */
@@ -247,4 +237,14 @@ body {
   :root:not([data-theme="light"]) .gm-if-light {
     display: none;
   }
+}
+
+/* Outside the layers, so hovering wins over the color utilities these carry at rest. */
+.o3-feat:has(a:hover) .o3-feat-frame,
+.o3-tile:has(.o3-cardlink):hover {
+  border-color: var(--accent);
+}
+.o3-feat:has(a:hover) .o3-title,
+.o3-tile:has(.o3-cardlink):hover .o3-title {
+  color: var(--accent);
 }
