@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Fraunces, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ModeThemeProvider } from "@/components/ModeThemeProvider";
+import { PORTFOLIO } from "@/data/portfolio";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -32,15 +33,25 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-serif-alt",
   subsets: ["latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
+  style: ["italic"],
   display: "swap",
+  // One small label in the header uses it, so it does not compete with the page's own type.
+  preload: false,
 });
 
+// Shared by every page. Titles, descriptions, canonicals and social tags are per
+// page (`pageMetadata`), so an unknown URL never inherits the home page's canonical.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Gray Marshall | Software Engineer",
-  description:
-    "Real-time systems. Race-car telemetry. Production web platforms. Portfolio of Gray Marshall.",
+  title: PORTFOLIO.name,
+  authors: [{ name: PORTFOLIO.name, url: SITE_URL }],
+  // Stops iOS from turning numbers and places into links, which breaks hydration.
+  formatDetection: { telephone: false, address: false, email: false },
+};
+
+// The dark cover colour; dark is the default theme whatever the system prefers.
+export const viewport: Viewport = {
+  themeColor: "#18160f",
 };
 
 export default function RootLayout({
@@ -56,7 +67,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Pre-hydration theme script — runs synchronously before first paint
+        {/* Pre-hydration theme script: runs synchronously before first paint
             so pages without an EditorialSite/TerminalSite wrapper (like the
             404 page) don't flash white before React hydrates. */}
         <script

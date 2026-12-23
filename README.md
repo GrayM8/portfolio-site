@@ -1,93 +1,80 @@
 # graymarshall.dev
 
-Personal portfolio of [Gray Marshall](https://www.graymarshall.dev) — software engineer working on real-time systems, race-car telemetry, and production web platforms.
+Source of [graymarshall.dev](https://www.graymarshall.dev), the portfolio of Gray Marshall: autonomous driving software, real-time systems, and production web platforms.
 
-The site has two modes that share the same data:
+One set of content, two ways to read it:
 
-- **Editorial** (`/`) — a magazine-style layout with serif display type, engagement history, project tiles, and a live GitHub activity chart.
-- **Terminal** (`:terminal`, `/tui`) — a fully keyboard-driven TTY with `help`, `ls`, `cat`, `man`, `goto`, and friends. Same content, different render.
+- **Editorial** (`/`): a magazine layout with the work, experience and notes, and a case study per project at `/projects/<slug>`.
+- **Terminal** (`/tui`): the same content behind a prompt. Start with `help`.
 
-Toggle between them from the header; theme (light/dark) persists per mode in `localStorage` and is applied pre-hydration so there's no flash.
+The header switches between them. The theme (dark by default) is remembered and applied before first paint.
 
 ## Stack
 
-- **[Next.js 16](https://nextjs.org)** App Router (Turbopack dev) + React 19
-- **TypeScript** throughout
-- **Tailwind v4** with `@theme` tokens + CSS custom properties for per-mode palettes
-- **[Recharts](https://recharts.org)** for the activity graph
-- **Satori / `next/og`** for dynamic OG images (home, `/tui`, and every `/projects/[slug]`)
-- **Vercel Analytics + Speed Insights**
-- Deployed on **Vercel**
+- [Next.js 16](https://nextjs.org) App Router, React 19, TypeScript, Tailwind CSS 4
+- `next/og` for the social cards and icons, with Fraunces bundled in `src/lib/fonts`
+- PostHog through a same-origin proxy (`/ingest`), Vercel Analytics and Speed Insights
+- Hosted on Vercel
 
-## Getting started
+## Development
+
+Needs Node.js 20.9 or later.
 
 ```bash
 npm install
-cp .env.local.example .env.local   # if present — otherwise create manually
-npm run dev
+npm run dev      # http://localhost:3000
+npm run lint     # the build does not lint
+npm run build
+npm run start    # serves the build
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+Every environment variable is optional locally. Put them in `.env.local`:
 
-### Environment variables
-
-| Key | Required | Purpose |
+| Name | Purpose | Without it |
 | --- | --- | --- |
-| `GITHUB_TOKEN` | yes (for `/api/activity`) | Classic PAT with `read:user`. Powers the GitHub contribution graph; routes through GraphQL `contributionsCollection` so private contributions count (requires **Profile → "Include private contributions on my profile"** enabled). |
-| `NEXT_PUBLIC_SITE_URL` | no | Manual override for canonical URL. Falls back to `VERCEL_PROJECT_PRODUCTION_URL`, then `https://www.graymarshall.dev`. |
+| `GITHUB_TOKEN` | Lets `/api/activity` read contribution counts. Needs only `read:user`. | The endpoint answers 503 and the page leaves the chart out. |
+| `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` | Product analytics. Read at build time. | PostHog stays off. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL override. | Vercel's production domain, then `https://www.graymarshall.dev`. |
 
-On Vercel, set `GITHUB_TOKEN` under **Settings → Environment Variables** for Production and Preview. Without it, `/api/activity` returns `500 missing_token`.
+## Content
 
-## Project layout
+| File | Holds |
+| --- | --- |
+| `src/data/portfolio.ts` | Projects, roles, education, skills, notes: everything that does not depend on the date |
+| `src/data/profile.ts` | The headline, summary, "now" list and descriptions, worked out for a given day |
+| `src/lib/tenure.ts` | Whether a role is upcoming, current or former, and for how long |
 
-```
-src/
-├── app/
-│   ├── page.tsx                    Editorial entry
-│   ├── tui/page.tsx                Terminal entry
-│   ├── projects/[slug]/            Per-project detail pages + OG image
-│   ├── api/activity/route.ts       GitHub GraphQL activity endpoint
-│   ├── opengraph-image.tsx         Home OG (Fraunces + headshot)
-│   ├── icon.tsx / apple-icon.tsx   Generated favicons
-│   ├── manifest.ts                 PWA manifest
-│   ├── robots.ts / sitemap.ts      SEO
-│   └── not-found.tsx               Editorial-styled 404
-├── components/
-│   ├── editorial/                  Editorial header, footer, hero, tiles
-│   ├── terminal/                   TerminalSite (prompt, commands, history)
-│   ├── seo/                        Person/WebSite/ProfilePage + per-project JSON-LD
-│   └── ModeThemeProvider.tsx       Theme persistence + sync
-├── data/portfolio.ts               Single source of truth for copy, experience, projects, skills
-├── lib/
-│   ├── site.ts                     Canonical SITE_URL resolver
-│   ├── github.ts                   Activity hook + localStorage cache
-│   └── og.tsx                      Shared OG image template
-└── app/globals.css                 Palettes, tokens, `.soft-link`, pre-hydration theme CSS
-```
+### Dates take care of themselves
 
-## Content edits
+A role has a `period` for display and, where the month is not precise enough, an exact `start` and `end` day. Everything else follows from the current day in Austin: which roles read as current, how long they have lasted, the summary, the page description, the structured data and the home social card.
 
-All portfolio copy lives in a single typed module: [`src/data/portfolio.ts`](src/data/portfolio.ts). Name, tagline, role, engagements, skills, coursework, featured projects, and the project index are all there. Changes propagate to the editorial view, terminal commands, OG images, JSON-LD, and sitemap on save.
+`/`, `/tui`, the project pages, the home card, the sitemap and the manifest are static and regenerate at most once a day, when someone visits a copy that is a day old. A role therefore turns current within about a day of starting, with no deploy. To keep it that way, never call `new Date()` while rendering a component; pass the page's `now` down.
 
-## Scripts
+When you edit copy, also set `CONTENT_UPDATED` in `src/lib/site.ts` and `updated` in `portfolio.ts`. The sitemap and structured data report the first, the page shows the second.
 
-```bash
-npm run dev      # Next dev (Turbopack)
-npm run build    # Production build
-npm run start    # Serve the production build
-npm run lint     # ESLint (next/core-web-vitals config)
-```
+### Adding a project
 
-## SEO
+1. Put its image in `public/assets/` (see below).
+2. Add an entry to `projects` in `portfolio.ts`, or to `featured` with three `bullets` to show it on the home page. Give it a `slug`, a `tagline`, an `imageAlt`, and a `seoDescription` of at most 160 characters.
+3. Run `npm run build`. The page, index entry, terminal commands, sitemap entry, structured data and social card all come from that entry. The build fails if the card cannot find the image.
 
-- `sitemap.ts` emits home, `/tui`, and every featured/indexed project
-- `robots.ts` allows `/`, disallows `/api/`
-- Home ships a Person + WebSite + ProfilePage `@graph` JSON-LD
-- Every `/projects/[slug]` ships a BreadcrumbList + ItemPage, framed as an `ItemPage` *about* the external work so it doesn't conflict with `CreativeWork` schema on linked sites like pitlanesystems.com
-- Every page gets a dynamic OG image rendered at the edge via `next/og`
+If the project is a product rather than source code, name its schema.org type in `src/components/seo/ProjectJsonLd.tsx`. If you retire a slug, redirect it in `next.config.ts`.
+
+### Images and video
+
+Files live in `public/assets/`.
+
+- **Screenshots and photos:** WebP, about 1600px wide. `next/image` serves AVIF or WebP at the size each screen needs.
+- **Diagrams and logos:** SVG where possible, passed to `next/image` with `unoptimized`.
+- **Video:** short, silent H.264 MP4 with a WebP `poster`.
+- **Social cards:** drawn at build time from the project's title, tagline and image. The card renderer cannot read WebP, so project images are converted on the way in, and the two photos made for cards (`headshot-og.jpg`, `og-autonomy.jpg`) are JPEG.
+
+Names carry no hash and browsers keep them for a day, so a replaced file can take that long to reach a returning visitor.
+
+## Security headers
+
+`next.config.ts` sets a Content-Security-Policy and the usual companions on every route. The policy is enforced and allows only this origin plus `api.open-meteo.com`, which supplies the temperature in the masthead. Anything new that loads from another host has to be added there.
 
 ## License
 
-All Rights Reserved. See [LICENSE](LICENSE).
-
-Source is published for transparency and to demonstrate craft — it is **not** an open-source template. Do not reuse the design, copy, or assets without written permission. Bug reports and questions are welcome via [matthew.gray.marshall@utexas.edu](mailto:matthew.gray.marshall@utexas.edu).
+All rights reserved. See [LICENSE](LICENSE). The source is public for transparency; please do not reuse the design, copy or assets without permission.

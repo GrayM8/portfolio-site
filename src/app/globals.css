@@ -7,6 +7,47 @@
   --font-serif-alt: var(--font-serif-alt), Georgia, serif;
 }
 
+/* Palette utilities (`text-ink`, `border-rule`). `--cover` is left out because
+   `bg-cover` already means background-size; write `bg-(--cover)` instead. */
+@theme inline {
+  --color-paper: var(--bg);
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-soft: var(--soft);
+  --color-card: var(--card);
+}
+
+/* Palette tokens, mirrored in src/components/editorial/palette.ts. The script in
+   layout.tsx sets `data-theme` before first paint, so anything styled from these
+   variables has the right colors before React hydrates.
+   Light `--sub` and `--accent` hold 4.5:1 on every surface, `--soft` included. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0a07;
+  --cover: #18160f;
+  --ink: #f4ecd6;
+  --sub: #948b78;
+  --rule: #2b2820;
+  --accent: #ff7a1a;
+  --soft: #1f1c13;
+  --card: #16140d;
+  --vignette: rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5ecd8;
+  --cover: #e8dcbe;
+  --ink: #18140a;
+  --sub: #5f5743;
+  --rule: #cfc09c;
+  --accent: #a43b0a;
+  --soft: #e4d7b6;
+  --card: #fbf5e6;
+  --vignette: rgba(80, 50, 10, 0.1);
+}
+
 html,
 body {
   margin: 0;
@@ -17,52 +58,37 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Root-level palette vars. Mirrors src/components/editorial/palette.ts so
-   any route (even ones that don't mount EditorialSite/TerminalSite, like
-   the 404 page) still gets theme-correct colors without a flash. Nested
-   component wrappers can still override these for their subtree. */
-:root {
-  --bg: #0b0a07;
-  --cover: #18160f;
-  --ink: #f4ecd6;
-  --sub: #948b78;
-  --rule: #2b2820;
-  --accent: #ff7a1a;
-  --soft: #1f1c13;
-  --card: #16140d;
-}
-:root[data-theme="light"] {
-  --bg: #f5ecd8;
-  --cover: #e8dcbe;
-  --ink: #18140a;
-  --sub: #6f6650;
-  --rule: #cfc09c;
-  --accent: #b94610;
-  --soft: #ddcea8;
-  --card: #fbf5e6;
-}
-
 body {
   background: var(--bg);
   color: var(--ink);
   transition: background-color 0.5s ease, color 0.5s ease;
 }
 
-@keyframes gm-blip-kf {
-  0%,
-  100% {
-    opacity: 0.4;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
-  50% {
-    opacity: 1;
+  /* Focused only to move the reading position after the skip link. */
+  main:focus {
+    outline: none;
   }
 }
 
-.gm-blip {
-  animation: gm-blip-kf 1.8s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* Editorial animated-underline link, shared between home + detail pages.
+/* Editorial styles, shared between the home, project and 404 pages.
    Wrapped in @layer components so Tailwind utilities (e.g. inline-flex)
    can still override display, etc. */
 @layer components {
@@ -103,18 +129,122 @@ body {
     color: var(--sub);
   }
 
-  /* Soft inline link — barely visible dotted underline at rest, warms to
-     the accent hue on hover. Intended for prose links inside editorial
-     paragraphs where a full o3-link would be too loud. */
+  /* Prose link: a quiet dotted underline that warms to the accent on hover. */
   .soft-link {
     color: inherit;
-    text-decoration: underline dotted var(--rule);
-    text-underline-offset: 3px;
+    text-decoration: underline dotted var(--sub);
+    text-underline-offset: 4px;
     text-decoration-thickness: 1px;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease, text-decoration-style 0.2s ease;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
   }
   .soft-link:hover {
     color: var(--accent);
     text-decoration: underline solid var(--accent);
   }
+
+  .o3-skip {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 60;
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(-200%);
+  }
+  .o3-skip:focus {
+    transform: none;
+  }
+
+  .o3-cover {
+    background:
+      radial-gradient(ellipse at 50% 30%, transparent 55%, var(--vignette) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.6'/></svg>"),
+      linear-gradient(to bottom, var(--cover), var(--bg));
+  }
+
+  /* State dot: solid when something is running, half when it is on its way,
+     hollow when it has stopped. Color follows the surrounding text. */
+  .o3-dot {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .o3-dot[data-fill="full"] {
+    background: currentColor;
+  }
+  .o3-dot[data-fill="half"] {
+    background: linear-gradient(to right, currentColor 50%, transparent 50%);
+  }
+
+  .o3-feat-frame {
+    transition: border-color 0.25s ease;
+  }
+  .o3-title {
+    transition: color 0.2s ease;
+  }
+
+  .o3-tile {
+    transition: border-color 0.2s ease;
+  }
+  /* A title link that covers its positioned card, so the card is one target
+     with a short name. The card shows the focus ring. */
+  .o3-cardlink {
+    color: inherit;
+    text-decoration: none;
+  }
+  .o3-cardlink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .o3-cardlink:focus-visible {
+    outline: none;
+  }
+  .o3-tile:has(.o3-cardlink:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  /* The screenshot lies tilted inside its own plate and never runs under text. */
+  .o3-plate {
+    perspective: 700px;
+    background: var(--soft);
+  }
+  .o3-plate-img {
+    transform: translate(-50%, -50%) rotateX(38deg) rotateZ(14deg) scale(1);
+    transition: transform 0.6s ease;
+  }
+  .o3-tile:hover .o3-plate-img {
+    transform: translate(-50%, -50%) rotateX(38deg) rotateZ(14deg) scale(1.07);
+  }
+
+  @keyframes o3-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .o3-fade-in {
+    animation: o3-fade-in 0.6s ease both;
+  }
+
+  /* One theme icon is drawn at a time, chosen before hydration. */
+  :root[data-theme="light"] .gm-if-dark,
+  :root:not([data-theme="light"]) .gm-if-light {
+    display: none;
+  }
+}
+
+/* Outside the layers, so hovering wins over the color utilities these carry at rest. */
+.o3-feat:has(a:hover) .o3-feat-frame,
+.o3-tile:has(.o3-cardlink):hover {
+  border-color: var(--accent);
+}
+.o3-feat:has(a:hover) .o3-title,
+.o3-tile:has(.o3-cardlink):hover .o3-title {
+  color: var(--accent);
 }

@@ -1,183 +1,135 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { ModeControls } from "../ModeControls";
-import { useModeTheme } from "../ModeThemeProvider";
-import { paletteFor } from "./palette";
+import { NAV_SECTIONS } from "@/lib/sections";
+import { useActiveSection } from "@/lib/useActiveSection";
+import { useClientNow } from "@/lib/useClientNow";
 import { useAustinTemp } from "@/lib/weather";
-
-const WRAP = "mx-auto w-full max-w-[1440px]";
-const PAD = "px-5 sm:px-8 md:px-10 lg:px-12";
-
-export type NavId =
-  | "about"
-  | "work"
-  | "now"
-  | "index"
-  | "experience"
-  | "education"
-  | "systems"
-  | "notes"
-  | "contact";
-
-export const NAV_ITEMS: ReadonlyArray<{ id: NavId; label: string }> = [
-  { id: "about", label: "About" },
-  { id: "work", label: "Featured" },
-  { id: "now", label: "Now" },
-  { id: "index", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education & Systems" },
-  { id: "notes", label: "Notes" },
-  { id: "contact", label: "Contact" },
-];
+import { ModeControls } from "../ModeControls";
+import { PAD, WRAP } from "./shared";
 
 type Props = {
-  /** The currently-active section id on the home page, or null/undefined on other routes. */
-  active?: NavId | null;
-  /** When true, nav links are fragment-only (#id); otherwise they route to the home page (/#id). */
+  /** When true, nav links are fragment-only (#id) and follow the scroll; otherwise they route to the home page (/#id). */
   homeRoute?: boolean;
+  /** Render time, so the masthead date is already in the server HTML. */
+  nowIso?: string;
 };
 
-export function EditorialHeader({ active, homeRoute = false }: Props) {
-  const { theme } = useModeTheme();
-  const c = paletteFor(theme);
-  const pathname = usePathname();
-  const [today, setToday] = useState<Date | null>(null);
+function monthYear(d: Date): string {
+  return d.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "America/Chicago",
+  });
+}
+
+export function EditorialHeader({ homeRoute = false, nowIso }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const temp = useAustinTemp();
+  const clientNow = useClientNow();
+  const now = clientNow ?? (nowIso ? new Date(nowIso) : null);
+  const spied = useActiveSection();
+  const active = homeRoute ? spied : null;
 
-  useEffect(() => setToday(new Date()), []);
-
-  // Close the drawer on route change
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  // Close on ESC
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const mastheadDate = today
-    ? today.toLocaleDateString("en-US", { month: "long", year: "numeric" })
-    : null;
-
-  const hrefFor = (id: NavId) => (homeRoute ? `#${id}` : `/#${id}`);
+  const navLink = (id: string, label: string, className: string) => {
+    const props = {
+      className: `o3-link ${className}`,
+      "data-active": active === id,
+      "aria-current": active === id ? ("true" as const) : undefined,
+      onClick: () => setMenuOpen(false),
+      children: label,
+    };
+    return homeRoute ? (
+      <a key={id} href={`#${id}`} {...props} />
+    ) : (
+      <Link key={id} href={`/#${id}`} {...props} />
+    );
+  };
 
   return (
     <>
-      <header className="border-b border-[color:var(--ink)] bg-[color:var(--bg)]">
+      <a href="#main" className="o3-skip">
+        Skip to content
+      </a>
+      <header className="border-b border-ink bg-paper">
         <div
           className={`${WRAP} ${PAD} py-3 md:py-3.5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:gap-6`}
         >
-          <div className="hidden md:block col-start-1 font-mono text-[10px] tracking-widest uppercase text-[color:var(--sub)]">
-            Vol. 03 · Issue 01{mastheadDate ? ` · ${mastheadDate}` : ""}
+          <div className="hidden md:block col-start-1 font-mono text-[10px] tracking-widest uppercase whitespace-nowrap text-sub">
+            Vol. 03<span className="max-lg:hidden"> · Issue 01</span>
+            {now && ` · ${monthYear(now)}`}
           </div>
           <Link
             href="/"
-            className="col-start-2 font-serif text-[16px] sm:text-[20px] md:text-[22px] font-medium tracking-tight whitespace-nowrap text-center no-underline"
-            style={{ color: "inherit" }}
+            className="col-start-2 font-serif text-[17px] sm:text-[20px] md:text-[22px] font-medium tracking-tight whitespace-nowrap text-center no-underline text-ink"
           >
-            graymarshall
-            <span style={{ color: c.accent }}>.dev</span>{" "}
-            <span className="text-[color:var(--sub)] font-normal">—</span>{" "}
+            graymarshall<span className="text-accent">.dev</span>{" "}
+            <span className="text-sub font-normal">—</span>{" "}
             <span className="italic font-normal">portfolio</span>
           </Link>
-          <div className="col-start-3 flex items-center justify-end gap-3 font-mono text-[11px] text-[color:var(--sub)]">
-            <span className="hidden sm:inline">
+          <div className="col-start-3 flex items-center justify-end gap-3 font-mono text-[11px] text-sub">
+            <span className="hidden sm:inline whitespace-nowrap">
               Austin, TX{temp !== null ? ` · ${temp}°F` : ""}
             </span>
           </div>
         </div>
       </header>
 
-      <nav className="sticky top-0 z-40 border-b border-[color:var(--rule)] bg-[color:var(--bg)]/95 backdrop-blur supports-[backdrop-filter]:bg-[color:var(--bg)]/80">
+      <nav
+        aria-label="Main"
+        className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85"
+      >
         <div
-          className={`${WRAP} ${PAD} py-2.5 md:py-3 flex justify-between items-center gap-4 font-mono text-[11px] tracking-widest uppercase`}
+          className={`${WRAP} ${PAD} py-2.5 lg:py-3 flex justify-between items-center gap-4 font-mono text-[11px] tracking-widest uppercase text-sub`}
         >
-          {/* Desktop: inline link list */}
-          <div className="hidden md:flex gap-4 sm:gap-5 md:gap-7 text-[color:var(--sub)] overflow-x-auto scrollbar-none -mx-1 px-1">
-            {NAV_ITEMS.map((item) =>
-              homeRoute ? (
-                <a
-                  key={item.id}
-                  href={hrefFor(item.id)}
-                  data-active={active === item.id}
-                  className="o3-link shrink-0"
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <Link
-                  key={item.id}
-                  href={hrefFor(item.id)}
-                  className="o3-link shrink-0"
-                >
-                  {item.label}
-                </Link>
-              ),
-            )}
+          <div className="hidden lg:flex gap-6 xl:gap-7">
+            {NAV_SECTIONS.map((s) => navLink(s.id, s.nav, "shrink-0"))}
           </div>
 
-          {/* Mobile: hamburger */}
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            className="md:hidden inline-flex items-center gap-1.5 text-[color:var(--sub)] transition-colors hover:text-[color:var(--accent)]"
+            className="lg:hidden inline-flex items-center gap-2 -ml-2 px-2 py-1.5 uppercase tracking-widest cursor-pointer transition-colors hover:text-accent"
           >
             {menuOpen ? (
               <X size={16} strokeWidth={1.75} aria-hidden />
             ) : (
               <Menu size={16} strokeWidth={1.75} aria-hidden />
             )}
-            <span>{menuOpen ? "close" : "menu"}</span>
+            <span>{menuOpen ? "Close" : "Menu"}</span>
           </button>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <ModeControls palette="editorial" />
-          </div>
+          <ModeControls palette="editorial" />
         </div>
 
-        {/* Mobile drawer */}
-        {menuOpen && (
+        <div
+          id="mobile-nav"
+          hidden={!menuOpen}
+          className="lg:hidden absolute inset-x-0 top-full border-y border-rule bg-paper shadow-[0_24px_40px_-24px_rgba(0,0,0,0.45)]"
+        >
           <div
-            id="mobile-nav"
-            className="md:hidden border-t border-[color:var(--rule)] bg-[color:var(--bg)]"
+            className={`${WRAP} ${PAD} py-3 grid grid-cols-2 sm:grid-cols-4 gap-x-6 font-mono text-[12px] tracking-widest uppercase text-sub`}
           >
-            <div
-              className={`${WRAP} ${PAD} py-3 flex flex-col font-mono text-[12px] tracking-widest uppercase`}
-            >
-              {NAV_ITEMS.map((item) => {
-                const common = {
-                  onClick: () => setMenuOpen(false),
-                  "data-active": active === item.id,
-                  className:
-                    "o3-link py-2 text-[color:var(--sub)] w-fit",
-                } as const;
-                return homeRoute ? (
-                  <a key={item.id} href={hrefFor(item.id)} {...common}>
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link key={item.id} href={hrefFor(item.id)} {...common}>
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
+            {NAV_SECTIONS.map((s) => navLink(s.id, s.nav, "py-2.5 after:bottom-[7px] w-fit"))}
           </div>
-        )}
+        </div>
       </nav>
     </>
   );
