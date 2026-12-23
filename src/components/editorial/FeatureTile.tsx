@@ -19,14 +19,12 @@ type Props = {
   p: FeatureTileProject;
   /** When true, rests tilted right; otherwise tilted left. */
   isEven?: boolean;
-  /** Label for the top-left corner. */
+  /** Not drawn: figure labels belong under the picture. Accepted until the home page stops passing it. */
   label?: string;
   /** Rendered widths, for `srcset`. The default fits a half-width column from 1024px up. */
   sizes?: string;
   /** Above the fold: load at once and at high priority. */
   eager?: boolean;
-  /** Show the video's play/pause button. Leave off when the tile sits inside a link. */
-  videoControls?: boolean;
 };
 
 const REST_X = -4;
@@ -34,10 +32,8 @@ const REST_X = -4;
 export function FeatureTile({
   p,
   isEven = true,
-  label,
   sizes = "(min-width: 1440px) 700px, (min-width: 1024px) 50vw, 100vw",
   eager = false,
-  videoControls = false,
 }: Props) {
   const restY = isEven ? 8 : -8;
   const ref = useRef<HTMLDivElement | null>(null);
@@ -84,7 +80,6 @@ export function FeatureTile({
           alt={alt}
           sizes={sizes}
           eager={eager}
-          controls={videoControls}
         />
       ) : p.image ? (
         <AssetImage
@@ -103,11 +98,6 @@ export function FeatureTile({
           style={{ fontSize: "clamp(24px, 3.4vw, 44px)" }}
         >
           {p.title}
-        </div>
-      )}
-      {label && (
-        <div className="absolute top-3 left-3 font-mono text-[9px] uppercase tracking-[0.15em] px-2 py-0.5 border border-rule bg-paper text-ink pointer-events-none">
-          {label}
         </div>
       )}
     </div>

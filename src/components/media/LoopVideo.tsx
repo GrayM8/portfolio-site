@@ -1,8 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { Pause, Play } from "lucide-react";
 import { AssetImage } from "./AssetImage";
+import { CAPTION_BUTTON } from "./FigureCaption";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -10,6 +19,44 @@ function subscribeReducedMotion(onChange: () => void): () => void {
   const query = window.matchMedia(REDUCED_MOTION);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
+}
+
+function usePlayback() {
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
+  const [started, setStarted] = useState(false);
+  const wantsPlay = (choice ?? (reducedMotion ? "pause" : "play")) === "play";
+  return { wantsPlay, setChoice, started, setStarted };
+}
+
+const PlaybackContext = createContext<ReturnType<typeof usePlayback> | null>(null);
+
+/** Lets a `VideoToggle` in the caption control the `LoopVideo` in the same figure. */
+export function VideoPlayback({ children }: { children: ReactNode }) {
+  return <PlaybackContext value={usePlayback()}>{children}</PlaybackContext>;
+}
+
+/** Play/pause button for the caption row, so it never covers the picture. */
+export function VideoToggle() {
+  const playback = useContext(PlaybackContext);
+  if (!playback) return null;
+  const { wantsPlay, setChoice } = playback;
+  const Icon = wantsPlay ? Pause : Play;
+  return (
+    <button
+      type="button"
+      onClick={() => setChoice(wantsPlay ? "pause" : "play")}
+      className={CAPTION_BUTTON}
+    >
+      <Icon size={11} strokeWidth={2} aria-hidden />
+      {wantsPlay ? "Pause" : "Play"}
+      <span className="sr-only">&nbsp;video</span>
+    </button>
+  );
 }
 
 type Props = {
@@ -20,8 +67,6 @@ type Props = {
   alt: string;
   sizes?: string;
   fit?: "cover" | "contain";
-  /** Show a play/pause button. Leave off inside a link, where a button is not allowed. */
-  controls?: boolean;
   /** The poster is above the fold. */
   eager?: boolean;
 };
@@ -29,27 +74,15 @@ type Props = {
 /**
  * A silent looping clip that fills its positioned parent, which sets the size.
  * It downloads and plays only while on screen, and not at all for visitors who
- * prefer reduced motion unless they press play.
+ * prefer reduced motion unless they press play. On its own it has no controls,
+ * so it can sit inside a link; wrap the figure in `VideoPlayback` to add them.
  */
-export function LoopVideo({
-  src,
-  poster,
-  alt,
-  sizes,
-  fit = "cover",
-  controls = false,
-  eager = false,
-}: Props) {
+export function LoopVideo({ src, poster, alt, sizes, fit = "cover", eager = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
-    () => false,
-  );
-  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
+  const shared = useContext(PlaybackContext);
+  const own = usePlayback();
+  const { wantsPlay, setChoice, started, setStarted } = shared ?? own;
   const [onScreen, setOnScreen] = useState(false);
-  const [started, setStarted] = useState(false);
-  const wantsPlay = (choice ?? (reducedMotion ? "pause" : "play")) === "play";
 
   useEffect(() => {
     const video = ref.current;
@@ -75,7 +108,7 @@ export function LoopVideo({
       // Autoplay refused (iOS Low Power Mode, for one): offer the play button instead.
       if (error.name === "NotAllowedError") setChoice("pause");
     });
-  }, [wantsPlay, onScreen]);
+  }, [wantsPlay, onScreen, setChoice]);
 
   const fitClass = fit === "contain" ? "object-contain" : "object-cover";
 
@@ -108,20 +141,17 @@ export function LoopVideo({
           poster && !started ? "opacity-0" : "opacity-100"
         }`}
       />
-      {controls && (
+      {/* Only until the first playback. The caption button is the one for the keyboard and
+          screen readers, so this larger target for the pointer stays out of their way. */}
+      {shared && !wantsPlay && !started && (
         <button
           type="button"
-          onClick={() => setChoice(wantsPlay ? "pause" : "play")}
-          aria-label={wantsPlay ? "Pause video" : "Play video"}
-          className={`absolute z-10 grid place-items-center cursor-pointer border border-rule bg-paper text-ink hover:text-accent hover:border-accent ${
-            wantsPlay ? "right-3 bottom-3 w-9 h-9" : "inset-0 m-auto w-16 h-16"
-          }`}
+          onClick={() => setChoice("play")}
+          tabIndex={-1}
+          aria-hidden
+          className="absolute inset-0 m-auto z-10 grid place-items-center w-16 h-16 cursor-pointer border border-rule bg-paper text-ink hover:text-accent hover:border-accent"
         >
-          {wantsPlay ? (
-            <Pause size={14} strokeWidth={1.75} aria-hidden />
-          ) : (
-            <Play size={24} strokeWidth={1.5} aria-hidden />
-          )}
+          <Play size={24} strokeWidth={1.5} aria-hidden />
         </button>
       )}
     </>

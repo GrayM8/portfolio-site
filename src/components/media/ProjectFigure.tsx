@@ -1,6 +1,8 @@
 import type { Figure } from "@/data/portfolio";
 import { AssetImage } from "./AssetImage";
-import { LoopVideo } from "./LoopVideo";
+import { FigureCaption } from "./FigureCaption";
+import { Lightbox, LightboxButton, LightboxSurface } from "./Lightbox";
+import { LoopVideo, VideoPlayback, VideoToggle } from "./LoopVideo";
 import { mediaSize } from "./mediaSize";
 
 const MAX_WIDTH = 960;
@@ -23,29 +25,34 @@ export function ProjectFigure({ figure, number }: { figure: Figure; number: numb
     ),
   );
   const sizes = `(min-width: ${maxWidth + 96}px) ${maxWidth}px, 100vw`;
+  const frame = {
+    className: "relative mb-3 md:mb-4 overflow-hidden border border-rule bg-card",
+    style: { aspectRatio: `${width} / ${height}` },
+  };
 
   return (
     <figure className="m-0 mx-auto w-full" style={{ maxWidth }}>
-      <div
-        className="relative overflow-hidden border border-rule bg-card"
-        style={{ aspectRatio: `${width} / ${height}` }}
-      >
-        {isVideo ? (
-          <LoopVideo src={src} poster={poster} alt={alt} sizes={sizes} fit="contain" controls />
-        ) : (
-          <AssetImage src={src} alt={alt} fill sizes={sizes} className="object-contain" />
-        )}
-      </div>
-      <figcaption className="mt-3 md:mt-4 flex gap-3 md:gap-4 items-baseline text-sub">
-        <span className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-accent">
-          Fig. {String(number).padStart(2, "0")}
-        </span>
-        {caption && (
-          <span className="font-serif italic text-[15px] md:text-[16px] leading-[1.5] max-w-[66ch] text-pretty">
-            {caption}
-          </span>
-        )}
-      </figcaption>
+      {isVideo ? (
+        <VideoPlayback>
+          <div {...frame}>
+            <LoopVideo src={src} poster={poster} alt={alt} sizes={sizes} fit="contain" />
+          </div>
+          <FigureCaption number={number} text={caption}>
+            <VideoToggle />
+          </FigureCaption>
+        </VideoPlayback>
+      ) : (
+        <Lightbox src={src} alt={alt} caption={caption}>
+          <LightboxSurface>
+            <div {...frame}>
+              <AssetImage src={src} alt={alt} fill sizes={sizes} className="object-contain" />
+            </div>
+          </LightboxSurface>
+          <FigureCaption number={number} text={caption}>
+            <LightboxButton />
+          </FigureCaption>
+        </Lightbox>
+      )}
     </figure>
   );
 }

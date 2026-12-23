@@ -12,6 +12,9 @@ import { EditorialHeader } from "@/components/editorial/EditorialHeader";
 import { FeatureTile } from "@/components/editorial/FeatureTile";
 import { PAD, StatusMark, WRAP } from "@/components/editorial/shared";
 import { TrackedLink } from "@/components/editorial/TrackedLink";
+import { FigureCaption } from "@/components/media/FigureCaption";
+import { Lightbox, LightboxButton, LightboxSurface } from "@/components/media/Lightbox";
+import { VideoPlayback, VideoToggle } from "@/components/media/LoopVideo";
 import { ProjectFigure } from "@/components/media/ProjectFigure";
 import { ProjectViewed } from "@/components/media/ProjectViewed";
 
@@ -30,9 +33,9 @@ function normalizeUrl(url: string): string {
   return `https://${url}`;
 }
 
-type ProjectLink = { type: "live" | "repo"; label: string; url: string };
+type ProjectLink = { type: "live" | "repo" | "page"; label: string; url: string };
 
-/** The public site or demo first, if there is one, then every repository. */
+/** The public site or demo first, if there is one, then all of `repos`, which may include a page that is not on GitHub. */
 function linksOf(p: AnyProject): ProjectLink[] {
   const live = p.linkLabel ?? (p.status === "Archived" ? "View archived demo" : "Visit live");
   const repos: RepoRef[] = p.repos?.length
@@ -42,39 +45,29 @@ function linksOf(p: AnyProject): ProjectLink[] {
       : [];
   return [
     ...(p.link ? [{ type: "live" as const, label: live, url: normalizeUrl(p.link) }] : []),
-    ...repos.map((r) => ({ type: "repo" as const, label: r.label, url: normalizeUrl(r.url) })),
+    ...repos.map(({ label, url }) => ({
+      type: /^(https?:\/\/)?github\.com\//.test(url) ? ("repo" as const) : ("page" as const),
+      label,
+      url: normalizeUrl(url),
+    })),
   ];
 }
 
-/** Longest title word sets the type size, so "pitlanesystems.com" fits its column at any width. */
+/**
+ * Sized to the title's own column: about 15 letters to a line, and never so
+ * large that the longest word, say "pitlanesystems.com", does not fit.
+ */
 function titleSize(title: string): string {
   const longest = Math.max(...title.split(/[\s-]+/).map((word) => word.length)) + 1;
   // 0.56em is the average width of a letter in the title face, rounded up.
-  return `min(clamp(40px, 7vw, 84px), max(24px, ${(100 / (longest * 0.56)).toFixed(2)}cqi))`;
+  const word = (100 / (longest * 0.56)).toFixed(2);
+  return `min(clamp(40px, 7vw, 84px), max(40px, 11.5cqi), max(24px, ${word}cqi))`;
 }
 
-/** Longest opening phrase set as a heading; past this it is a sentence, not a label. */
-const MAX_LEAD = 64;
-
-/**
- * Splits a note into a short opening phrase and the text after it, at the first
- * colon, dash or full stop outside brackets and code. Notes that open with a
- * long sentence have no lead, even if a colon comes later.
- */
-function splitLead(note: string): { lead?: string; rest?: string } {
-  if (note.length <= MAX_LEAD) return { lead: note };
-  let depth = 0;
-  let inCode = false;
-  for (let i = 0; i <= MAX_LEAD; i++) {
-    const ch = note[i];
-    if (ch === "`") inCode = !inCode;
-    if (ch === "(") depth++;
-    if (ch === ")") depth--;
-    if (inCode || depth > 0) continue;
-    const mark = note.slice(i, i + 3).match(/^(: | — |\. )/)?.[0];
-    if (mark) return { lead: note.slice(0, mark === ". " ? i + 1 : i), rest: note.slice(i + mark.length) };
-  }
-  return { rest: note };
+/** A drop cap needs lines to sit beside, so a short overview goes without. */
+function dropCap(overview: string): string {
+  if (overview.length < 280) return "";
+  return /^[TUVWY]/.test(overview) ? "pd-dropcap pd-dropcap-wide" : "pd-dropcap";
 }
 
 const lineup: AnyProject[] = [
@@ -119,28 +112,39 @@ function relatedTo(project: AnyProject): AnyProject[] {
 export function ProjectDetail({ project }: { project: AnyProject }) {
   const { slug, title } = project;
   const hasHero = Boolean(project.image || project.video);
+  const heroCaption = [project.imageCaption, project.imageCredit].filter(Boolean).join(" ");
   const links = linksOf(project);
-  const highlights = project.bullets ?? [];
   const notes = project.detailBullets ?? [];
   const metrics = project.metrics ?? [];
   const related = relatedTo(project);
 
-  // The first figure follows the overview, the second the highlights, and the
-  // rest are spread evenly through the notes.
-  const figures = (project.figures ?? []).map((figure, i) => (
-    <ProjectFigure key={figure.src} figure={figure} number={i + 1} />
+  // The first figure follows the overview, and the rest are spread evenly through the notes.
+  const [overviewFigure, ...noteFigures] = (project.figures ?? []).map((figure, i) => (
+    <ProjectFigure key={figure.src} figure={figure} number={i + (heroCaption ? 2 : 1)} />
   ));
-  const [overviewFigure] = figures;
-  const highlightsFigure = highlights.length > 0 ? figures[1] : undefined;
-  const noteFigures = figures.slice(highlightsFigure ? 2 : 1);
   const groupSize = Math.max(1, Math.ceil(notes.length / (noteFigures.length + 1)));
 
   const sections = [
     project.overview ? "overview" : null,
-    highlights.length > 0 ? "highlights" : null,
     notes.length > 0 ? "notes" : null,
   ].filter(Boolean);
   const numeral = (name: string) => `${toRoman(sections.indexOf(name) + 1)}.`;
+
+  const hero = (
+    <div className="mb-5 md:mb-6" style={{ perspective: "1200px" }}>
+      <FeatureTile
+        p={{
+          title,
+          image: project.image,
+          imageAlt: project.imageAlt,
+          video: project.video,
+          poster: project.poster,
+        }}
+        isEven={false}
+        eager
+      />
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-paper text-ink font-sans text-[14px] leading-[1.55]">
@@ -165,10 +169,12 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
           font-weight: 300;
           font-size: 5em;
           line-height: 0.82;
-          padding-right: 14px;
           padding-top: 6px;
+          padding-right: .15em;
           color: var(--accent);
         }
+        /* These lean past their own width on the right and start late on the left. */
+        .pd-dropcap-wide::first-letter { margin-left: -.1em; padding-right: .25em; }
       `}</style>
 
       <ProjectViewed slug={slug} title={title} status={project.status} year={project.year} />
@@ -230,10 +236,10 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                         type === "live" ? "pd-btn-primary" : "pd-btn-secondary"
                       } inline-flex items-center gap-2 px-4 py-2.5 border no-underline`}
                     >
-                      {type === "live" ? (
-                        <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
-                      ) : (
+                      {type === "repo" ? (
                         <Github size={13} strokeWidth={1.75} aria-hidden />
+                      ) : (
+                        <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
                       )}
                       <span>{label}</span>
                       {type === "repo" && <span className="sr-only">&nbsp;on GitHub</span>}
@@ -249,25 +255,25 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
             </div>
 
             {hasHero && (
-              <figure className="m-0 w-full" style={{ perspective: "1200px" }}>
-                {/* No corner label: it would cover the screenshot's own header. */}
-                <FeatureTile
-                  p={{
-                    title,
-                    image: project.image,
-                    imageAlt: project.imageAlt,
-                    video: project.video,
-                    poster: project.poster,
-                  }}
-                  isEven={false}
-                  label=""
-                  eager
-                  videoControls
-                />
-                {(project.imageCaption || project.imageCredit) && (
-                  <figcaption className="mt-6 font-mono text-[11px] text-sub">
-                    {[project.imageCaption, project.imageCredit].filter(Boolean).join(" ")}
-                  </figcaption>
+              <figure className="m-0 w-full">
+                {project.video ? (
+                  <VideoPlayback>
+                    {hero}
+                    <FigureCaption number={heroCaption ? 1 : undefined} text={heroCaption}>
+                      <VideoToggle />
+                    </FigureCaption>
+                  </VideoPlayback>
+                ) : (
+                  <Lightbox
+                    src={project.image!}
+                    alt={project.imageAlt ?? title}
+                    caption={heroCaption}
+                  >
+                    <LightboxSurface>{hero}</LightboxSurface>
+                    <FigureCaption number={heroCaption ? 1 : undefined} text={heroCaption}>
+                      <LightboxButton />
+                    </FigureCaption>
+                  </Lightbox>
                 )}
               </figure>
             )}
@@ -280,7 +286,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
           <div
             className={`${WRAP} ${PAD} py-4 md:py-5 flex flex-col sm:flex-row gap-x-6 gap-y-3 sm:items-baseline`}
           >
-            <h2 className="o3-kicker m-0 font-normal shrink-0">Stack</h2>
+            <h2 className="o3-kicker text-[11px] m-0 font-normal shrink-0">Stack</h2>
             <ul className="list-none p-0 m-0 flex flex-wrap gap-2 font-mono text-[11px]">
               {project.tech.map((t) => (
                 <li key={t} className="px-2 py-0.5 border border-rule">
@@ -296,39 +302,13 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
             {project.overview && (
               <section>
                 <SectionHead roman={numeral("overview")} kicker="Summary" title="Overview" />
-                <p className="pd-dropcap font-serif text-[18px] md:text-[20px] leading-[1.6] m-0 mt-7 md:mt-9 md:ml-[104px] text-pretty">
+                <p className={`${dropCap(project.overview)} font-serif text-[18px] md:text-[20px] leading-[1.6] m-0 mt-7 md:mt-9 md:ml-[104px] text-pretty`}>
                   <Rich text={project.overview} />
                 </p>
               </section>
             )}
 
             {overviewFigure}
-
-            {highlights.length > 0 && (
-              <section>
-                <SectionHead
-                  roman={numeral("highlights")}
-                  kicker="Breakdown"
-                  title="Highlights"
-                />
-                <ul
-                  className={`list-none p-0 m-0 mt-7 md:mt-9 grid grid-cols-1 gap-7 md:gap-8 ${
-                    highlights.length % 3 === 0 ? "md:grid-cols-3" : "md:grid-cols-2"
-                  }`}
-                >
-                  {highlights.map((b, i) => (
-                    <li
-                      key={i}
-                      className="border-t-2 border-accent pt-4 font-serif text-[17px] leading-[1.5] text-pretty"
-                    >
-                      <Rich text={b} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {highlightsFigure}
 
             {notes.length > 0 && (
               <section>
@@ -358,7 +338,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
         <section className="border-t border-rule">
           <div className={`${WRAP} ${PAD} py-12 md:py-16`}>
             <div className="mb-5 md:mb-6 flex items-center gap-3">
-              <h2 className="o3-kicker m-0 font-normal">Other work</h2>
+              <h2 className="o3-kicker text-[11px] m-0 font-normal">Other work</h2>
               <span aria-hidden className="flex-1 h-px bg-rule" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -387,7 +367,7 @@ function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
     <section className="border-t border-ink bg-card">
       <div className={`${WRAP} ${PAD} pt-7 pb-3 md:pt-9 md:pb-9`}>
-        <h2 className="o3-kicker m-0 mb-2 md:mb-6 font-normal">By the numbers</h2>
+        <h2 className="o3-kicker text-[11px] m-0 mb-2 md:mb-6 font-normal">By the numbers</h2>
         <dl
           className={`m-0 grid grid-cols-1 md:gap-x-8 md:gap-y-8 ${
             METRIC_COLUMNS[metrics.length] ?? "md:grid-cols-4"
@@ -434,7 +414,7 @@ function SectionHead({
         {roman}
       </div>
       <div>
-        <div className="o3-kicker">{kicker}</div>
+        <div className="o3-kicker text-[11px]">{kicker}</div>
         <h2
           className="font-serif font-normal m-0 mt-1"
           style={{ fontSize: "clamp(28px, 5vw, 44px)", lineHeight: 1, letterSpacing: "-0.02em" }}
@@ -446,12 +426,15 @@ function SectionHead({
   );
 }
 
+/** Notes are written "Short title: body". */
+const NOTE = /^([^:]{1,60}): (.+)$/;
+
 function Notes({ notes, first }: { notes: string[]; first: number }) {
   if (notes.length === 0) return null;
   return (
     <ol className="list-none p-0 m-0" start={first}>
       {notes.map((note, i) => {
-        const { lead, rest } = splitLead(note);
+        const [, heading, body] = note.match(NOTE) ?? [null, null, note];
         return (
           <li
             key={i}
@@ -461,22 +444,18 @@ function Notes({ notes, first }: { notes: string[]; first: number }) {
               {pad(first + i)}
             </span>
             <div className="min-w-0 max-w-[70ch] text-[15px] md:text-[16px] leading-[1.65]">
-              {lead && (
-                <p className="m-0 mb-1.5 last:mb-0 font-serif font-medium text-[18px] md:text-[20px] leading-[1.35] text-pretty">
-                  <Rich text={lead} />
+              {heading && (
+                <p className="m-0 mb-1.5 font-serif font-medium text-[18px] md:text-[20px] leading-[1.35] text-pretty">
+                  <Rich text={heading} />
                 </p>
               )}
-              {rest && (
-                <p
-                  className={`m-0 text-pretty ${
-                    lead
-                      ? `pd-soft ${rest.startsWith("`") ? "" : "first-letter:uppercase"}`
-                      : "font-serif text-[17px] md:text-[18px] leading-[1.5]"
-                  }`}
-                >
-                  <Rich text={rest} />
-                </p>
-              )}
+              <p
+                className={`pd-soft m-0 text-pretty ${
+                  heading && !body.startsWith("`") ? "first-letter:uppercase" : ""
+                }`}
+              >
+                <Rich text={body} />
+              </p>
             </div>
           </li>
         );
@@ -488,7 +467,7 @@ function Notes({ notes, first }: { notes: string[]; first: number }) {
 function RelatedCard({ p, from, position }: { p: AnyProject; from: string; position: number }) {
   return (
     <article className="o3-tile relative flex flex-col border border-rule bg-card p-5">
-      <div className="mb-2.5 flex flex-wrap items-center gap-x-2.5 font-mono text-[10px] uppercase tracking-[0.15em] text-sub">
+      <div className="mb-2.5 flex flex-wrap items-center gap-x-2.5 font-mono text-[11px] uppercase tracking-[0.15em] text-sub">
         <StatusMark status={p.status} />
         <span aria-hidden>/</span>
         <span>{p.year}</span>
