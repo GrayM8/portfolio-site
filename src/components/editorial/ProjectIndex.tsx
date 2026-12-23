@@ -69,7 +69,7 @@ const FOCUS: Record<string, [number, number]> = {
   lsr: [0.28, 0.44],
   "lhr-recruiting": [0.4, 0.46],
   "invest-check": [0.5, 0.42],
-  agentworkspaces: [0.5, 0.46],
+  agentworkspaces: [0.3, 0.42],
   "personal-website-v3": [0.3, 0.48],
 };
 
