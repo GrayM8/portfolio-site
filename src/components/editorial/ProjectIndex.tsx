@@ -75,7 +75,7 @@ function Tile({ p }: { p: IndexProject }) {
           <span aria-hidden>/</span>
           <span>{p.year}</span>
         </div>
-        <h3 className="o3-title m-0 mt-3 font-serif font-normal leading-[1.12] tracking-[-0.3px] text-[clamp(20px,2.4vw,26px)] text-ink text-balance">
+        <h3 className="o3-title m-0 mt-3 font-serif font-normal leading-[1.12] tracking-[-0.3px] text-[clamp(20px,2.4vw,26px)] text-ink text-balance [overflow-wrap:anywhere]">
           <Title p={p} cardType="index" />
         </h3>
         <p className="m-0 mt-2 font-serif italic text-[14px] md:text-[15px] leading-[1.45] text-sub text-pretty">

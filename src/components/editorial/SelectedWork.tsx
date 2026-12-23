@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { FeaturedProject } from "@/data/portfolio";
 import { FeatureTile } from "./FeatureTile";
-import { themeVars } from "./palette";
 import { DotList, PAD, SpreadHead, StatusMark, WRAP } from "./shared";
 import { TrackedLink } from "./TrackedLink";
 
@@ -58,7 +57,14 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
           className="block"
           style={{ perspective: "1200px" }}
         >
-          <FeatureTile p={p} c={themeVars} idx={idx} isEven={!flip} label={`Fig. ${idx + 1}`} />
+          <FeatureTile
+            p={p}
+            isEven={!flip}
+            label={`Fig. ${idx + 1}`}
+            sizes={
+              idx === 0 ? "(min-width: 1440px) 735px, (min-width: 1024px) 52vw, 100vw" : undefined
+            }
+          />
         </Link>
         {p.imageCredit && (
           <figcaption className="mt-6 font-mono text-[10px] text-sub text-right">

@@ -3,7 +3,6 @@
 import { useRef, type CSSProperties, type PointerEvent } from "react";
 import { AssetImage } from "../media/AssetImage";
 import { LoopVideo } from "../media/LoopVideo";
-import type { Palette } from "./palette";
 
 export type FeatureTileProject = {
   title: string;
@@ -18,8 +17,6 @@ export type FeatureTileProject = {
 
 type Props = {
   p: FeatureTileProject;
-  /** Not needed: colors come from the palette CSS variables. */
-  c?: Palette;
   /** Index — used for FIG label when `label` not supplied */
   idx?: number;
   /** When true, rests tilted right; otherwise tilted left. */
