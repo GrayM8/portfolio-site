@@ -39,19 +39,20 @@ export function getProfile(now: Date): Profile {
   const status = {
     upcoming: "Incoming Software Engineer Intern at Neuralink, starting January 2027",
     current: "Software Engineer Intern at Neuralink",
-    former: "Autonomous Systems Lead at Longhorn Racing, founder of PitLane Systems",
+    former: "Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems",
   }[nl];
 
   const intro = {
-    upcoming: `I'm a ${standing} CS major at UT Austin and an incoming Software Engineer Intern on the Implant team at Neuralink, starting in January.`,
+    upcoming: `I'm a ${standing} CS major at UT Austin and an incoming Software Engineer Intern on the Implant team at Neuralink, starting in January 2027.`,
     current: `I'm a ${standing} CS major at UT Austin and a Software Engineer Intern on the Implant team at Neuralink.`,
-    former: `I'm a ${standing} CS major at UT Austin. In spring 2027 I was a Software Engineer Intern on the Implant team at Neuralink.`,
+    former: `I'm a ${standing} CS major at UT Austin. In spring 2027, I was a Software Engineer Intern on the Implant team at Neuralink.`,
   }[nl];
 
   const lead = {
-    upcoming: `Gray Marshall is a ${standing} CS student at UT Austin and an incoming Software Engineer Intern at Neuralink, starting January 2027. `,
-    current: `Gray Marshall is a ${standing} CS student at UT Austin and a Software Engineer Intern at Neuralink. `,
-    former: `Gray Marshall is a ${standing} CS student at UT Austin. `,
+    upcoming: `Gray Marshall is a ${standing} CS student at UT Austin and an incoming Software Engineer Intern at Neuralink, starting January 2027. He founded and leads the autonomous driving program at `,
+    // Past tense only: during the internship nothing here may read as side work.
+    current: `Gray Marshall is a ${standing} CS student at UT Austin and a Software Engineer Intern at Neuralink. Before that, he founded the autonomous driving program at `,
+    former: `Gray Marshall is a ${standing} CS student at UT Austin who spent spring 2027 as a Software Engineer Intern at Neuralink. He founded and leads the autonomous driving program at `,
   }[nl];
 
   const neuralinkNow: NowItem = {
@@ -61,19 +62,27 @@ export function getProfile(now: Date): Profile {
         : "Software Engineer Intern on the Implant team.",
     where: "Neuralink",
   };
-  const others: NowItem[] = [
-    {
-      what: "Leading the autonomous program as the driverless stack moves from simulation onto Orion.",
-      where: "Longhorn Racing",
-    },
-    { what: "PitLane Director AC, one-operator race broadcasts, in closed beta.", where: "PitLane Systems" },
-  ];
+  const longhornNow: NowItem = {
+    what:
+      nl === "upcoming"
+        ? "Leading the autonomous program as the driverless stack moves from simulation onto Orion."
+        : "Autonomous Systems Lead of the driverless program I founded in 2026.",
+    where: "Longhorn Racing",
+  };
+  const pitlaneNow: NowItem = {
+    what: "PitLane Director AC, one-operator race broadcasts for sim racing leagues, in closed beta.",
+    where: "PitLane Systems",
+  };
+  const degreeNow: NowItem = {
+    what: `${senior ? "Fourth" : "Third"}-year computer science major, class of 2028.`,
+    where: "UT Austin",
+  };
 
   return {
     status,
     standing,
     summary: [
-      { text: `${lead}He leads the autonomous driving program he founded at ` },
+      { text: lead },
       { text: "Longhorn Racing", href: "https://www.longhornracing.org" },
       { text: ", founded " },
       { text: "PitLane Systems", href: "https://www.pitlanesystems.com" },
@@ -82,24 +91,28 @@ export function getProfile(now: Date): Profile {
       { text: ". This is where the work lives." },
     ],
     about: [intro, ...PORTFOLIO.about],
-    now: nl === "upcoming" ? [...others, neuralinkNow] : nl === "current" ? [neuralinkNow, ...others] : others,
+    now: {
+      upcoming: [longhornNow, pitlaneNow, neuralinkNow],
+      current: [neuralinkNow, longhornNow, degreeNow],
+      former: [longhornNow, pitlaneNow, degreeNow],
+    }[nl],
     glance: [
       { v: senior ? "4th" : "3rd", k: "year, CS at UT Austin" },
       { v: "22", k: "ROS 2 packages in the driverless stack" },
-      { v: "195", k: "CAN signals in the telemetry I co-built" },
-      { v: "McCombs Fellow", k: "2026 cohort" },
+      { v: "195", k: "CAN signals in the car telemetry I co-built" },
+      { v: "McCombs Fellow", k: "Entrepreneur Summer Fellowship, 2026" },
       { v: "17", k: "overlays in PitLane Director AC" },
-      { v: "170+", k: "members on the LSR platform" },
+      { v: "170+", k: "members on the Longhorn Sim Racing platform" },
     ],
     description:
-      "Portfolio of Gray Marshall: autonomous driving software, real-time systems, and production web platforms.",
+      "Gray Marshall is a software engineer and CS student at UT Austin. Autonomous driving software, real-time systems, and production web platforms.",
     ogDescription: {
       upcoming:
         "Incoming Software Engineer Intern at Neuralink. Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. CS at UT Austin.",
       current:
         "Software Engineer Intern at Neuralink. Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. CS at UT Austin.",
       former:
-        "Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. CS at UT Austin.",
+        "Autonomous Systems Lead at Longhorn Racing and founder of PitLane Systems. Previously a Software Engineer Intern at Neuralink. CS at UT Austin.",
     }[nl],
   };
 }
