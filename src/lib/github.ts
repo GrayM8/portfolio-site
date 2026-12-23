@@ -1,17 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-
-export type GithubActivity = {
-  daily: number[];
-  dates: string[];
-  eventsTotal: number;
-  reviewsGiven: number;
-  reposTouched: number;
-  commitsMade: number;
-  streak: number;
-  lastSynced: number;
-};
+import type { GithubActivity } from "@/app/api/activity/route";
 
 /** A response saved longer ago than this no longer describes the last 30 days. */
 const MAX_CACHE_AGE_MS = 24 * 60 * 60 * 1000;
@@ -28,9 +18,7 @@ export function isWorthShowing(a: GithubActivity): boolean {
   );
 }
 
-function storageKey(user: string) {
-  return `gm_activity_${user}`;
-}
+const STORAGE_KEY = "gm_activity";
 
 function isActivity(v: unknown): v is GithubActivity {
   const a = v as GithubActivity | null;
@@ -45,9 +33,9 @@ function isActivity(v: unknown): v is GithubActivity {
   );
 }
 
-function readCache(user: string): GithubActivity | null {
+function readCache(): GithubActivity | null {
   try {
-    const parsed: unknown = JSON.parse(window.localStorage.getItem(storageKey(user)) ?? "null");
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null");
     return isActivity(parsed) && Date.now() - parsed.lastSynced < MAX_CACHE_AGE_MS
       ? parsed
       : null;
@@ -56,66 +44,46 @@ function readCache(user: string): GithubActivity | null {
   }
 }
 
-function writeCache(user: string, data: GithubActivity) {
+/*
+ * A store shared by the page: it starts from the last saved response, asks the
+ * API once per page load, and keeps what it had if that fails.
+ */
+let data: GithubActivity | null | undefined;
+let requested = false;
+const listeners = new Set<() => void>();
+
+async function refresh() {
   try {
-    window.localStorage.setItem(storageKey(user), JSON.stringify(data));
+    const res = await fetch("/api/activity");
+    const fresh: unknown = res.ok ? await res.json() : null;
+    if (!isActivity(fresh)) return;
+    data = fresh;
+    listeners.forEach((notify) => notify());
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
   } catch {
-    // Quota or privacy mode: the next visit just waits for the network.
+    // Offline, blocked, or no storage: what is on screen stays.
   }
 }
 
-/**
- * One store per user: it starts from the last saved response, asks the API once
- * per page load, and keeps what it had if that fails.
- */
-function createStore(user: string) {
-  let data: GithubActivity | null | undefined;
-  let requested = false;
-  const listeners = new Set<() => void>();
-
-  async function refresh() {
-    try {
-      const res = await fetch(`/api/activity?user=${encodeURIComponent(user)}`);
-      const fresh: unknown = res.ok ? await res.json() : null;
-      if (!isActivity(fresh)) return;
-      data = fresh;
-      writeCache(user, fresh);
-      listeners.forEach((notify) => notify());
-    } catch {
-      // Offline or blocked: keep the saved response, or nothing.
-    }
+function subscribe(notify: () => void) {
+  listeners.add(notify);
+  if (!requested) {
+    requested = true;
+    void refresh();
   }
-
-  return {
-    subscribe(notify: () => void) {
-      listeners.add(notify);
-      if (!requested) {
-        requested = true;
-        void refresh();
-      }
-      return () => {
-        listeners.delete(notify);
-      };
-    },
-    getSnapshot(): GithubActivity | null {
-      if (data === undefined) data = readCache(user);
-      return data;
-    },
+  return () => {
+    listeners.delete(notify);
   };
 }
 
-const stores = new Map<string, ReturnType<typeof createStore>>();
-
-function storeFor(user: string) {
-  let store = stores.get(user);
-  if (!store) stores.set(user, (store = createStore(user)));
-  return store;
+function getSnapshot(): GithubActivity | null {
+  if (data === undefined) data = readCache();
+  return data;
 }
 
 const getServerSnapshot = () => null;
 
 /** Null on the server, while loading, and when the API fails with nothing saved. */
-export function useGithubActivity(user: string): GithubActivity | null {
-  const { subscribe, getSnapshot } = storeFor(user);
+export function useGithubActivity(): GithubActivity | null {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

@@ -11,7 +11,7 @@ import { ActivitySpark } from "./ActivitySpark";
  * and nothing moves.
  */
 export function GithubStrip({ username }: { username: string }) {
-  const activity = useGithubActivity(username);
+  const activity = useGithubActivity();
   const shown = activity && isWorthShowing(activity) ? activity : null;
 
   return (
