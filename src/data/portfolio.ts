@@ -176,13 +176,13 @@ export const PORTFOLIO: Portfolio = {
       ],
       image: "/assets/proj-autonomy.webp",
       imageAlt:
-        "Orion, Longhorn Racing Electric's number 97 Formula SAE car, on track beside a line of orange cones with a helmeted driver at the wheel",
+        "Orion, Longhorn Racing Electric's number 97 Formula SAE car, seen side-on with a helmeted driver at the wheel, with orange cones and a grandstand behind it",
       figures: [
         {
           src: "/assets/proj-autonomy-pipeline.svg",
-          alt: "Diagram of the road from simulation to the car: the same driverless stack runs on a kinematic simulator, then on Gazebo physics, then on the retrofitted car.",
+          alt: "Diagram: one driverless stack of perception, estimation, planning, and control, with a mission manager and a safety supervisor, on one ROS 2 topic surface. Under it, kinematic, Gazebo, and Modelica simulators are marked as working, and Orion, the car, as in bring-up.",
           caption:
-            "One driverless stack, moved step by step from a simple simulator to the real car. Only the layer underneath it changes.",
+            "One driverless stack, from simulation to the car. Only the layer underneath it changes.",
         },
       ],
       link: "https://docs.lhre.org/autonomy/",
@@ -284,7 +284,7 @@ export const PORTFOLIO: Portfolio = {
       ],
       image: "/assets/proj-telemetry.webp",
       imageAlt:
-        "Home page of the telemetry web tool, with tiles for drive days, tuning, Grafana dashboards, and the live viewer",
+        "Tiles from the home page of the telemetry web tool: drive days, tuning, Grafana dashboards, and the live viewer",
       repos: [
         {
           label: "Telemetry",
@@ -372,7 +372,7 @@ export const PORTFOLIO: Portfolio = {
         "A pnpm monorepo with CI for lint, types, unit tests, and builds, deployed as self-hosted Docker images that roll back on their own if a release is unhealthy.",
       ],
       image: "/assets/proj-lsr.webp",
-      imageAlt: "Longhorn Sim Racing title card over a dimmed photo of a driver and a race car",
+      imageAlt: "The Lone Star Cup page on the Longhorn Sim Racing site: the season 3 header over a dimmed shot of four race cars, with all 10 rounds marked as run",
       link: "https://www.longhornsimracing.org",
       repo: "https://github.com/longhorn-sim-racing/lsr-monorepo",
       metrics: [
@@ -431,7 +431,7 @@ export const PORTFOLIO: Portfolio = {
         "Next.js 16 with React Server Components, on Neon Postgres through Drizzle.",
       ],
       image: "/assets/proj-investcheck.webp",
-      imageAlt: "The Invest Check home page, with search for traders whose trades are confirmed by their brokerage",
+      imageAlt: "The How it works section of the Invest Check home page: pick a trader, see verified trades, follow with confidence",
       link: "https://www.investcheck.com/",
       seoDescription:
         "Marketplace for brokerage-verified trade histories, sold as snapshots or live subscriptions. Built by PitLane Systems on Next.js, Postgres, and Stripe.",
@@ -504,7 +504,7 @@ export const PORTFOLIO: Portfolio = {
         "One TypeScript source renders the pages and generates their structured data, so the two can't disagree.",
       ],
       image: "/assets/proj-trophysim.webp",
-      imageAlt: "The archived TrophySim site, with its sim racing rig configurator",
+      imageAlt: "The TrophySim rig configurator with a sample build filled in, priced part by part, and no compatibility issues",
       link: "https://trophysim.graymarshall.dev",
       linkLabel: "Open the demo",
       linkNote: "Archived demo, frozen Nov 30, 2026",
