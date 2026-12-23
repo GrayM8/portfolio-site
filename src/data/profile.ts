@@ -46,9 +46,9 @@ export function getProfile(now: Date): Profile {
   }[nl];
 
   const intro = {
-    upcoming: `I'm a ${standing} CS major at UT Austin and an incoming Software Engineer Intern on the Implant team at Neuralink, starting in January 2027.`,
-    current: `I'm a ${standing} CS major at UT Austin and a Software Engineer Intern on the Implant team at Neuralink.`,
-    former: `I'm a ${standing} CS major at UT Austin. In spring 2027, I was a Software Engineer Intern on the Implant team at Neuralink.`,
+    upcoming: `I’m a ${standing} CS major at UT Austin and an incoming Software Engineer Intern on the Implant team at Neuralink, starting in January 2027.`,
+    current: `I’m a ${standing} CS major at UT Austin and a Software Engineer Intern on the Implant team at Neuralink.`,
+    former: `I’m a ${standing} CS major at UT Austin. In spring 2027, I was a Software Engineer Intern on the Implant team at Neuralink.`,
   }[nl];
 
   const lead = {
