@@ -1,6 +1,6 @@
 import type { FeaturedProject } from "@/data/portfolio";
 import { FeatureTile } from "./FeatureTile";
-import { DotList, PAD, SpreadHead, StatusMark, WRAP } from "./shared";
+import { PAD, Separated, SpreadHead, StatusMark, WRAP } from "./shared";
 import { TrackedLink } from "./TrackedLink";
 
 export function SelectedWork({ projects }: { projects: FeaturedProject[] }) {
@@ -8,11 +8,11 @@ export function SelectedWork({ projects }: { projects: FeaturedProject[] }) {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="border-b border-rule scroll-mt-12 overflow-x-clip"
+      className="border-b border-rule scroll-mt-12 overflow-x-clip max-md:-order-1"
     >
-      <div className={`${WRAP} ${PAD} py-14 md:py-20 lg:py-24`}>
+      <div className={`${WRAP} ${PAD} pt-9 pb-16 md:pt-11 md:pb-20 lg:pt-12 lg:pb-24`}>
         <SpreadHead id="work" sub="The projects I’d show you first." />
-        <div className="mt-12 md:mt-16 lg:mt-20 grid gap-20 md:gap-24 lg:gap-28">
+        <div className="mt-8 md:mt-10 lg:mt-12 grid gap-16 md:gap-20 xl:gap-24">
           {projects.map((p, i) => (
             <Case key={p.slug} p={p} idx={i} />
           ))}
@@ -25,6 +25,7 @@ export function SelectedWork({ projects }: { projects: FeaturedProject[] }) {
 function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
   const flip = idx % 2 === 1;
   const href = `/projects/${p.slug}`;
+  const note = [p.imageCaption, p.imageCredit].filter(Boolean).join(" ");
   const track = {
     event: "project_card_clicked",
     data: {
@@ -42,12 +43,16 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
       : flip
         ? "lg:grid-cols-[1fr_1.05fr]"
         : "lg:grid-cols-[1.05fr_1fr]";
+  const pictureCol = flip ? "lg:col-start-2" : "lg:col-start-1";
+  const textCol = flip ? "lg:col-start-1" : "lg:col-start-2";
 
+  // Two columns, two rows: the figures sit under the picture, the stack and the
+  // link under the text, so neither column leaves a hole beside the other.
   return (
     <article
-      className={`o3-feat grid grid-cols-1 ${columns} gap-9 md:gap-12 lg:gap-16 items-center`}
+      className={`o3-feat grid grid-cols-1 ${columns} gap-x-12 xl:gap-x-16 gap-y-7 md:gap-y-8 lg:gap-y-6 items-start`}
     >
-      <figure className={`m-0 w-full min-w-0 ${flip ? "lg:order-2" : ""}`}>
+      <figure className={`m-0 w-full min-w-0 lg:row-start-1 ${pictureCol}`}>
         {/* For the pointer only; the title below is the link people tab to and hear. */}
         <TrackedLink
           href={href}
@@ -58,28 +63,34 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
           style={{ perspective: "1200px" }}
         >
           <FeatureTile
-            p={p}
+            p={p.cover ? { title: p.title, image: p.cover.src, imageAlt: p.cover.alt } : p}
             isEven={!flip}
-            label={`Fig. ${idx + 1}`}
             sizes={
               idx === 0 ? "(min-width: 1440px) 735px, (min-width: 1024px) 52vw, 100vw" : undefined
             }
           />
         </TrackedLink>
-        {p.imageCredit && (
-          <figcaption className="mt-6 font-mono text-[10px] text-sub text-right">
-            {p.imageCredit}
-          </figcaption>
-        )}
+        <figcaption className="mt-5 md:mt-6 flex gap-x-3 text-sub">
+          <span className="shrink-0 font-mono text-[11px] leading-[20px] uppercase tracking-[0.1em]">
+            Fig. {idx + 1}
+          </span>
+          {/* The caption is written for `image`; a cover is a different picture. */}
+          {!p.cover && note && (
+            <span className="font-serif italic text-[14px] leading-[20px] text-pretty">{note}</span>
+          )}
+        </figcaption>
       </figure>
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.15em] mb-4 md:mb-5 text-sub">
-          <span>Case {String(idx + 1).padStart(2, "0")}</span>
-          <span aria-hidden>/</span>
-          <StatusMark status={p.status} />
-          <span aria-hidden>/</span>
-          <span>{p.year}</span>
-        </div>
+
+      <div className={`min-w-0 lg:row-start-1 ${textCol}`}>
+        <Separated
+          sep="/"
+          items={[
+            `Case ${String(idx + 1).padStart(2, "0")}`,
+            <StatusMark key="status" status={p.status} />,
+            p.year,
+          ]}
+          className="font-mono text-[11px] uppercase tracking-[0.12em] mb-3.5 md:mb-4 text-sub"
+        />
         <h3 className="m-0 mb-4 font-serif font-normal leading-[1.02] tracking-[-0.02em] text-[clamp(29px,4.6vw,46px)] text-balance">
           <TrackedLink href={href} {...track} className="o3-title no-underline text-ink">
             {p.title}
@@ -88,7 +99,7 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
         <p className="m-0 font-serif italic leading-[1.45] text-[16px] md:text-[18px] text-sub text-pretty">
           {p.tagline}
         </p>
-        <ul className="list-none p-0 m-0 mt-7 md:mt-8 grid gap-3.5">
+        <ul className="list-none p-0 m-0 mt-6 md:mt-7 grid gap-3">
           {p.bullets.map((b, i) => (
             <li
               key={i}
@@ -101,34 +112,36 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
             </li>
           ))}
         </ul>
-        {p.metrics && p.metrics.length > 0 && (
-          <dl
-            className="m-0 mt-8 md:mt-9 grid border-t border-b border-ink divide-x divide-rule"
-            style={{ gridTemplateColumns: `repeat(${p.metrics.length}, minmax(0, 1fr))` }}
-          >
-            {p.metrics.map((m) => (
-              <div key={m.k} className="flex flex-col-reverse justify-end py-5 px-3 md:px-4 first:pl-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] mt-2 text-sub leading-[1.4]">
-                  {m.k}
-                </dt>
-                <dd className="m-0 font-serif font-normal leading-none text-ink text-[clamp(23px,3.4vw,34px)] tracking-[-0.5px]">
-                  {m.v}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className="mt-6 md:mt-7 flex flex-col sm:flex-row sm:items-baseline gap-x-8 gap-y-3 font-mono text-[11px] leading-[1.7]">
-          <DotList items={p.tech} className="text-sub" />
-          <TrackedLink
-            href={href}
-            {...track}
-            aria-label={`Read the case study: ${p.title}`}
-            className="o3-link shrink-0 self-start sm:ml-auto text-accent whitespace-nowrap"
-          >
-            Read the case study →
-          </TrackedLink>
-        </div>
+      </div>
+
+      {p.metrics && p.metrics.length > 0 && (
+        <dl
+          className={`m-0 grid border-t border-b border-ink divide-x divide-rule lg:row-start-2 ${pictureCol}`}
+          style={{ gridTemplateColumns: `repeat(${p.metrics.length}, minmax(0, 1fr))` }}
+        >
+          {p.metrics.map((m) => (
+            <div key={m.k} className="flex flex-col-reverse justify-end py-4 px-3 md:px-4 first:pl-0">
+              <dt className="mt-2 font-mono text-[11px] leading-[1.4] text-sub">{m.k}</dt>
+              <dd className="m-0 font-serif font-normal leading-none text-ink text-[clamp(23px,3.4vw,34px)] tracking-[-0.5px]">
+                {m.v}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      <div
+        className={`flex flex-col sm:max-lg:flex-row sm:max-lg:items-baseline gap-x-8 gap-y-3 font-mono text-[11px] leading-[1.7] lg:row-start-2 ${textCol}`}
+      >
+        <Separated items={p.tech} className="text-sub" />
+        <TrackedLink
+          href={href}
+          {...track}
+          aria-label={`Read the case study: ${p.title}`}
+          className="o3-link shrink-0 self-start sm:max-lg:ml-auto text-accent text-[12px] whitespace-nowrap"
+        >
+          Read the case study →
+        </TrackedLink>
       </div>
     </article>
   );

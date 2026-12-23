@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { IndexProject } from "@/data/portfolio";
-import { Dot, DotList, PAD, SpreadHead, StatusMark, WRAP } from "./shared";
+import { Dot, PAD, Separated, SpreadHead, StatusMark, WRAP } from "./shared";
 import { TrackedLink } from "./TrackedLink";
 
 export function ProjectIndex({ projects }: { projects: IndexProject[] }) {
@@ -62,19 +63,31 @@ function Title({ p, cardType }: { p: IndexProject; cardType: string }) {
   );
 }
 
+/** Where the subject sits in each screenshot, as fractions of its width and height. */
+const FOCUS: Record<string, [number, number]> = {
+  dash: [0.32, 0.36],
+  lsr: [0.28, 0.44],
+  "lhr-recruiting": [0.4, 0.46],
+  "invest-check": [0.5, 0.42],
+  agentworkspaces: [0.3, 0.42],
+  "personal-website-v3": [0.3, 0.48],
+};
+
 function Tile({ p }: { p: IndexProject }) {
+  const image = p.cover?.src ?? p.image;
+  const [fx, fy] = FOCUS[p.slug ?? ""] ?? [0.4, 0.45];
   return (
     <article
       className={`o3-tile relative grid grid-cols-1 border border-rule bg-card ${
-        p.image ? "sm:grid-cols-[1fr_36%]" : ""
+        image ? "sm:grid-cols-[1fr_36%]" : ""
       }`}
     >
       <div className="min-w-0 flex flex-col p-4 sm:p-5 md:p-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-sub">
-          <StatusMark status={p.status} />
-          <span aria-hidden>/</span>
-          <span>{p.year}</span>
-        </div>
+        <Separated
+          sep="/"
+          items={[<StatusMark key="status" status={p.status} />, p.year]}
+          className="font-mono text-[11px] uppercase tracking-[0.1em] text-sub"
+        />
         <h3 className="o3-title m-0 mt-3 font-serif font-normal leading-[1.12] tracking-[-0.3px] text-[clamp(20px,2.4vw,26px)] text-ink text-balance [overflow-wrap:anywhere]">
           <Title p={p} cardType="index" />
         </h3>
@@ -82,17 +95,17 @@ function Tile({ p }: { p: IndexProject }) {
           {p.tagline}
         </p>
         <div className="mt-auto pt-4">
-          <DotList items={p.tech} className="font-mono text-[11px] leading-[1.65] text-sub" />
+          <Separated items={p.tech} className="font-mono text-[11px] leading-[1.65] text-sub" />
         </div>
       </div>
-      {p.image && (
+      {image && (
         <div className="o3-plate relative overflow-hidden max-sm:-order-1 max-sm:h-[132px] max-sm:border-b sm:border-l border-rule">
-          <div className="o3-plate-img absolute left-1/2 sm:left-[58%] top-1/2 w-[440px] sm:w-[460px] aspect-[16/10]">
+          <div className="o3-plate-img" style={{ "--fx": fx, "--fy": fy } as CSSProperties}>
             <Image
-              src={p.image}
+              src={image}
               alt=""
               fill
-              sizes="460px"
+              sizes="(min-width: 1440px) 410px, (min-width: 1024px) 30vw, (min-width: 750px) 460px, (min-width: 640px) 62vw, 140vw"
               className="object-cover"
             />
           </div>
@@ -116,7 +129,7 @@ function ArchiveRow({ p }: { p: IndexProject }) {
       <p className="m-0 max-md:row-start-2 max-md:col-span-2 font-serif italic text-[14px] leading-[1.45] text-sub">
         {p.tagline}
       </p>
-      <DotList
+      <Separated
         items={p.tech}
         className="max-md:row-start-3 max-md:col-span-2 font-mono text-[11px] leading-[1.6] text-sub"
       />

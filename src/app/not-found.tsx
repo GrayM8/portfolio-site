@@ -14,7 +14,7 @@ export default function NotFound() {
       style={{ background: "var(--bg)", color: "var(--ink)" }}
     >
       <div
-        className="font-mono text-[10px] md:text-[11px] tracking-[3px] uppercase mb-6"
+        className="font-mono text-[11px] tracking-[3px] uppercase mb-6"
         style={{ color: "var(--sub)" }}
       >
         Error · 404 · Misfiled

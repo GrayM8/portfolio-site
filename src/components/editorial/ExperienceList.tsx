@@ -1,6 +1,6 @@
 import type { RoleState } from "@/lib/tenure";
 import { countRoles, type RoleEntry } from "./roles";
-import { Dot, OrgMark, PAD, SpreadHead, WRAP, type DotFill } from "./shared";
+import { Dot, OrgMark, PAD, Separated, SpreadHead, WRAP, type DotFill } from "./shared";
 
 const STATE: Record<RoleState, { label: string; fill: DotFill; className: string }> = {
   upcoming: {
@@ -44,7 +44,7 @@ function Role({ role, state, timing, period }: RoleEntry) {
         <OrgMark name={role.org} logo={role.logo} />
         <div className="min-w-0">
           <div
-            className={`inline-flex items-center gap-2 mb-2 font-mono text-[10px] uppercase tracking-[0.12em] ${className}`}
+            className={`inline-flex items-center gap-2 mb-2 font-mono text-[11px] uppercase tracking-[0.1em] ${className}`}
           >
             <Dot fill={fill} />
             <span>
@@ -58,14 +58,10 @@ function Role({ role, state, timing, period }: RoleEntry) {
           <div className="mt-1.5 font-serif italic text-[15px] leading-[1.4] text-ink">
             {role.org}
           </div>
-          <div className="mt-1 font-mono text-[11px] leading-[1.6] text-sub">
-            {period && (
-              <>
-                <span className="whitespace-nowrap">{period}</span> ·{" "}
-              </>
-            )}
-            <span className="whitespace-nowrap">{role.location}</span>
-          </div>
+          <Separated
+            items={[period, role.location].filter(Boolean)}
+            className="mt-1 font-mono text-[11px] leading-[1.6] text-sub"
+          />
         </div>
       </div>
 
