@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import { PORTFOLIO } from "@/data/portfolio";
 import type { Profile } from "@/data/profile";
@@ -67,8 +67,9 @@ function lineEms(line: string): number {
  * The headline, one line per entry and never wrapped: its size follows from the
  * longest line and the width of its column, so any three short lines fit.
  */
-function Headline({ lines: [first, second, last] }: { lines: [string, string, string] }) {
-  const ems = Math.max(lineEms(first), lineEms(second) * 0.9, lineEms(`${last}.`));
+function Headline({ lines }: { lines: string[] }) {
+  const last = lines.length - 1;
+  const ems = Math.max(...lines.map((line, i) => lineEms(i === last ? `${line}.` : line)));
   return (
     <div className="@container">
       <h1
@@ -76,12 +77,14 @@ function Headline({ lines: [first, second, last] }: { lines: [string, string, st
         className="m-0 font-serif font-normal text-ink whitespace-nowrap leading-[0.9] tracking-[-2px] text-[length:min(clamp(48px,11vw,132px),calc(100cqw/var(--ems)))]"
         style={{ "--ems": ems.toFixed(2) } as CSSProperties}
       >
-        <span className="block">{first}</span>{" "}
-        <span className="block italic font-light">{second}</span>{" "}
-        <span className="block">
-          {last}
-          <span className="text-accent">.</span>
-        </span>
+        {lines.map((line, i) => (
+          <Fragment key={line}>
+            <span className={`block ${lines.length === 3 && i === 1 ? "italic font-light" : ""}`}>
+              {line}
+              {i === last && <span className="text-accent">.</span>}
+            </span>{" "}
+          </Fragment>
+        ))}
       </h1>
     </div>
   );
@@ -115,10 +118,9 @@ function Portrait() {
           unoptimized
           className="object-cover"
         />
-        {/* Dark in both themes: the text sits on a dark jacket. */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-12 font-mono text-[11px] uppercase tracking-widest bg-linear-to-t from-[#0b0a08]/90 to-transparent">
-          <div className="text-[#ff7a1a]">{PORTFOLIO.name}</div>
-          <div className="text-[#cfc6b0]">{PORTFOLIO.location}</div>
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-8 font-mono text-[10px] uppercase tracking-widest bg-linear-to-t from-[color-mix(in_srgb,var(--cover)_94%,transparent)] to-transparent">
+          <div className="text-accent">{PORTFOLIO.name}</div>
+          <div className="text-sub">{PORTFOLIO.location}</div>
         </div>
       </div>
       <ActivityPanel username={PORTFOLIO.github.replace(/^github\.com\//, "")} />

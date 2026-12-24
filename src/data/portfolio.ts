@@ -111,8 +111,8 @@ export type Note = {
 
 export type Portfolio = {
   name: string;
-  /** The home page headline, one entry per line. The second line is set in italics and a period is added. */
-  headline: [string, string, string];
+  /** The home page headline, one entry per line. Of three lines, the middle one is set in italics. A period is added. */
+  headline: string[];
   role: string;
   tagline: string;
   location: string;
