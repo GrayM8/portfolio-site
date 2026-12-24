@@ -401,10 +401,10 @@ export const PORTFOLIO: Portfolio = {
         "A driver for the camera: The laps in the clip are driven by a script that I tuned to steer like a person. The same lap is then driven again and filmed frame by frame, because one 4K frame takes about 2.5 seconds to render.",
         "Built on others’ work: The 3D scene and the livery come from teammates, and the spec comes from the team’s vehicle modeling. The helmet is based on “F1 Helmet ZhouGuanyu 24” by Miopass, under CC BY 4.0.",
       ],
-      image: "/assets/proj-orion-beamng.webp",
+      image: "/assets/proj-orion-garage.webp",
       imageAlt:
-        "The BeamNG model of Orion, number 97, parked in a dark garage with a driver in the seat, its status light glowing green and its brake light red",
-      imageCaption: "Orion in the game, switched on with no faults.",
+        "The BeamNG model of Orion, number 97, pulling out of a garage with a driver in the seat, under a title that reads Longhorn Racing Electric, Orion",
+      imageCaption: "Orion leaving the garage in BeamNG.",
       figures: [
         {
           src: "/assets/proj-orion-beamng.mp4",
