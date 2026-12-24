@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ExternalLink, Github, Play } from "lucide-react";
 import {
   PORTFOLIO,
   type AnyProject,
@@ -13,6 +13,7 @@ import { FeatureTile } from "@/components/editorial/FeatureTile";
 import { PAD, StatusMark, WRAP } from "@/components/editorial/shared";
 import { TrackedLink } from "@/components/editorial/TrackedLink";
 import { FigureCaption } from "@/components/media/FigureCaption";
+import { FilmPlayer } from "@/components/media/FilmPlayer";
 import { Lightbox, LightboxButton, LightboxSurface } from "@/components/media/Lightbox";
 import { VideoPlayback, VideoToggle } from "@/components/media/LoopVideo";
 import { ProjectFigure } from "@/components/media/ProjectFigure";
@@ -34,7 +35,7 @@ function normalizeUrl(url: string): string {
   return `https://${url}`;
 }
 
-type ProjectLink = { type: "live" | "deck" | "repo" | "page"; label: string; url: string };
+type ProjectLink = { type: "live" | "film" | "deck" | "repo" | "page"; label: string; url: string };
 
 /** The public site or demo first, if there is one, then all of `repos`, which may include a page that is not on GitHub. */
 function linksOf(p: AnyProject): ProjectLink[] {
@@ -46,6 +47,7 @@ function linksOf(p: AnyProject): ProjectLink[] {
       : [];
   return [
     ...(p.link ? [{ type: "live" as const, label: live, url: normalizeUrl(p.link) }] : []),
+    ...(p.film ? [{ type: "film" as const, label: "Watch the video", url: "#video" }] : []),
     ...(p.deck ? [{ type: "deck" as const, label: "See the slides", url: "#slides" }] : []),
     ...repos.map(({ label, url }) => ({
       type: /^(https?:\/\/)?github\.com\//.test(url) ? ("repo" as const) : ("page" as const),
@@ -129,6 +131,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
   const sections = [
     project.overview ? "overview" : null,
     notes.length > 0 ? "notes" : null,
+    project.film ? "film" : null,
     project.deck ? "deck" : null,
   ].filter(Boolean);
   const numeral = (name: string) => `${toRoman(sections.indexOf(name) + 1)}.`;
@@ -236,13 +239,15 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                         link_url: url,
                       }}
                       className={`pd-btn ${
-                        type === "live" || (type === "deck" && !project.link)
+                        type === "live" || (/film|deck/.test(type) && !project.link)
                           ? "pd-btn-primary"
                           : "pd-btn-secondary"
                       } inline-flex items-center gap-2 px-4 py-2.5 border no-underline`}
                     >
                       {type === "repo" ? (
                         <Github size={13} strokeWidth={1.75} aria-hidden />
+                      ) : type === "film" ? (
+                        <Play size={13} strokeWidth={1.75} aria-hidden />
                       ) : type === "deck" ? (
                         <ArrowDown size={13} strokeWidth={1.75} aria-hidden />
                       ) : (
@@ -333,6 +338,15 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
             )}
 
             {notes.length === 0 && noteFigures}
+
+            {project.film && (
+              <section id="video" className="min-w-0 scroll-mt-20">
+                <SectionHead roman={numeral("film")} kicker="Watch" title={project.film.title} />
+                <div className="mt-6 md:mt-8">
+                  <FilmPlayer film={project.film} slug={slug} />
+                </div>
+              </section>
+            )}
 
             {project.deck && (
               <section id="slides" className="min-w-0 scroll-mt-20">

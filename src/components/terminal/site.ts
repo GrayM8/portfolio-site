@@ -219,6 +219,7 @@ export function buildSite(nowIso: string) {
       const note = p.linkNote ? [{ text: `  ${p.linkNote}`, tone: "muted" as const }] : [];
       links.push([(p.linkLabel ?? "live").toLowerCase(), [link(p.link), ...note]]);
     }
+    if (p.film) links.push(["video", link(p.film.src)]);
     if (p.deck) links.push(["slides", link(p.deck.pdf)]);
     for (const r of repos) links.push([r.label.toLowerCase(), link(r.url)]);
     return links;

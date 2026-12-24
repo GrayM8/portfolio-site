@@ -21,6 +21,9 @@ export type Figure = {
   caption?: string;
 };
 
+/** A full video with sound, shown in its own section of the project page. */
+export type Film = { title: string; src: string; poster: string; alt: string; caption: string };
+
 /** A presentation to page through on the project page. */
 export type Deck = {
   title: string;
@@ -60,6 +63,7 @@ export type IndexProject = {
   video?: string;
   poster?: string;
   figures?: Figure[];
+  film?: Film;
   deck?: Deck;
   link?: string;
   /** Button text for `link`; defaults to "Visit live". */
@@ -436,9 +440,23 @@ export const PORTFOLIO: Portfolio = {
           caption: "The team’s dash app, running in the virtual cockpit.",
         },
       ],
-      link: "https://github.com/LonghornRacingElectric/lhre/blob/main/simulation/beamng/fidelity.md",
-      linkLabel: "How close it is",
-      repo: "https://github.com/LonghornRacingElectric/lhre/tree/main/simulation/beamng",
+      film: {
+        title: "The full video",
+        src: "/assets/orion-showcase.mp4",
+        poster: "/assets/orion-showcase-poster.webp",
+        alt: "The Orion showcase video: the car powers up in a dark garage, rolls out, and drives laps of a cone course in BeamNG",
+        caption: "Orion powers up, leaves the garage, and runs a cone course. 1 min 29 s, with sound.",
+      },
+      repos: [
+        {
+          label: "Source",
+          url: "https://github.com/LonghornRacingElectric/lhre/tree/main/simulation/beamng",
+        },
+        {
+          label: "How close it is",
+          url: "https://github.com/LonghornRacingElectric/lhre/blob/main/simulation/beamng/fidelity.md",
+        },
+      ],
       metrics: [
         { k: "off the car’s path after 1 s", v: "0.8 m" },
         { k: "pitch per g (car: 1.85°)", v: "1.82°" },
