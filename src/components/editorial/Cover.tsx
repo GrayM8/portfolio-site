@@ -111,8 +111,8 @@ function Portrait() {
           fill
           preload
           fetchPriority="high"
-          sizes="(min-width: 1240px) 460px, (min-width: 768px) 38vw, 460px"
-          quality={100}
+          // Sent as exported: a second round of compression smooths the face.
+          unoptimized
           className="object-cover"
         />
         {/* Dark in both themes: the text sits on a dark jacket. */}

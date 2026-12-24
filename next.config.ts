@@ -59,8 +59,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    // Logos and tiles, screenshots, the portrait.
-    qualities: [75, 90, 100],
+    // Logos, then pictures.
+    qualities: [75, 90],
     // Content is at most 1440px wide, so nothing needs the default 2048 and 3840 variants.
     deviceSizes: [480, 640, 828, 1080, 1280, 1600, 1920],
     imageSizes: [32, 64, 96, 128, 256, 384],
