@@ -21,6 +21,18 @@ export type Figure = {
   caption?: string;
 };
 
+/** A presentation to page through on the project page. */
+export type Deck = {
+  title: string;
+  /** Folder under `public/` with one 1600x900 WebP per slide: 01.webp, 02.webp, and so on. */
+  dir: string;
+  pdf: string;
+  /** The title of every slide, in order. */
+  slides: string[];
+  /** Sections to jump to, with the number of their first slide. */
+  sections: { name: string; slide: number }[];
+};
+
 export type IndexProject = {
   title: string;
   slug?: string;
@@ -48,6 +60,7 @@ export type IndexProject = {
   video?: string;
   poster?: string;
   figures?: Figure[];
+  deck?: Deck;
   link?: string;
   /** Button text for `link`; defaults to "Visit live". */
   linkLabel?: string;
@@ -479,9 +492,73 @@ export const PORTFOLIO: Portfolio = {
           caption: "A question answered from the club’s Discord totals. Sample data.",
         },
       ],
-      link: "https://github.com/longhorn-sim-racing/lsr-monorepo/blob/main/docs/jack.md",
-      linkLabel: "Read his guide",
-      repo: "https://github.com/longhorn-sim-racing/lsr-monorepo/tree/main/apps/platform/src/server/jack",
+      deck: {
+        title: "Jack 2.0, how it works",
+        dir: "/assets/jack-2-deck",
+        pdf: "/assets/jack-2-how-it-works.pdf",
+        slides: [
+          "Jack 2.0, how it works",
+          "What’s new in 2.0",
+          "The moving parts, 2.0",
+          "One file per track",
+          "Post, and a run starts",
+          "One reply, start to done",
+          "Two ways in, one clock",
+          "Rooms 2.0",
+          "What each call sends",
+          "Deferred tools",
+          "What web_fetch may open",
+          "Documents and limits",
+          "Every call, counted",
+          "How the prompt is built",
+          "Notes are data, not asks",
+          "46 tools, 30 loaded",
+          "One search, six sources",
+          "What he remembers",
+          "A file’s way in",
+          "Files after upload",
+          "Jack proposes, an officer applies",
+          "A proposal’s states",
+          "17 kinds, 8 tools",
+          "A signed tick",
+          "What runs when",
+          "Every service, one shape",
+          "Nine outside sources",
+          "Discord, read",
+          "The outbox",
+          "Rules and roles",
+          "From deck to Instagram",
+          "Questions on a schedule",
+          "Needs attention",
+          "Defense in layers",
+          "The tables, 2.0",
+          "Synced data and records",
+          "The eval, 2.0",
+          "Twelve functions, max",
+          "The release, in order",
+          "Where it lives",
+        ],
+        sections: [
+          { name: "Overview", slide: 1 },
+          { name: "Runs", slide: 5 },
+          { name: "Model loop", slide: 9 },
+          { name: "Reading", slide: 16 },
+          { name: "Proposals", slide: 21 },
+          { name: "Services", slide: 24 },
+          { name: "Automation", slide: 32 },
+          { name: "Ship", slide: 34 },
+        ],
+      },
+      repos: [
+        {
+          label: "Source",
+          url: "https://github.com/longhorn-sim-racing/lsr-monorepo/tree/main/apps/platform/src/server/jack",
+        },
+        {
+          label: "Guide",
+          url: "https://github.com/longhorn-sim-racing/lsr-monorepo/blob/main/docs/jack.md",
+        },
+      ],
       metrics: [
         { k: "kinds of changes he can propose", v: "17" },
         { k: "core eval questions passed", v: "50 / 52" },

@@ -67,6 +67,7 @@ Files live in `public/assets/`.
 - **Screenshots and photos:** WebP, about 1600px wide. `next/image` serves AVIF or WebP at the size each screen needs.
 - **Diagrams and logos:** SVG where possible, passed to `next/image` with `unoptimized`.
 - **Video:** short, silent H.264 MP4 with a WebP `poster`.
+- **Slide decks:** a folder of 1600x900 WebP slides named `01.webp` and up, plus the PDF. List them in the project's `deck` field and the page gets a viewer.
 - **Social cards:** drawn at build time from the project's title, tagline and image. The card renderer cannot read WebP, so project images are converted on the way in, and the two photos made for cards (`headshot-og.jpg`, `og-autonomy.jpg`) are JPEG.
 
 Names carry no hash and browsers keep them for a day, so a replaced file can take that long to reach a returning visitor.

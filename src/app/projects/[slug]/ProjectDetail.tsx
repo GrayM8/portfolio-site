@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import {
   PORTFOLIO,
   type AnyProject,
@@ -17,6 +17,7 @@ import { Lightbox, LightboxButton, LightboxSurface } from "@/components/media/Li
 import { VideoPlayback, VideoToggle } from "@/components/media/LoopVideo";
 import { ProjectFigure } from "@/components/media/ProjectFigure";
 import { ProjectViewed } from "@/components/media/ProjectViewed";
+import { SlideDeck } from "@/components/media/SlideDeck";
 
 /** Section heads, notes and prose share this grid, so text lines up beside the numerals. */
 const MARGIN_GRID = "grid grid-cols-[36px_1fr] md:grid-cols-[80px_1fr] gap-x-4 md:gap-x-6";
@@ -33,7 +34,7 @@ function normalizeUrl(url: string): string {
   return `https://${url}`;
 }
 
-type ProjectLink = { type: "live" | "repo" | "page"; label: string; url: string };
+type ProjectLink = { type: "live" | "deck" | "repo" | "page"; label: string; url: string };
 
 /** The public site or demo first, if there is one, then all of `repos`, which may include a page that is not on GitHub. */
 function linksOf(p: AnyProject): ProjectLink[] {
@@ -45,6 +46,7 @@ function linksOf(p: AnyProject): ProjectLink[] {
       : [];
   return [
     ...(p.link ? [{ type: "live" as const, label: live, url: normalizeUrl(p.link) }] : []),
+    ...(p.deck ? [{ type: "deck" as const, label: "See the slides", url: "#slides" }] : []),
     ...repos.map(({ label, url }) => ({
       type: /^(https?:\/\/)?github\.com\//.test(url) ? ("repo" as const) : ("page" as const),
       label,
@@ -127,6 +129,7 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
   const sections = [
     project.overview ? "overview" : null,
     notes.length > 0 ? "notes" : null,
+    project.deck ? "deck" : null,
   ].filter(Boolean);
   const numeral = (name: string) => `${toRoman(sections.indexOf(name) + 1)}.`;
 
@@ -233,11 +236,15 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
                         link_url: url,
                       }}
                       className={`pd-btn ${
-                        type === "live" ? "pd-btn-primary" : "pd-btn-secondary"
+                        type === "live" || (type === "deck" && !project.link)
+                          ? "pd-btn-primary"
+                          : "pd-btn-secondary"
                       } inline-flex items-center gap-2 px-4 py-2.5 border no-underline`}
                     >
                       {type === "repo" ? (
                         <Github size={13} strokeWidth={1.75} aria-hidden />
+                      ) : type === "deck" ? (
+                        <ArrowDown size={13} strokeWidth={1.75} aria-hidden />
                       ) : (
                         <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
                       )}
@@ -326,6 +333,15 @@ export function ProjectDetail({ project }: { project: AnyProject }) {
             )}
 
             {notes.length === 0 && noteFigures}
+
+            {project.deck && (
+              <section id="slides" className="min-w-0 scroll-mt-20">
+                <SectionHead roman={numeral("deck")} kicker="Presentation" title={project.deck.title} />
+                <div className="mt-6 md:mt-8">
+                  <SlideDeck deck={project.deck} slug={slug} />
+                </div>
+              </section>
+            )}
 
             {sections.length === 0 && (
               <p className="font-serif italic text-center text-[17px] py-8 m-0 text-sub">
