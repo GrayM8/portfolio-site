@@ -55,9 +55,6 @@ export function Cover({ profile }: { profile: Profile }) {
   );
 }
 
-/** Indent of the second headline line, in ems. */
-const INDENT = 0.6;
-
 /** Rough width of a line in the headline face, in ems; a little over the real one. */
 function lineEms(line: string): number {
   return [...line].reduce(
@@ -71,18 +68,16 @@ function lineEms(line: string): number {
  * longest line and the width of its column, so any three short lines fit.
  */
 function Headline({ lines: [first, second, last] }: { lines: [string, string, string] }) {
-  const ems = Math.max(lineEms(first), lineEms(second) * 0.9 + INDENT, lineEms(`${last}.`));
+  const ems = Math.max(lineEms(first), lineEms(second) * 0.9, lineEms(`${last}.`));
   return (
     <div className="@container">
       <h1
         id="about-title"
-        className="m-0 font-serif font-normal text-ink whitespace-nowrap leading-[0.98] tracking-[-0.018em] text-[length:min(var(--cap),calc(100cqw/var(--ems)))] [--cap:66px] sm:[--cap:104px] lg:[--cap:132px]"
+        className="m-0 font-serif font-normal text-ink whitespace-nowrap leading-[0.9] tracking-[-2px] text-[length:min(clamp(48px,11vw,132px),calc(100cqw/var(--ems)))]"
         style={{ "--ems": ems.toFixed(2) } as CSSProperties}
       >
         <span className="block">{first}</span>{" "}
-        <span className="block italic font-light" style={{ marginLeft: `${INDENT}em` }}>
-          {second}
-        </span>{" "}
+        <span className="block italic font-light">{second}</span>{" "}
         <span className="block">
           {last}
           <span className="text-accent">.</span>
@@ -117,11 +112,13 @@ function Portrait() {
           preload
           fetchPriority="high"
           sizes="(min-width: 1240px) 460px, (min-width: 768px) 38vw, 460px"
+          quality={100}
           className="object-cover"
         />
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-10 font-mono text-[11px] uppercase tracking-widest bg-linear-to-t from-(--cover) to-transparent">
-          <div className="text-accent">{PORTFOLIO.name}</div>
-          <div className="text-sub">{PORTFOLIO.location}</div>
+        {/* Dark in both themes: the text sits on a dark jacket. */}
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-12 font-mono text-[11px] uppercase tracking-widest bg-linear-to-t from-[#0b0a08]/90 to-transparent">
+          <div className="text-[#ff7a1a]">{PORTFOLIO.name}</div>
+          <div className="text-[#cfc6b0]">{PORTFOLIO.location}</div>
         </div>
       </div>
       <ActivityPanel username={PORTFOLIO.github.replace(/^github\.com\//, "")} />

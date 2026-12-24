@@ -185,7 +185,7 @@ export const PORTFOLIO: Portfolio = {
         "Orion, Longhorn Racing Electric’s number 97 Formula SAE car, seen side-on with a helmeted driver at the wheel, with orange cones and a grandstand behind it",
       imageCaption: "Orion with a driver, before its autonomous retrofit.",
       cover: {
-        src: "/assets/proj-autonomy-sim-poster.webp",
+        src: "/assets/proj-autonomy-sim.webp",
         alt: "A simulated lap in Foxglove: the car follows a green planned path between detected blue and yellow cones, with LiDAR points around it",
         caption: "A simulated lap: LiDAR points, detected cones, and the planned path.",
       },

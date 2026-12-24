@@ -45,7 +45,7 @@ function Tile({ p, compact }: { p: IndexProject; compact?: boolean }) {
       {image && (
         <div aria-hidden className="o3-lens">
           <div className="o3-lens-img">
-            <Image src={image} alt="" fill sizes="560px" className="object-cover" />
+            <Image src={image} alt="" fill sizes="560px" quality={90} className="object-cover" />
           </div>
         </div>
       )}
