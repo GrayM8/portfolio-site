@@ -15,7 +15,7 @@ export function NotesSection({ notes }: { notes: Note[] }) {
       className="border-b border-rule scroll-mt-12 bg-(--cover)"
     >
       <div className={`${WRAP} ${PAD} py-12 md:py-16`}>
-        <SpreadHead id="notes" sub="Announcements, releases, and open source." />
+        <SpreadHead id="notes" />
         <div
           className={`mt-8 md:mt-10 grid grid-cols-1 gap-x-14 gap-y-8 ${
             rest.length ? "lg:grid-cols-[1.35fr_1fr]" : ""

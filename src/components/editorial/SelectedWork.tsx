@@ -11,7 +11,7 @@ export function SelectedWork({ projects }: { projects: FeaturedProject[] }) {
       className="border-b border-rule scroll-mt-12 overflow-x-clip max-md:-order-1"
     >
       <div className={`${WRAP} ${PAD} pt-9 pb-16 md:pt-11 md:pb-20 lg:pt-12 lg:pb-24`}>
-        <SpreadHead id="work" sub="The projects I’d show you first." />
+        <SpreadHead id="work" />
         <div className="mt-8 md:mt-10 lg:mt-12 grid gap-16 md:gap-20 xl:gap-24">
           {projects.map((p, i) => (
             <Case key={p.slug} p={p} idx={i} />

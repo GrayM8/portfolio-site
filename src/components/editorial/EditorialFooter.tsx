@@ -14,9 +14,7 @@ export function EditorialFooter() {
             <span className="italic font-normal">portfolio</span>
           </div>
           <div className="leading-[1.6] text-sub">
-            Set in Fraunces &amp; Inter. Built in React. Hosted on the open web.
-            <br />
-            Updated when the mood strikes.
+            Set in Fraunces &amp; Inter. Built with Next.js.
           </div>
         </div>
         <div>

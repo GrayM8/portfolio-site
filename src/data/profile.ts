@@ -91,7 +91,7 @@ export function getProfile(now: Date): Profile {
       { text: "PitLane Systems", href: "https://www.pitlanesystems.com" },
       { text: " to build broadcast software for sim racing leagues, and co-founded " },
       { text: "Longhorn Sim Racing", href: "https://www.longhornsimracing.org" },
-      { text: ". This is where the work lives." },
+      { text: "." },
     ],
     about: [intro, ...PORTFOLIO.about],
     now: {

@@ -27,7 +27,7 @@ export function EditorialSite({ nowIso }: { nowIso: string }) {
         <Glance items={profile.glance} />
         <SelectedWork projects={PORTFOLIO.featured} />
         <Now items={profile.now} />
-        <ProjectIndex projects={PORTFOLIO.projects} />
+        <ProjectIndex projects={[...PORTFOLIO.featured, ...PORTFOLIO.projects]} />
         <ExperienceList roles={roles} />
         <Schooling standing={profile.standing} />
         <NotesSection notes={PORTFOLIO.notes} />
@@ -110,7 +110,7 @@ function Schooling({ standing }: { standing: string }) {
           />
           <div className="mt-6 pt-5 border-t border-ink">
             <div className="flex items-start gap-4">
-              <OrgMark name={education.school} logo={education.logo} />
+              <OrgMark logo={education.logo} />
               <div className="flex-1 min-w-0">
                 <h3 className="m-0 font-serif font-normal text-[22px] md:text-[25px] leading-[1.15] text-ink text-balance">
                   {education.school}
@@ -141,17 +141,9 @@ function Schooling({ standing }: { standing: string }) {
               </ul>
             </div>
           </div>
-          {/* Ends level with the taller stack list beside it. */}
-          <figure className="m-0 mt-10 lg:mt-auto p-5 md:p-6 border-l-[3px] border-accent bg-soft">
-            <blockquote className="m-0 font-serif italic text-[16px] md:text-[18px] leading-[1.5] text-ink text-pretty">
-              “I optimize for tight feedback loops, clear abstractions, and durable
-              software that ships fast and performs under pressure.”
-            </blockquote>
-            <figcaption className="o3-kicker mt-3">Gray, on how he works</figcaption>
-          </figure>
         </div>
         <div id="systems" className="scroll-mt-20">
-          <SpreadHead id="systems" sub="What I reach for when shipping." compact />
+          <SpreadHead id="systems" compact />
           <div className="mt-6">
             {Object.entries(skills).map(([cat, items]) => (
               <div

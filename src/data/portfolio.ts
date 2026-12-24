@@ -35,7 +35,7 @@ export type IndexProject = {
   cover?: { src: string; alt: string; caption?: string };
   /** What the image shows, for screen readers. */
   imageAlt?: string;
-  /** A line under the image on the project page, for what the picture alone does not say. */
+  /** Caption under the image, on the home page and the project page. Give every image one. */
   imageCaption?: string;
   imageCredit?: string;
   video?: string;
@@ -82,8 +82,7 @@ export type Experience = RoleTiming & {
   /** Organization site, used by structured data. */
   url?: string;
   location: string;
-  /** Omit for a typographic monogram. */
-  logo?: string;
+  logo: string;
   bullets: string[];
   skills: string[];
 };
@@ -93,7 +92,7 @@ export type Education = {
   degree: string;
   period: string;
   location: string;
-  logo?: string;
+  logo: string;
   coursework: string[];
 };
 
@@ -134,7 +133,7 @@ export type Portfolio = {
 
 export const PORTFOLIO: Portfolio = {
   name: "Gray Marshall",
-  headline: ["Software", "for things", "that move"],
+  headline: ["I write", "software for", "race cars"],
   role: "Software Engineer",
   tagline: "Autonomous driving software, real-time systems, and production web platforms.",
   location: "Austin, TX",
@@ -260,6 +259,7 @@ export const PORTFOLIO: Portfolio = {
         "Scrubbed crash reports: File paths, emails, and usernames are removed from crash reports and usage data before anything leaves the user’s machine.",
       ],
       image: "/assets/proj-pitlane.webp",
+      imageCaption: "The program monitor during a race at Imola, with five overlays on air.",
       imageAlt:
         "The PitLane Director AC program monitor during a race at Imola, with the timing tower, track map, battle graphic, and driver card on air under the camera controls",
       figures: [
@@ -289,7 +289,7 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "Formula SAE EV Telemetry System",
       slug: "fsae",
-      tagline: "Live race-car data, from the CAN bus to the pit wall",
+      tagline: "Telemetry for Longhorn Racing Electric’s race cars",
       year: "2024 – 2026",
       status: "In Service",
       tech: [
@@ -350,7 +350,7 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "In-Vehicle Driver Dash System",
       slug: "dash",
-      tagline: "The real-time display in front of Longhorn Racing Electric’s driver",
+      tagline: "The dashboard Longhorn Racing Electric’s driver uses on track",
       year: "2025 – 2026",
       status: "In Service",
       tech: ["React", "TypeScript", "Rust", "WebSockets", "MQTT", "CAN Bus", "systemd"],
@@ -415,6 +415,7 @@ export const PORTFOLIO: Portfolio = {
         "Self-hosted deploys: The site ships as Docker images that roll back on their own if a release is unhealthy. CI on the pnpm monorepo runs lint, types, unit tests, and builds.",
       ],
       image: "/assets/proj-lsr.webp",
+      imageCaption: "The Lone Star Cup page after season 3.",
       imageAlt: "The Lone Star Cup page on the Longhorn Sim Racing site: the season 3 header over a dimmed shot of four race cars, with all 10 rounds marked as run",
       link: "https://www.longhornsimracing.org",
       repo: "https://github.com/longhorn-sim-racing/lsr-monorepo",
@@ -441,6 +442,7 @@ export const PORTFOLIO: Portfolio = {
         "Decisions and email: Waitlist moves and decisions are gated by decision day. Templated emails go out through AWS SES, and each one is tracked as sent, which prevents double-sending and keeps the audit trail.",
       ],
       image: "/assets/proj-lhr-recruiting.webp",
+      imageCaption: "The recruiting site’s home page.",
       imageAlt: "Home page of the Longhorn Racing recruiting site, headed \"We are Longhorns\"",
       repo: "https://github.com/LonghornRacingElectric/recruiting-site-2026",
       seoDescription:
@@ -470,6 +472,7 @@ export const PORTFOLIO: Portfolio = {
         "Accounts and billing: Better Auth handles email codes and Google sign-in. Its Stripe plugin creates customers at signup and keeps subscriptions in step from webhooks.",
       ],
       image: "/assets/proj-investcheck.webp",
+      imageCaption: "How it works, from the home page.",
       imageAlt: "The How it works section of the Invest Check home page: pick a trader, see verified trades, follow with confidence",
       link: "https://www.investcheck.com/",
       seoDescription:
@@ -497,6 +500,7 @@ export const PORTFOLIO: Portfolio = {
         "Typed AI tools: The AI runs a two-pass inference loop on Llama 3.3 70B. It changes room state by calling nine typed tools, never through free text.",
       ],
       image: "/assets/proj-agents.webp",
+      imageCaption: "A room where the AI adds todos on request.",
       imageAlt: "An AgentWorkspaces room in use: the AI adds todos on request, and a side panel shows one pinned memory, three todos, and one artifact",
       link: "https://agentworkspaces.pages.dev/",
       repo: "https://github.com/GrayM8/cf_ai_agentworkspaces",
@@ -506,7 +510,7 @@ export const PORTFOLIO: Portfolio = {
     {
       title: "Personal Website (v3)",
       slug: "personal-website-v3",
-      tagline: "This site: a magazine and a terminal, written once",
+      tagline: "This site, as a magazine and as a terminal",
       year: "2026",
       status: "Live",
       tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "PostHog"],
@@ -518,6 +522,7 @@ export const PORTFOLIO: Portfolio = {
         "Themes and type: Both modes come in light and dark, with typography that scales from phones to ultrawide displays.",
       ],
       image: "/assets/proj-portfolio.webp",
+      imageCaption: "The selected work section of the home page.",
       imageAlt: "The selected work section of graymarshall.dev in its magazine layout, led by the driverless stack",
       repo: "https://github.com/GrayM8/portfolio-site",
       seoDescription:
@@ -539,6 +544,7 @@ export const PORTFOLIO: Portfolio = {
         "Price history: Tracking ran from Aug 2 to Nov 30, 2026 and collected about 51,000 daily price points. Every product page shows its own history.",
       ],
       image: "/assets/proj-trophysim.webp",
+      imageCaption: "The configurator with a sample build.",
       imageAlt: "The TrophySim rig configurator with a sample build filled in, priced part by part, and no compatibility issues",
       link: "https://trophysim.graymarshall.dev",
       linkLabel: "Open the demo",
@@ -585,6 +591,7 @@ export const PORTFOLIO: Portfolio = {
       end: "2027-04-30",
       url: "https://neuralink.com",
       location: "Austin, TX",
+      logo: "/assets/logo-neuralink.svg",
       bullets: ["On the Implant team."],
       skills: [],
     },

@@ -107,30 +107,20 @@ export function Separated({
 }
 
 /**
- * Logo tile, or the first letter in the headline face for an organization
- * without one. The tile is near-black in both themes, the ground most of the
- * logos are drawn on, so all of them read as one set of stamps.
+ * Logo tile. Near-black in both themes, the ground most of the logos are drawn
+ * on, so they read as one set. The organization is named in the text beside it.
  */
-export function OrgMark({ name, logo }: { name: string; logo?: string }) {
+export function OrgMark({ logo }: { logo: string }) {
   return (
     <div className="w-14 h-14 shrink-0 flex items-center justify-center overflow-hidden border border-rule bg-[#191919]">
-      {logo ? (
-        <Image
-          src={logo}
-          alt=""
-          width={56}
-          height={56}
-          unoptimized={logo.endsWith(".svg")}
-          className="w-full h-full object-contain p-1"
-        />
-      ) : (
-        <span
-          aria-hidden
-          className="font-serif font-normal text-[30px] leading-none text-[#f4ecd6]"
-        >
-          {name.charAt(0)}
-        </span>
-      )}
+      <Image
+        src={logo}
+        alt=""
+        width={56}
+        height={56}
+        unoptimized={logo.endsWith(".svg")}
+        className="w-full h-full object-contain p-1"
+      />
     </div>
   );
 }

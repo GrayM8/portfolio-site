@@ -41,7 +41,7 @@ function Role({ role, state, timing, period }: RoleEntry) {
   return (
     <article className="grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[410px_1fr_176px] gap-x-10 gap-y-5 py-8 md:py-10 last:pb-0">
       <div className="flex gap-4 items-start">
-        <OrgMark name={role.org} logo={role.logo} />
+        <OrgMark logo={role.logo} />
         <div className="min-w-0">
           <div
             className={`inline-flex items-center gap-2 mb-2 font-mono text-[11px] uppercase tracking-[0.1em] ${className}`}

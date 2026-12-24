@@ -37,8 +37,8 @@ const ENTRIES: readonly SectionEntry[] = [
   },
   {
     id: "index",
-    nav: "Index",
-    head: { kicker: "Index", title: "Everything else, listed" },
+    nav: "Projects",
+    head: { kicker: "Index", title: "Everything, listed" },
   },
   {
     id: "experience",
@@ -57,7 +57,7 @@ const ENTRIES: readonly SectionEntry[] = [
   {
     id: "notes",
     nav: "Notes",
-    head: { kicker: "Writing", title: "Notes from the margin" },
+    head: { kicker: "Writing", title: "Notes" },
   },
   { id: "contact", nav: "Contact" },
 ];
