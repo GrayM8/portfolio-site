@@ -2,14 +2,10 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { PORTFOLIO } from "@/data/portfolio";
 import type { Profile } from "@/data/profile";
-import { formatStart } from "@/lib/tenure";
-import { GithubStrip } from "./GithubStrip";
-import type { RoleEntry } from "./roles";
-import { Dot, PAD, Separated, WRAP } from "./shared";
+import { ActivityPanel } from "./ActivityPanel";
+import { PAD, Separated, WRAP } from "./shared";
 
-type Props = { profile: Profile; roles: RoleEntry[] };
-
-export function Cover({ profile, roles }: Props) {
+export function Cover({ profile }: { profile: Profile }) {
   return (
     <section
       id="about"
@@ -52,7 +48,7 @@ export function Cover({ profile, roles }: Props) {
             />
           </div>
 
-          <Contributor profile={profile} roles={roles} />
+          <Portrait />
         </div>
       </div>
     </section>
@@ -109,61 +105,26 @@ function keepTogether(text: string) {
   );
 }
 
-/**
- * Portrait with the roles that have his attention, set like a contributor card:
- * side by side on a phone, stacked from there up. `profile.now` decides which
- * open roles those are, so the card and the Now section tell the same story.
- */
-function Contributor({ profile, roles }: Props) {
-  const open = roles.filter(
-    ({ role, state }) =>
-      state !== "former" && profile.now.some((n) => role.org.startsWith(n.where)),
-  );
-  const incoming = open.some((e) => e.state === "upcoming");
+/** Portrait with its caption, over the activity graph. */
+function Portrait() {
   return (
-    <div className="w-full md:max-w-[460px] md:ml-auto border border-rule bg-card grid grid-cols-[minmax(96px,1fr)_minmax(0,216px)] sm:grid-cols-[240px_1fr] md:grid-cols-1">
-      <div className="relative md:aspect-[5/4] border-rule border-r md:border-r-0 md:border-b">
+    <div className="w-full max-w-[460px] max-md:mx-auto md:ml-auto">
+      <div className="relative aspect-square overflow-hidden border border-rule">
         <Image
           src="/assets/headshot.webp"
           alt="Gray Marshall in a dark blazer, with the Austin skyline behind him"
           fill
           preload
           fetchPriority="high"
-          sizes="(min-width: 1240px) 460px, (min-width: 768px) 38vw, 260px"
-          className="object-cover object-top"
+          sizes="(min-width: 1240px) 460px, (min-width: 768px) 38vw, 460px"
+          className="object-cover"
         />
-      </div>
-      <div className="flex flex-col">
-        <div className="o3-kicker px-3 md:px-4 py-2.5 border-b border-rule">
-          {incoming ? "Now and next" : "Currently"}
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-10 font-mono text-[11px] uppercase tracking-widest bg-linear-to-t from-(--cover) to-transparent">
+          <div className="text-accent">{PORTFOLIO.name}</div>
+          <div className="text-sub">{PORTFOLIO.location}</div>
         </div>
-        <ul className="list-none m-0 p-0 flex-1 grid content-stretch divide-y divide-rule">
-          {open.map(({ role, state }) => (
-            <li
-              key={`${role.org}-${role.title}`}
-              className="flex flex-col justify-center px-3 md:px-4 py-2.5"
-            >
-              <span className="font-serif text-[15px] md:text-[16px] leading-[1.25] text-ink">
-                {role.title}
-              </span>
-              <span className="mt-1 flex items-baseline gap-2 font-mono text-[11px] leading-[1.4] text-sub">
-                <span className="text-accent">
-                  <Dot fill={state === "upcoming" ? "half" : "full"} />
-                </span>
-                <span>
-                  {role.org.replace(/\s*\(.*\)$/, "")}
-                  {state === "upcoming" && (
-                    <span className="text-accent">, from {formatStart(role)}</span>
-                  )}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
-      <div className="max-md:col-span-2 border-t border-rule">
-        <GithubStrip username={PORTFOLIO.github.replace(/^github\.com\//, "")} />
-      </div>
+      <ActivityPanel username={PORTFOLIO.github.replace(/^github\.com\//, "")} />
     </div>
   );
 }

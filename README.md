@@ -32,7 +32,7 @@ Every environment variable is optional locally. Put them in `.env.local`:
 
 | Name | Purpose | Without it |
 | --- | --- | --- |
-| `GITHUB_TOKEN` | Lets `/api/activity` read contribution counts. Needs only `read:user`. | The endpoint answers 503 and the page leaves the chart out. |
+| `GITHUB_TOKEN` | Lets `/api/activity` read contribution counts. Needs only `read:user`. | The endpoint answers 503 and the activity graph stays flat. |
 | `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` | Product analytics. Read at build time. | PostHog stays off. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL override. | Vercel's production domain, then `https://www.graymarshall.dev`. |
 

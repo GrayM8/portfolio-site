@@ -23,7 +23,7 @@ export function EditorialSite({ nowIso }: { nowIso: string }) {
     <div className="min-h-full bg-paper text-ink font-sans text-[14px] leading-[1.55]">
       <EditorialHeader homeRoute nowIso={nowIso} />
       <main id="main" tabIndex={-1} className="flex flex-col">
-        <Cover profile={profile} roles={roles} />
+        <Cover profile={profile} />
         <Glance items={profile.glance} />
         <SelectedWork projects={PORTFOLIO.featured} />
         <Now items={profile.now} />

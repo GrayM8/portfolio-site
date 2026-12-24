@@ -16,7 +16,9 @@ export const maxDuration = 10;
 export type GithubActivity = {
   daily: number[];
   dates: string[];
-  eventsTotal: number;
+  reviewsGiven: number;
+  reposTouched: number;
+  commitsMade: number;
   lastSynced: number;
 };
 
@@ -34,6 +36,9 @@ type GraphQLResponse = {
         contributionCalendar: {
           weeks: { contributionDays: ContributionDay[] }[];
         };
+        totalCommitContributions: number;
+        totalPullRequestReviewContributions: number;
+        totalRepositoriesWithContributedCommits: number;
       };
     } | null;
   };
@@ -49,6 +54,9 @@ const QUERY = `
             contributionDays { date contributionCount }
           }
         }
+        totalCommitContributions
+        totalPullRequestReviewContributions
+        totalRepositoriesWithContributedCommits
       }
     }
   }
@@ -130,7 +138,9 @@ export async function GET() {
     {
       daily,
       dates,
-      eventsTotal: daily.reduce((a, b) => a + b, 0),
+      reviewsGiven: cc.totalPullRequestReviewContributions,
+      reposTouched: cc.totalRepositoriesWithContributedCommits,
+      commitsMade: cc.totalCommitContributions,
       lastSynced: Date.now(),
     },
     {

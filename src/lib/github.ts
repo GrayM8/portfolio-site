@@ -6,18 +6,6 @@ import type { GithubActivity } from "@/app/api/activity/route";
 /** A response saved longer ago than this no longer describes the last 30 days. */
 const MAX_CACHE_AGE_MS = 24 * 60 * 60 * 1000;
 
-/* Under either of these a 30-day chart reads as a flat line. */
-const MIN_CONTRIBUTIONS = 40;
-const MIN_ACTIVE_DAYS = 10;
-
-/** Whether there is enough recent activity to be worth a chart. */
-export function isWorthShowing(a: GithubActivity): boolean {
-  return (
-    a.eventsTotal >= MIN_CONTRIBUTIONS &&
-    a.daily.filter((n) => n > 0).length >= MIN_ACTIVE_DAYS
-  );
-}
-
 const STORAGE_KEY = "gm_activity";
 
 function isActivity(v: unknown): v is GithubActivity {
@@ -28,7 +16,9 @@ function isActivity(v: unknown): v is GithubActivity {
     Array.isArray(a.daily) &&
     Array.isArray(a.dates) &&
     a.dates.length === a.daily.length &&
-    typeof a.eventsTotal === "number" &&
+    typeof a.reviewsGiven === "number" &&
+    typeof a.reposTouched === "number" &&
+    typeof a.commitsMade === "number" &&
     typeof a.lastSynced === "number"
   );
 }
