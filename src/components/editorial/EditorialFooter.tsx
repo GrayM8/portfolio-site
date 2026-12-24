@@ -14,7 +14,7 @@ export function EditorialFooter() {
             <span className="italic font-normal">portfolio</span>
           </div>
           <div className="leading-[1.6] text-sub">
-            Set in Fraunces &amp; Inter. Built with Next.js.
+            Set in Fraunces &amp; Inter. Updated when the mood strikes.
           </div>
         </div>
         <div>
