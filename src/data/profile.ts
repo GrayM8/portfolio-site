@@ -52,10 +52,10 @@ export function getProfile(now: Date): Profile {
   }[nl];
 
   const lead = {
-    upcoming: `Gray Marshall is a ${standing} CS student at UT Austin and an incoming Software Engineer Intern at Neuralink, starting January 2027. He founded and leads the autonomous driving program at `,
+    upcoming: `I’m a ${standing} CS student at UT Austin and an incoming Software Engineer Intern at Neuralink, starting January 2027. I founded and lead the autonomous driving program at `,
     // The first thing visitors read, so during the internship it leads with that alone.
-    current: `Gray Marshall is a ${standing} CS student at UT Austin and a Software Engineer Intern at Neuralink. Before that, he founded the autonomous driving program at `,
-    former: `Gray Marshall is a ${standing} CS student at UT Austin who spent spring 2027 as a Software Engineer Intern at Neuralink. He founded and leads the autonomous driving program at `,
+    current: `I’m a ${standing} CS student at UT Austin and a Software Engineer Intern at Neuralink. Before that, I founded the autonomous driving program at `,
+    former: `I’m a ${standing} CS student at UT Austin, and I spent spring 2027 as a Software Engineer Intern at Neuralink. I founded and lead the autonomous driving program at `,
   }[nl];
 
   const neuralinkNow: NowItem = {

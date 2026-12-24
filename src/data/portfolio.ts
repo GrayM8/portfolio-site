@@ -133,7 +133,7 @@ export type Portfolio = {
 
 export const PORTFOLIO: Portfolio = {
   name: "Gray Marshall",
-  headline: ["I write", "software for", "race cars"],
+  headline: ["It works", "on my", "race car"],
   role: "Software Engineer",
   tagline: "Autonomous driving software, real-time systems, and production web platforms.",
   location: "Austin, TX",
