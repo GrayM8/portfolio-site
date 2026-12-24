@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 508" width="1200" height="762" role="img" aria-labelledby="t d">
+  <title id="t">How a change gets made</title>
+  <desc id="d">Three lanes. Jack drafts a change and it appears as a card in the room. An officer reads it and presses Apply or Discard. The server checks that nothing has moved since the draft, then makes the change and logs it under the officer's name. If something did move, the card goes stale and nothing changes.</desc>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif; fill: #f4ecd6; text-anchor: middle; }
+    .k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 23px; letter-spacing: 1px; }
+    .s { text-anchor: start; }
+    .a { fill: #ff7a1a; }
+    .m { fill: #b3a88f; }
+    .h { font-size: 29px; }
+    .n { display: none; }
+    .b { fill: #1f1c13; stroke: #4a4434; stroke-width: 1.5; }
+    .o { stroke: #ff7a1a; stroke-width: 2; }
+    .r { stroke: #2b2719; stroke-width: 1.5; }
+    .l { fill: none; stroke: #b3a88f; stroke-width: 2; }
+    .d { stroke-dasharray: 7 6; }
+    /* These queries see the rendered image width: detail appears only where it is readable. */
+    @media (min-width: 600px) {
+      .k { font-size: 15px; letter-spacing: 1.8px; }
+      .h { font-size: 22px; transform: translateY(-14px); }
+      .n { display: inline; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; fill: #b3a88f; }
+    }
+  </style>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b3a88f"/></marker></defs>
+  <rect x=".75" y=".75" width="798.5" height="506.5" fill="#16140d" stroke="#4a4434" stroke-width="1.5"/>
+  <text class="k s a" x="28" y="60">JACK</text>
+  <path class="r" d="M28 186H772"/>
+  <text class="k s m" x="28" y="212">OFFICER</text>
+  <path class="r" d="M28 338H772"/>
+  <text class="k s m" x="28" y="364">SERVER</text>
+  <rect class="b o" x="190" y="40" width="250" height="104"/>
+  <text class="h" x="315" y="101">Drafts a change</text>
+  <text class="n" x="315" y="111">Reads the data, then fills in</text>
+  <text class="n" x="315" y="130">one of 17 kinds of card</text>
+  <rect class="b " x="522" y="40" width="250" height="104"/>
+  <text class="h" x="647" y="101">Posts the card</text>
+  <text class="n" x="647" y="111">What it is now, what it</text>
+  <text class="n" x="647" y="130">would be, and why</text>
+  <rect class="b " x="190" y="192" width="250" height="104"/>
+  <text class="h" x="315" y="253">Discards it</text>
+  <text class="n" x="315" y="263">Nothing changes</text>
+  <rect class="b o" x="522" y="192" width="250" height="104"/>
+  <text class="h" x="647" y="253">Presses Apply</text>
+  <text class="n" x="647" y="263">With their own permissions,</text>
+  <text class="n" x="647" y="282">not Jack’s</text>
+  <rect class="b " x="522" y="344" width="250" height="104"/>
+  <text class="h" x="647" y="405">Checks again</text>
+  <text class="n" x="647" y="415">Has anything moved</text>
+  <text class="n" x="647" y="434">since the draft?</text>
+  <rect class="b " x="190" y="344" width="250" height="104"/>
+  <text class="h" x="315" y="405">Makes the change</text>
+  <text class="n" x="315" y="415">Once, and logged under</text>
+  <text class="n" x="315" y="434">the officer’s name</text>
+  <path class="l " marker-end="url(#p)" d="M442 92h78"/>
+  <path class="l " marker-end="url(#p)" d="M647 146v44"/>
+  <path class="l d" marker-end="url(#p)" d="M592 146v26H315v18"/>
+  <path class="l " marker-end="url(#p)" d="M647 298v44"/>
+  <path class="l " marker-end="url(#p)" d="M520 396h-78"/>
+  <text class="n" x="481" y="384">No</text>
+  <text class="n s" x="190" y="484">If something has moved, the card goes stale and nothing changes.</text>
+</svg>

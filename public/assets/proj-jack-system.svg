@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="1200" height="840" role="img" aria-labelledby="t d">
+  <title id="t">What happens when an officer asks Jack something</title>
+  <desc id="d">An officer posts in a shared room. A reply run on the server takes the room's lock and calls Claude, streaming the answer back to everyone. Claude can call tools that read the club database through a read-only role, one search over six sources, outside services, and room files. A scheduler can start a run too. Anything that would change club data goes out as a proposal for an officer.</desc>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif; fill: #f4ecd6; text-anchor: middle; }
+    .k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 23px; letter-spacing: 1px; }
+    .s { text-anchor: start; }
+    .a { fill: #ff7a1a; }
+    .m { fill: #b3a88f; }
+    .h { font-size: 29px; }
+    .n { display: none; }
+    .b { fill: #1f1c13; stroke: #4a4434; stroke-width: 1.5; }
+    .o { stroke: #ff7a1a; stroke-width: 2; }
+    .r { stroke: #2b2719; stroke-width: 1.5; }
+    .l { fill: none; stroke: #b3a88f; stroke-width: 2; }
+    .d { stroke-dasharray: 7 6; }
+    /* These queries see the rendered image width: detail appears only where it is readable. */
+    @media (min-width: 600px) {
+      .k { font-size: 15px; letter-spacing: 1.8px; }
+      .h { font-size: 22px; transform: translateY(-14px); }
+      .n { display: inline; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; fill: #b3a88f; }
+    }
+  </style>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b3a88f"/></marker></defs>
+  <rect x=".75" y=".75" width="798.5" height="558.5" fill="#16140d" stroke="#4a4434" stroke-width="1.5"/>
+  <text class="k s a" x="28" y="44">ONE REPLY</text>
+  <rect class="b " x="28" y="66" width="210" height="104"/>
+  <text class="h" x="133" y="127">Shared room</text>
+  <text class="n" x="133" y="137">Officers chat, and</text>
+  <text class="n" x="133" y="156">everyone sees it live</text>
+  <rect class="b o" x="295" y="66" width="210" height="104"/>
+  <text class="h" x="400" y="127">Reply run</text>
+  <text class="n" x="400" y="137">One at a time per room,</text>
+  <text class="n" x="400" y="156">on the server</text>
+  <rect class="b " x="562" y="66" width="210" height="104"/>
+  <text class="h" x="667" y="127">Claude</text>
+  <text class="n" x="667" y="137">Sonnet by default,</text>
+  <text class="n" x="667" y="156">Opus or Haiku by room</text>
+  <path class="l " marker-end="url(#p)" d="M240 104h53"/>
+  <path class="l " marker-end="url(#p)" d="M293 134h-53"/>
+  <path class="l " marker-end="url(#p)" d="M507 104h53"/>
+  <path class="l " marker-end="url(#p)" d="M560 134h-53"/>
+  <text class="k s m" x="28" y="236">TOOLS HE CAN CALL</text>
+  <path class="l" d="M400 172V256M111 270v-14H689v14M304 256v14M496 256v14"/>
+  <rect class="b " x="28" y="270" width="166" height="104"/>
+  <text class="h" x="111" y="331">Club data</text>
+  <text class="n" x="111" y="341">SQL, through a</text>
+  <text class="n" x="111" y="360">read-only role</text>
+  <rect class="b " x="221" y="270" width="166" height="104"/>
+  <text class="h" x="304" y="331">Search</text>
+  <text class="n" x="304" y="341">Six sources,</text>
+  <text class="n" x="304" y="360">one ranking</text>
+  <rect class="b " x="413" y="270" width="166" height="104"/>
+  <text class="h" x="496" y="331">Services</text>
+  <text class="n" x="496" y="341">Stripe, Discord,</text>
+  <text class="n" x="496" y="360">Twitch, and more</text>
+  <rect class="b " x="606" y="270" width="166" height="104"/>
+  <text class="h" x="689" y="331">Files</text>
+  <text class="n" x="689" y="341">Photos, PDFs,</text>
+  <text class="n" x="689" y="360">and sheets</text>
+  <rect class="b " x="28" y="436" width="359" height="88"/>
+  <text class="h" x="207.5" y="489">Scheduler</text>
+  <text class="n" x="207.5" y="499">A signed tick starts recurring questions</text>
+  <rect class="b o" x="413" y="436" width="359" height="88"/>
+  <text class="h" x="592.5" y="489">Proposals</text>
+  <text class="n" x="592.5" y="499">Live changes wait for an officer</text>
+  <path class="l d" marker-end="url(#p)" d="M28 480H13V22H400V64"/>
+  <path class="l " marker-end="url(#p)" d="M400 256V405H592V434"/>
+</svg>

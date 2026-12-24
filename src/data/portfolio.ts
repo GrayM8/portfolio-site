@@ -435,6 +435,62 @@ export const PORTFOLIO: Portfolio = {
         "A drivable BeamNG model of Longhorn Racing Electric’s Formula SAE car, generated from its spec file and checked against real drive data.",
     },
     {
+      title: "Jack",
+      slug: "jack",
+      tagline: "An AI assistant for a student club’s officers that asks before it changes anything",
+      year: "2026",
+      status: "Live",
+      tech: ["TypeScript", "Claude API", "Next.js 16", "PostgreSQL", "Supabase", "Prisma"],
+      overview:
+        "Jack is the assistant I built into the Longhorn Sim Racing platform for the club’s officers. They ask him things in shared chat rooms, and he answers with numbers, tables, and charts from the club’s own data. When something should change, he drafts it as a card, and nothing happens until an officer presses Apply. I shipped the first version in October 2026 and version 2.0 less than two weeks later, as the club’s CTO.",
+      detailBullets: [
+        "Officers apply: Jack can propose 17 kinds of changes, from event details and news posts to Discord polls and imported race results. Before a change runs, the server checks that nothing has moved since the draft, and the change is logged under the officer’s name. No kind of card moves money.",
+        "Read-only by default: His SQL runs as a database role that can only read, with row-level security on personal data. He saves some things himself, such as notes an officer asked him to keep and events that stay drafts.",
+        "Outside text is data: A web page, a file, or a Discord message can’t tell Jack what to do. Links from notes and files are defused before he sees them, and he can only open web pages that came from an officer or a search.",
+        "46 tools, 30 in view: The rest sit behind a tool search, so each request stays small and most of it stays cached. One search covers past chats, saved notes, documents, Teams, Discord, and the public site.",
+        "Tested like code: I wrote an eval that asks him an officer’s questions on a copy of the club’s data and grades the answers. The first full run on version 2.0 passed 105 of 120. After fixes, he passed 50 of 52 on the core set.",
+        "Security reviews: Two reviews before release confirmed 29 problems, and I fixed all of them first.",
+        "A hard budget: Every call’s cost is saved with the reply. He stops at $50 a month, and scheduled questions can use at most $10 of that.",
+        "Built in parallel: I split version 2.0 into 12 parts with fixed places to plug in, then ran coding agents on them side by side. Each part came in as its own reviewed pull request, and the build fails if two parts claim the same name.",
+      ],
+      image: "/assets/proj-jack-room.webp",
+      imageAlt:
+        "An officer asks Jack to move a meeting to a bigger room. He answers with a table of sign-ups and attendance, then a card with the venue and capacity change and buttons to apply or discard it",
+      imageCaption: "Jack’s real interface, shown with sample data.",
+      figures: [
+        {
+          src: "/assets/proj-jack-approval.svg",
+          alt: "Diagram: Jack drafts a change and posts a card. An officer discards it or presses Apply. The server checks that nothing has moved since the draft, then makes the change once and logs it under the officer’s name.",
+          caption: "How a change gets made. Jack drafts, an officer decides, and the server checks again.",
+        },
+        {
+          src: "/assets/proj-jack-card.webp",
+          alt: "A proposal card for an event called Race Night: a new start time and capacity beside the old ones, a line-by-line comparison of the description, and buttons to apply or discard",
+          caption: "A card waiting for an officer, with every change next to what it replaces. Sample data.",
+        },
+        {
+          src: "/assets/proj-jack-system.svg",
+          alt: "Diagram: a shared room starts a reply run, which streams Claude’s answer back to the room. The run can read club data, search, outside services, and files, and it sends live changes to proposals. A scheduler can also start a run.",
+          caption: "One reply, from the room to Claude and back.",
+        },
+        {
+          src: "/assets/proj-jack-chart.webp",
+          alt: "An officer asks whether a race got people talking on Discord. Jack shows message counts, a bar chart of messages per day with a peak on race day, and a two-sentence answer",
+          caption: "A question answered from the club’s Discord totals. Sample data.",
+        },
+      ],
+      link: "https://github.com/longhorn-sim-racing/lsr-monorepo/blob/main/docs/jack.md",
+      linkLabel: "Read his guide",
+      repo: "https://github.com/longhorn-sim-racing/lsr-monorepo/tree/main/apps/platform/src/server/jack",
+      metrics: [
+        { k: "kinds of changes he can propose", v: "17" },
+        { k: "core eval questions passed", v: "50 / 52" },
+        { k: "security findings, all fixed", v: "29" },
+      ],
+      seoDescription:
+        "An AI assistant for Longhorn Sim Racing’s officers, built on Claude. It reads the club’s data and proposes changes, and an officer applies them.",
+    },
+    {
       title: "In-Vehicle Driver Dash System",
       slug: "dash",
       tagline: "The dashboard Longhorn Racing Electric’s driver uses on track",
