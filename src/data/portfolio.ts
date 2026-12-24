@@ -32,7 +32,14 @@ export type IndexProject = {
   bullets?: string[];
   image?: string;
   /** Picture for the home page when it should differ from the one on the project page. */
-  cover?: { src: string; alt: string; caption: string; video?: { src: string; poster: string } };
+  cover?: {
+    src: string;
+    alt: string;
+    caption: string;
+    video?: { src: string; poster: string };
+    /** Shape of the home page tile; defaults to 16/10. */
+    aspect?: string;
+  };
   /** What the image shows, for screen readers. */
   imageAlt?: string;
   /** Caption under the image, on the home page and the project page. Give every image one. */
@@ -133,7 +140,7 @@ export type Portfolio = {
 
 export const PORTFOLIO: Portfolio = {
   name: "Gray Marshall",
-  headline: ["Software", "for when it", "has to work"],
+  headline: ["Building", "things that", "don't break"],
   role: "Software Engineer",
   tagline: "Autonomous driving software, real-time systems, and production web platforms.",
   location: "Austin, TX",
@@ -333,11 +340,27 @@ export const PORTFOLIO: Portfolio = {
       imageAlt:
         "LAPDOG, a lap analysis view: throttle and brake, speed, steering, torque, and power plotted by distance against the best lap, with lap times, car state, and a session timeline",
       imageCaption: "LAPDOG, the lap analysis tool the team built on this system.",
+      cover: {
+        src: "/assets/proj-telemetry-lap.webp",
+        alt: "A lap in LAPDOG: onboard video from the car beside a track map colored by speed and traces of speed, throttle, and brake pressure, all moving together",
+        caption: "A lap in LAPDOG, the team’s analysis tool, with onboard video synced to the telemetry.",
+        video: {
+          src: "/assets/proj-telemetry-lap.mp4",
+          poster: "/assets/proj-telemetry-lap-poster.webp",
+        },
+        aspect: "16 / 9",
+      },
       figures: [
         {
           src: "/assets/proj-telemetry.webp",
           alt: "The first live viewer: tiles for lap timing, event flags, a 3D model of the car, driver inputs, a live map of Circuit of the Americas, and a GG plot, shown with placeholder data",
           caption: "The first live viewer. I built its interface in fall 2025.",
+        },
+        {
+          src: "/assets/proj-telemetry-lap.mp4",
+          poster: "/assets/proj-telemetry-lap-poster.webp",
+          alt: "A lap in LAPDOG: onboard video from the car, with the driven line drawn ahead of it, beside a track map colored by speed and traces of speed, throttle, and front brake pressure",
+          caption: "A lap in LAPDOG. The onboard video, track map, and traces all follow the telemetry.",
         },
       ],
       repos: [

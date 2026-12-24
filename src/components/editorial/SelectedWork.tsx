@@ -79,7 +79,7 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
                     }
                   : p
               }
-              aspect="16 / 10"
+              aspect={p.cover?.aspect ?? "16 / 10"}
               linked
               isEven={!flip}
               sizes={
