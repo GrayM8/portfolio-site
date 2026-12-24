@@ -27,8 +27,8 @@ const ENTRIES: readonly SectionEntry[] = [
   { id: "about", nav: "About" },
   {
     id: "work",
-    nav: "Selected work",
-    head: { kicker: "Feature", title: "Selected work" },
+    nav: "Showcase",
+    head: { kicker: "Feature", title: "Showcase" },
   },
   {
     id: "now",

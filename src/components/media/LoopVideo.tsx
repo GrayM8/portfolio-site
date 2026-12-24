@@ -69,6 +69,8 @@ type Props = {
   fit?: "cover" | "contain";
   /** The poster is above the fold. */
   eager?: boolean;
+  /** Turn off inside a link, where the large play button would open the link instead. */
+  playOverlay?: boolean;
 };
 
 /**
@@ -77,7 +79,15 @@ type Props = {
  * prefer reduced motion unless they press play. On its own it has no controls,
  * so it can sit inside a link; wrap the figure in `VideoPlayback` to add them.
  */
-export function LoopVideo({ src, poster, alt, sizes, fit = "cover", eager = false }: Props) {
+export function LoopVideo({
+  src,
+  poster,
+  alt,
+  sizes,
+  fit = "cover",
+  eager = false,
+  playOverlay = true,
+}: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const shared = useContext(PlaybackContext);
   const own = usePlayback();
@@ -143,7 +153,7 @@ export function LoopVideo({ src, poster, alt, sizes, fit = "cover", eager = fals
       />
       {/* Only until the first playback. The caption button is the one for the keyboard and
           screen readers, so this larger target for the pointer stays out of their way. */}
-      {shared && !wantsPlay && !started && (
+      {shared && playOverlay && !wantsPlay && !started && (
         <button
           type="button"
           onClick={() => setChoice("play")}

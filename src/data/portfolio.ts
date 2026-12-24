@@ -32,7 +32,7 @@ export type IndexProject = {
   bullets?: string[];
   image?: string;
   /** Picture for the home page when it should differ from the one on the project page. */
-  cover?: { src: string; alt: string; caption?: string };
+  cover?: { src: string; alt: string; caption: string; video?: { src: string; poster: string } };
   /** What the image shows, for screen readers. */
   imageAlt?: string;
   /** Caption under the image, on the home page and the project page. Give every image one. */
@@ -133,7 +133,7 @@ export type Portfolio = {
 
 export const PORTFOLIO: Portfolio = {
   name: "Gray Marshall",
-  headline: ["It works", "on my", "race car"],
+  headline: ["Software", "for when it", "has to work"],
   role: "Software Engineer",
   tagline: "Autonomous driving software, real-time systems, and production web platforms.",
   location: "Austin, TX",
@@ -188,6 +188,10 @@ export const PORTFOLIO: Portfolio = {
         src: "/assets/proj-autonomy-sim.webp",
         alt: "A simulated lap in Foxglove: the car follows a green planned path between detected blue and yellow cones, with LiDAR points around it",
         caption: "A simulated lap: LiDAR points, detected cones, and the planned path.",
+        video: {
+          src: "/assets/proj-autonomy-sim.mp4",
+          poster: "/assets/proj-autonomy-sim-poster.webp",
+        },
       },
       figures: [
         {
@@ -259,6 +263,15 @@ export const PORTFOLIO: Portfolio = {
         "Scrubbed crash reports: File paths, emails, and usernames are removed from crash reports and usage data before anything leaves the user’s machine.",
       ],
       image: "/assets/proj-pitlane.webp",
+      cover: {
+        src: "/assets/proj-pitlane.webp",
+        alt: "The PitLane Director AC program monitor during a race at Imola, cutting between trackside and cockpit cameras under live overlays",
+        caption: "The AI director cutting between battles in a race at Imola.",
+        video: {
+          src: "/assets/proj-pitlane-monitor.mp4",
+          poster: "/assets/proj-pitlane-monitor-poster.webp",
+        },
+      },
       imageCaption: "The program monitor during a race at Imola, with five overlays on air.",
       imageAlt:
         "The PitLane Director AC program monitor during a race at Imola, with the timing tower, track map, battle graphic, and driver card on air under the camera controls",
@@ -414,9 +427,16 @@ export const PORTFOLIO: Portfolio = {
         "Recruiting rounds: Applications run in rounds, with a track for each team. Officers review them, and decision emails have tracked delivery.",
         "Self-hosted deploys: The site ships as Docker images that roll back on their own if a release is unhealthy. CI on the pnpm monorepo runs lint, types, unit tests, and builds.",
       ],
-      image: "/assets/proj-lsr.webp",
-      imageCaption: "The Lone Star Cup page after season 3.",
-      imageAlt: "The Lone Star Cup page on the Longhorn Sim Racing site: the season 3 header over a dimmed shot of four race cars, with all 10 rounds marked as run",
+      image: "/assets/proj-lsr-home.webp",
+      imageCaption: "The home page.",
+      imageAlt: "The Longhorn Sim Racing home page: the club name over a dimmed photo of a driver beside a Porsche race car",
+      figures: [
+        {
+          src: "/assets/proj-lsr-cup.webp",
+          alt: "The Lone Star Cup page on the Longhorn Sim Racing site: the season 3 header over a dimmed shot of four race cars, with all 10 rounds marked as run",
+          caption: "The Lone Star Cup page after season 3.",
+        },
+      ],
       link: "https://www.longhornsimracing.org",
       repo: "https://github.com/longhorn-sim-racing/lsr-monorepo",
       metrics: [
@@ -471,9 +491,16 @@ export const PORTFOLIO: Portfolio = {
         "Server-side paywall: Every view of a trader’s full data resolves on the server to a reason: free preview, subscription, snapshot, or none. The interface uses it to say why someone has access.",
         "Accounts and billing: Better Auth handles email codes and Google sign-in. Its Stripe plugin creates customers at signup and keeps subscriptions in step from webhooks.",
       ],
-      image: "/assets/proj-investcheck.webp",
-      imageCaption: "How it works, from the home page.",
-      imageAlt: "The How it works section of the Invest Check home page: pick a trader, see verified trades, follow with confidence",
+      image: "/assets/proj-investcheck-home.webp",
+      imageCaption: "The home page.",
+      imageAlt: "The Invest Check home page, headed Verified trades from top influencers, beside a trader’s profit chart",
+      figures: [
+        {
+          src: "/assets/proj-investcheck-how.webp",
+          alt: "The How it works section of the Invest Check home page: pick a trader, see verified trades, follow with confidence",
+          caption: "How it works, further down the home page.",
+        },
+      ],
       link: "https://www.investcheck.com/",
       seoDescription:
         "Marketplace for brokerage-verified trade histories, sold as snapshots or live subscriptions. Built by PitLane Systems on Next.js, Postgres, and Stripe.",
@@ -499,9 +526,16 @@ export const PORTFOLIO: Portfolio = {
         "Custom sync protocol: A WebSocket protocol keeps chat, memory, todos, artifacts, and settings in sync across clients. Writes to durable storage are debounced and batched.",
         "Typed AI tools: The AI runs a two-pass inference loop on Llama 3.3 70B. It changes room state by calling nine typed tools, never through free text.",
       ],
-      image: "/assets/proj-agents.webp",
-      imageCaption: "A room where the AI adds todos on request.",
-      imageAlt: "An AgentWorkspaces room in use: the AI adds todos on request, and a side panel shows one pinned memory, three todos, and one artifact",
+      image: "/assets/proj-agents-home.webp",
+      imageCaption: "The start page.",
+      imageAlt: "The AgentWorkspaces start page, with a form to create a room or join one by ID",
+      figures: [
+        {
+          src: "/assets/proj-agents-room.webp",
+          alt: "An AgentWorkspaces room in use: the AI adds todos on request, and a side panel shows one pinned memory, three todos, and one artifact",
+          caption: "Inside a room, where the AI adds todos on request.",
+        },
+      ],
       link: "https://agentworkspaces.pages.dev/",
       repo: "https://github.com/GrayM8/cf_ai_agentworkspaces",
       seoDescription:
@@ -521,9 +555,16 @@ export const PORTFOLIO: Portfolio = {
         "Roles with dates: Pages regenerate daily and work out, in Austin time, whether a role is upcoming, current, or former. A job can start or end without a deploy.",
         "Themes and type: Both modes come in light and dark, with typography that scales from phones to ultrawide displays.",
       ],
-      image: "/assets/proj-portfolio.webp",
-      imageCaption: "The selected work section of the home page.",
-      imageAlt: "The selected work section of graymarshall.dev in its magazine layout, led by the driverless stack",
+      image: "/assets/proj-portfolio-home.webp",
+      imageCaption: "The home page.",
+      imageAlt: "The graymarshall.dev home page, with the headline, a portrait, and a GitHub activity graph",
+      figures: [
+        {
+          src: "/assets/proj-portfolio-showcase.webp",
+          alt: "The showcase section of graymarshall.dev, led by the driverless stack",
+          caption: "The showcase section.",
+        },
+      ],
       repo: "https://github.com/GrayM8/portfolio-site",
       seoDescription:
         "How graymarshall.dev is built: one typed content layer behind a magazine layout and a working terminal, on Next.js 16, React 19, and Tailwind v4.",
@@ -543,9 +584,16 @@ export const PORTFOLIO: Portfolio = {
         "Rig builder: It keeps a running total, exports the build, and gives each parts list a permanent link. Around it are side-by-side compare, tier guides, and a gallery of builds.",
         "Price history: Tracking ran from Aug 2 to Nov 30, 2026 and collected about 51,000 daily price points. Every product page shows its own history.",
       ],
-      image: "/assets/proj-trophysim.webp",
-      imageCaption: "The configurator with a sample build.",
-      imageAlt: "The TrophySim rig configurator with a sample build filled in, priced part by part, and no compatibility issues",
+      image: "/assets/proj-trophysim-home.webp",
+      imageCaption: "The home page, now an archived demo.",
+      imageAlt: "The archived TrophySim home page, headed Turnkey racing simulators, delivered, beside a sim racing rig",
+      figures: [
+        {
+          src: "/assets/proj-trophysim-builder.webp",
+          alt: "The TrophySim rig configurator with a sample build filled in, priced part by part, and no compatibility issues",
+          caption: "The configurator with a sample build.",
+        },
+      ],
       link: "https://trophysim.graymarshall.dev",
       linkLabel: "Open the demo",
       linkNote: "Archived demo, frozen Nov 30, 2026",

@@ -1,4 +1,5 @@
 import type { FeaturedProject } from "@/data/portfolio";
+import { VideoPlayback, VideoToggle } from "../media/LoopVideo";
 import { FeatureTile } from "./FeatureTile";
 import { PAD, Separated, SpreadHead, StatusMark, WRAP } from "./shared";
 import { TrackedLink } from "./TrackedLink";
@@ -56,31 +57,50 @@ function Case({ p, idx }: { p: FeaturedProject; idx: number }) {
       className={`o3-feat grid grid-cols-1 ${columns} gap-x-12 xl:gap-x-16 gap-y-7 md:gap-y-8 lg:gap-y-6 items-start`}
     >
       <figure className={`m-0 w-full min-w-0 lg:row-start-1 ${pictureCol}`}>
-        {/* For the pointer only; the title below is the link people tab to and hear. */}
-        <TrackedLink
-          href={href}
-          {...track}
-          tabIndex={-1}
-          aria-hidden
-          className="block"
-          style={{ perspective: "1200px" }}
-        >
-          <FeatureTile
-            p={p.cover ? { title: p.title, image: p.cover.src, imageAlt: p.cover.alt } : p}
-            isEven={!flip}
-            sizes={
-              idx === 0 ? "(min-width: 1440px) 735px, (min-width: 1024px) 52vw, 100vw" : undefined
-            }
-          />
-        </TrackedLink>
-        <figcaption className="mt-5 md:mt-6 flex gap-x-3 text-sub">
-          <span className="shrink-0 font-mono text-[11px] leading-[20px] uppercase tracking-[0.1em]">
-            Fig. {idx + 1}
-          </span>
-          {note && (
-            <span className="font-serif italic text-[14px] leading-[20px] text-pretty">{note}</span>
-          )}
-        </figcaption>
+        <VideoPlayback>
+          {/* For the pointer only; the title below is the link people tab to and hear. */}
+          <TrackedLink
+            href={href}
+            {...track}
+            tabIndex={-1}
+            aria-hidden
+            className="block"
+            style={{ perspective: "1200px" }}
+          >
+            <FeatureTile
+              p={
+                p.cover
+                  ? {
+                      title: p.title,
+                      image: p.cover.src,
+                      imageAlt: p.cover.alt,
+                      video: p.cover.video?.src,
+                      poster: p.cover.video?.poster,
+                    }
+                  : p
+              }
+              aspect="16 / 10"
+              linked
+              isEven={!flip}
+              sizes={
+                idx === 0 ? "(min-width: 1440px) 735px, (min-width: 1024px) 52vw, 100vw" : undefined
+              }
+            />
+          </TrackedLink>
+          <figcaption className="mt-5 md:mt-6 flex gap-x-3 text-sub">
+            <span className="shrink-0 font-mono text-[11px] leading-[20px] uppercase tracking-[0.1em]">
+              Fig. {idx + 1}
+            </span>
+            {note && (
+              <span className="font-serif italic text-[14px] leading-[20px] text-pretty">{note}</span>
+            )}
+            {p.cover?.video && (
+              <span className="ml-auto shrink-0">
+                <VideoToggle />
+              </span>
+            )}
+          </figcaption>
+        </VideoPlayback>
       </figure>
 
       <div className={`min-w-0 lg:row-start-1 ${textCol}`}>

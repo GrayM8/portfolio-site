@@ -23,6 +23,10 @@ type Props = {
   sizes?: string;
   /** Above the fold: load at once and at high priority. */
   eager?: boolean;
+  /** Defaults to 5/3 for video, the shape of the dash recording, and 16/10 for pictures. */
+  aspect?: string;
+  /** The tile sits inside a link. */
+  linked?: boolean;
 };
 
 const REST_X = -4;
@@ -32,6 +36,8 @@ export function FeatureTile({
   isEven = true,
   sizes = "(min-width: 1440px) 700px, (min-width: 1024px) 50vw, 100vw",
   eager = false,
+  aspect = p.video ? "5 / 3" : "16 / 10",
+  linked = false,
 }: Props) {
   const restY = isEven ? 8 : -8;
   const ref = useRef<HTMLDivElement | null>(null);
@@ -61,7 +67,7 @@ export function FeatureTile({
       className="o3-feat-frame relative overflow-hidden border border-rule bg-soft [transform:rotateX(var(--tilt-x))_rotateY(var(--tilt-y))_scale(var(--tilt-s))] motion-reduce:[transform:none] [@media(hover:none)]:[transform:none]"
       style={
         {
-          aspectRatio: p.video ? "5 / 3" : "16 / 10",
+          aspectRatio: aspect,
           "--tilt-x": `${REST_X}deg`,
           "--tilt-y": `${restY}deg`,
           "--tilt-s": 1,
@@ -75,6 +81,7 @@ export function FeatureTile({
         <LoopVideo
           src={p.video}
           poster={p.poster ?? p.image}
+          playOverlay={!linked}
           alt={alt}
           sizes={sizes}
           eager={eager}
