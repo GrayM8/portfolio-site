@@ -384,6 +384,57 @@ export const PORTFOLIO: Portfolio = {
   ],
   projects: [
     {
+      title: "Orion in BeamNG",
+      slug: "orion-beamng",
+      tagline: "A drivable model of Longhorn Racing Electric’s Formula SAE car, generated from its spec file",
+      year: "2026",
+      status: "In Development",
+      tech: ["Python", "Lua", "JBeam", "BeamNG.tech", "Blender"],
+      overview:
+        "Orion is Longhorn Racing Electric’s Formula SAE car. This is Orion in BeamNG, a driving simulator where cars bend and break. A generator reads the team’s vehicle spec file and writes the whole car: frame, suspension, tires, motor, aero, and cockpit. I started it in December 2026. People and scripts can drive it today, and the driverless stack comes next, once the model has simulated cameras and LiDAR.",
+      detailBullets: [
+        "One spec file: The generator reads the same file as the team’s vehicle dynamics model. Every suspension pickup sits at its real coordinates, and the car’s mass, center of gravity, inertia, and wheel rates match the spec.",
+        "Checked against the car: I replayed a driver’s recorded steering and pedals from a drive day on December 8, 2026. After one second the model is 0.8 m from the car’s GPS path, and after three seconds 3.3 m, at the median of 15 stretches of driving.",
+        "Where it misses: The model needs about 50% more steering than the car for the same cornering force, and its rear slides differently under power. Most of the gap comes from how BeamNG models tires and from its fixed physics step. Every check against the car also comes from that one day, at 15 m/s or less.",
+        "The car’s own dash: The screen in the cockpit runs the team’s real dash app, unchanged, on data from the game. The startup sequence follows the car’s firmware, from precharge to the ready-to-drive buzzer.",
+        "It crashes: The nose crushes, and wings, bodywork, and corners break off. All 17 crash tests, up to a 30 m/s hit on a wall, finished without the physics blowing up. An earlier version could not do that.",
+        "A driver for the camera: The laps in the clip are driven by a script that I tuned to steer like a person. The same lap is then driven again and filmed frame by frame, because one 4K frame takes about 2.5 seconds to render.",
+        "Built on others’ work: The 3D scene and the livery come from teammates, and the spec comes from the team’s vehicle modeling. The helmet is based on “F1 Helmet ZhouGuanyu 24” by Miopass, under CC BY 4.0.",
+      ],
+      image: "/assets/proj-orion-beamng.webp",
+      imageAlt:
+        "The BeamNG model of Orion, number 97, parked in a dark garage with a driver in the seat, its status light glowing green and its brake light red",
+      imageCaption: "Orion in the game, switched on with no faults.",
+      figures: [
+        {
+          src: "/assets/proj-orion-beamng.mp4",
+          poster: "/assets/proj-orion-beamng-poster.webp",
+          alt: "The BeamNG model of Orion on a cone course: a slide through a corner, a chase view, a pass from the side, and a view from the roll hoop, with speed, steering, and slide angle on screen",
+          caption: "Laps of a cone course in BeamNG, driven by a scripted driver.",
+        },
+        {
+          src: "/assets/proj-orion-beamng-match.svg",
+          alt: "Chart of the model’s value divided by the car’s on six measures, where 1.0 is a match. Pitch per g 0.98, pitch frequency 0.95, steering lock to lock 0.99, coasting drag 0.95, understeer gradient 1.40, steering needed per g 1.56.",
+          caption: "The model against the car. Four of the six land close to 1.0, and steering is the big miss.",
+        },
+        {
+          src: "/assets/proj-orion-beamng-dash.webp",
+          alt: "The dash in the virtual cockpit, reading System OK, with panels for driver inputs, cell voltage, energy, cell temperature, powertrain, and active faults",
+          caption: "The team’s dash app, running in the virtual cockpit.",
+        },
+      ],
+      link: "https://github.com/LonghornRacingElectric/lhre/blob/main/simulation/beamng/fidelity.md",
+      linkLabel: "How close it is",
+      repo: "https://github.com/LonghornRacingElectric/lhre/tree/main/simulation/beamng",
+      metrics: [
+        { k: "off the car’s path after 1 s", v: "0.8 m" },
+        { k: "pitch per g (car: 1.85°)", v: "1.82°" },
+        { k: "crash tests, all stable", v: "17" },
+      ],
+      seoDescription:
+        "A drivable BeamNG model of Longhorn Racing Electric’s Formula SAE car, generated from its spec file and checked against real drive data.",
+    },
+    {
       title: "In-Vehicle Driver Dash System",
       slug: "dash",
       tagline: "The dashboard Longhorn Racing Electric’s driver uses on track",

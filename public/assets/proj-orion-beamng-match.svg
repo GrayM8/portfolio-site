@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 562" width="1200" height="843" role="img" aria-labelledby="t d">
+  <title id="t">The BeamNG model of Orion against the real car</title>
+  <desc id="d">Six measures, each shown as the model's value divided by the car's, where 1.0 is a match. Pitch per g: 0.98, 1.82° against 1.85°. Pitch frequency: 0.95, 3.58 Hz against 3.75 Hz. Steering, lock to lock: 0.99, 242° against 242° to 246°. Coasting drag: 0.95, 0.71 m/s² against 0.70 to 0.80. Understeer gradient: 1.40, 0.28°/g against 0.2°/g. Steering needed per g: 1.56, 34° against 22°.</desc>
+  <style>
+    text { font-family: Georgia, "Times New Roman", serif; fill: #f4ecd6; }
+    .k { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 23px; letter-spacing: 1px; }
+    .a { fill: #ff7a1a; }
+    .m { fill: #b3a88f; }
+    .c { text-anchor: middle; }
+    .h { font-size: 30px; }
+    .v { font-size: 27px; }
+    .n { display: none; }
+    .g { stroke: #2b2719; stroke-width: 1.5; }
+    .z { stroke: #b3a88f; stroke-width: 2; }
+    .s { stroke: #ff7a1a; stroke-width: 3; stroke-linecap: round; }
+    .p { fill: #ff7a1a; stroke: #16140d; stroke-width: 3; }
+    /* These queries see the rendered image width: detail appears only where it is readable. */
+    @media (min-width: 600px) {
+      .k { font-size: 15px; letter-spacing: 1.8px; }
+      .h { font-size: 22px; transform: translateY(-11px); }
+      .v { font-size: 20px; }
+      .n { display: inline; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; fill: #b3a88f; }
+    }
+  </style>
+  <rect x=".75" y=".75" width="798.5" height="560.5" fill="#16140d" stroke="#4a4434" stroke-width="1.5"/>
+  <text class="k a" x="28" y="46">MODEL ÷ CAR</text>
+  <text class="k m c" x="448.4" y="76">1.0</text>
+  <path class="g" d="M524.9 90V500"/>
+  <text class="k m c" x="524.9" y="76">1.2</text>
+  <path class="g" d="M601.3 90V500"/>
+  <text class="k m c" x="601.3" y="76">1.4</text>
+  <path class="g" d="M677.8 90V500"/>
+  <text class="k m c" x="677.8" y="76">1.6</text>
+  <path class="z" d="M448.4 90V500"/>
+
+  <text class="h" x="28" y="141">Pitch per g</text>
+  <text class="n" x="28" y="152">1.82° against 1.85°</text>
+  <circle class="p" cx="442.2" cy="132" r="10"/>
+  <text class="v" x="468.4" y="140">0.98</text>
+
+  <text class="h" x="28" y="207">Pitch frequency</text>
+  <text class="n" x="28" y="218">3.58 Hz against 3.75 Hz</text>
+  <circle class="p" cx="431.1" cy="198" r="10"/>
+  <text class="v" x="468.4" y="206">0.95</text>
+
+  <text class="h" x="28" y="273">Steering, lock to lock</text>
+  <text class="n" x="28" y="284">242° against 242° to 246°</text>
+  <circle class="p" cx="444.7" cy="264" r="10"/>
+  <text class="v" x="468.4" y="272">0.99</text>
+
+  <text class="h" x="28" y="339">Coasting drag</text>
+  <text class="n" x="28" y="350">0.71 m/s² against 0.70 to 0.80</text>
+  <circle class="p" cx="428.1" cy="330" r="10"/>
+  <text class="v" x="468.4" y="338">0.95</text>
+
+  <text class="h" x="28" y="405">Understeer gradient</text>
+  <text class="n" x="28" y="416">0.28°/g against 0.2°/g</text>
+  <path class="s" d="M448.4 396H601.3"/>
+  <circle class="p" cx="601.3" cy="396" r="10"/>
+  <text class="v" x="621.3" y="404">1.40</text>
+
+  <text class="h" x="28" y="471">Steering needed per g</text>
+  <text class="n" x="28" y="482">34° against 22°</text>
+  <path class="s" d="M448.4 462H662.1"/>
+  <circle class="p" cx="662.1" cy="462" r="10"/>
+  <text class="v" x="682.1" y="470">1.56</text>
+
+  <text class="n" x="28" y="538">1.0 matches the car. Car values come from drive day data, December 8, 2026.</text>
+</svg>
