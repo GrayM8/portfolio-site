@@ -17,7 +17,7 @@ export function Cover({ profile }: { profile: Profile }) {
           <div className="min-w-0">
             <div className="o3-kicker mb-4 md:mb-5">Cover story</div>
             <Headline lines={PORTFOLIO.headline} />
-            <p className="m-0 mt-5 md:mt-7 max-w-[640px] font-serif text-[16px] lg:text-[18px] leading-[1.55] text-ink text-pretty">
+            <p className="m-0 mt-7 md:mt-9 max-w-[640px] font-serif text-[16px] lg:text-[18px] leading-[1.55] text-ink text-pretty">
               {profile.summary.map((run, i) =>
                 run.href ? (
                   <a
